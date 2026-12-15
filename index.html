@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agent Bank</title>
+<meta name="claude:search" content="A bilingual Chinese and English landing page for a small engineering service that builds AI agents for physical automation, moving from feasibility study to simulation, training in simulation, real-site deployment and continuous improvement. Visitors read the five stages, published examples and how risk is handled, then describe their need in a short form. White, emerald and pale pink colour fields with a drawn robot arm shown in simulation and on site.">
+<meta name="description" content="The Agent Bank 为物理世界的自动化构建 AI Agent：可行性诊断、模拟环境构建与校准、模拟中训练、分步现场部署、持续迭代。每个阶段可单独购买。We build AI agents for physical automation, from simulation to real-site deployment.">
+<link rel="canonical" href="https://www.theagentbank.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.theagentbank.com/">
+<meta property="og:title" content="The Agent Bank — 从模拟到现场的 Agent 构建服务 / Agents from simulation to the real site">
+<meta property="og:description" content="可行性诊断、模拟环境、模拟中训练、分步现场部署、持续迭代。Feasibility, simulation, training in simulation, staged deployment, continuous improvement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Agent Bank","url":"https://www.theagentbank.com/","description":"Staged AI agent building for physical automation: feasibility diagnosis, simulation environment build and calibration, training in simulation, staged sim-to-real deployment, continuous improvement.","areaServed":"Worldwide","knowsLanguage":["zh","en"]}
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ec);--soft:light-dark(#4b4f4d,#a8bcb0);
+--em:#00a86b;--emd:light-dark(#007a4e,#3fd39a);--pink:light-dark(#ffd6e0,#3a1c26);--pinkink:light-dark(#1d0a11,#ffe4ea);
+--line:light-dark(#e2e6e4,#163226);--panel:light-dark(#f2f7f4,#0a2117);--blk:light-dark(#0b0b0b,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-l=en] .zh,html[data-l=zh] .en{display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--em);box-shadow:inset -7px -7px 0 var(--pink)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{min-height:40px;min-width:52px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pic{background:var(--em);border-radius:24px;padding:clamp(10px,2vw,22px)}
+.pic svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--em);margin-right:8px;vertical-align:middle}
+/* fit */
+.pinkband{background:var(--pink);color:var(--pinkink)}
+.pinkband .lead{color:inherit;opacity:.8}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:12px 0 12px 34px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);position:relative}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:3px solid var(--emd);border-bottom:3px solid var(--emd);transform:rotate(-45deg)}
+ul.ticks.no li::before{border:0;width:16px;height:3px;background:currentColor;top:24px;transform:none;opacity:.6}
+/* stages */
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:26px 0 30px}
+.track a{display:block;padding:12px 12px 10px;border-radius:12px;background:var(--panel);text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;border-top:6px solid var(--em)}
+.track a:nth-child(2){border-top-color:color-mix(in srgb,var(--em) 80%,var(--pink))}
+.track a:nth-child(3){border-top-color:color-mix(in srgb,var(--em) 60%,var(--pink))}
+.track a:nth-child(4){border-top-color:color-mix(in srgb,var(--em) 40%,var(--pink))}
+.track a:nth-child(5){border-top-color:var(--pink)}
+@media(max-width:700px){.track{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-top:2px solid var(--ink)}
+.stage h3{font-size:24px;font-weight:800}
+.stage .sum{color:var(--soft)}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.grid4 b{display:block;font-size:14px;color:var(--emd);margin-bottom:2px}
+.grid4 p{margin:0}
+@media(max-width:760px){.stage,.grid4{grid-template-columns:minmax(0,1fr)}}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px}
+.steps3 span{display:block;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.3;background:var(--panel)}
+.steps3 span:first-child{border-radius:10px 0 0 10px}.steps3 span:last-child{border-radius:0 10px 10px 0;background:var(--em);color:#04140d}
+@media(max-width:480px){.steps3{grid-template-columns:minmax(0,1fr)}.steps3 span{border-radius:8px!important}}
+/* risk */
+.dark{background:var(--blk);color:#eef5f1}
+.dark .lead{color:#b6c8bd}
+.risk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px}
+.risk div{padding:22px;background:#13231b}
+.risk div:first-child{background:var(--em);color:#04140d}
+.risk h3{font-size:18px}
+.risk p{margin:0;font-size:15.5px}
+@media(max-width:900px){.risk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.risk{grid-template-columns:minmax(0,1fr)}}
+/* cases */
+.note{font-size:14px;color:var(--soft);border-left:4px solid var(--pink);padding-left:12px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.case{background:var(--panel);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.case .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--emd);margin-bottom:8px}
+.case .why{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.case .src{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
+/* data */
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.dl div{padding:16px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.dl h3{font-size:18px;margin-bottom:4px}.dl p{margin:0}
+@media(max-width:700px){.dl{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.card{background:var(--panel);border-radius:20px;padding:26px}
+.mono{width:72px;height:72px;border-radius:18px;background:var(--em);margin-bottom:16px;box-shadow:inset -24px -24px 0 var(--pink)}
+.kv{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.kv li{padding:8px 0;border-top:1px solid var(--line)}
+.kv b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+@media(max-width:800px){.about .in{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.green{background:var(--em);color:#04140d}
+.green .lead{color:#04140d;opacity:.85}
+.contact .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+ol.next{padding:0;margin:20px 0 0;list-style:none;counter-reset:n}
+ol.next li{counter-increment:n;padding:12px 0 12px 44px;position:relative;border-top:1px solid rgba(4,20,13,.25)}
+ol.next li::before{content:counter(n);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:#04140d;color:var(--em);display:grid;place-items:center;font-weight:800;font-size:15px}
+form{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#out{display:none;grid-column:1/-1;border-radius:14px;padding:16px 18px;font-weight:500}
+#out.ok{display:block;background:var(--em);color:#04140d}
+#out.bad{display:block;background:var(--pink);color:var(--pinkink)}
+.fine{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}
+button[disabled]{opacity:.6;cursor:wait}
+.err{color:#c8102e;font-size:14px;grid-column:1/-1;margin:0}
+/* faq */
+details{border-top:2px solid var(--ink);padding:16px 0}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--emd)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--blk);color:#cfe0d6;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="in">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>The Agent Bank</a>
+  <div class="links">
+   <a href="#stages"><span class="zh">五个阶段</span><span class="en">Stages</span></a>
+   <a href="#risk"><span class="zh">风险控制</span><span class="en">Risk</span></a>
+   <a href="#examples"><span class="zh">公开先例</span><span class="en">Examples</span></a>
+   <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+   <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" id="b-zh" data-set="zh" aria-pressed="true">中文</button>
+   <button type="button" id="b-en" data-set="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="in">
+  <div>
+   <h1><span class="zh">先在模拟里练好，<br>再到现场工作的 AI Agent</span><span class="en">AI agents that learn in simulation, then work on your real site</span></h1>
+   <p class="lead"><span class="zh">面向设备、产线和实验装置的自动化。我们从可行性判断做起，为你的现场搭建并校准模拟环境，在模拟中训练 Agent，再分步、可回退地部署到真实环境，并用现场数据持续改进。每个阶段都可以单独购买。</span><span class="en">For automating machines, production lines and lab instruments. We start by checking feasibility, build and calibrate a simulation of your site, train an agent inside it, deploy it to the real environment in reversible steps, and keep improving it with field data. Every stage can be bought on its own.</span></p>
+   <div class="acts">
+    <a class="btn" href="#contact"><span class="zh">描述你的需求</span><span class="en">Describe your need</span></a>
+    <a class="btn ghost" href="#stages"><span class="zh">看看五个阶段</span><span class="en">See the five stages</span></a>
+   </div>
+   <ul class="facts">
+    <li><span class="zh">免费书面初步评估</span><span class="en">Free written first assessment</span></li>
+    <li><span class="zh">可先签保密协议</span><span class="en">NDA before details</span></li>
+    <li><span class="zh">以邮件沟通为主</span><span class="en">Email-first communication</span></li>
+   </ul>
+  </div>
+  <div class="pic">
+   <svg viewBox="0 0 560 410" role="img" aria-labelledby="pic-t">
+    <title id="pic-t">A robot arm trained in a simulated environment, then deployed to a real conveyor, with field data flowing back to calibrate the simulation</title>
+    <defs>
+     <pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#04140d" stroke-opacity=".18" stroke-width="1"/></pattern>
+     <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#04140d"/></marker>
+     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f3c"/><stop offset="1" stop-color="#121514"/></linearGradient>
+    </defs>
+    <!-- arrows -->
+    <path d="M150 54C220 8 340 8 410 54" fill="none" stroke="#04140d" stroke-width="3" marker-end="url(#ah)"/>
+    <text x="280" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#04140d"><tspan class="zh">部署到现场</tspan><tspan class="en">Deploy</tspan></text>
+    <path d="M410 362C340 404 220 404 150 362" fill="none" stroke="#04140d" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+    <text x="280" y="404" text-anchor="middle" font-size="16" font-weight="700" fill="#04140d"><tspan class="zh">现场数据回流，校准模拟器</tspan><tspan class="en">Field data recalibrates the simulator</tspan></text>
+    <!-- sim panel -->
+    <rect x="16" y="64" width="256" height="290" rx="18" fill="#e9fbf2"/>
+    <rect x="16" y="64" width="256" height="290" rx="18" fill="url(#g)"/>
+    <text x="34" y="94" font-size="17" font-weight="800" fill="#04140d"><tspan class="zh">模拟环境</tspan><tspan class="en">Simulation</tspan></text>
+    <text x="34" y="114" font-size="13" fill="#04140d" fill-opacity=".7"><tspan class="zh">随机化工况，反复试错</tspan><tspan class="en">randomised conditions, endless trials</tspan></text>
+    <g fill="none" stroke="#007a4e" stroke-width="1.6" stroke-dasharray="4 4">
+     <rect x="170" y="296" width="30" height="22" transform="rotate(-6 185 307)"/>
+     <rect x="192" y="292" width="28" height="26" transform="rotate(5 206 305)"/>
+    </g>
+    <rect x="180" y="296" width="34" height="24" fill="#ffd6e0" stroke="#04140d" stroke-width="2"/>
+    <g transform="translate(130 320)" fill="none" stroke="#04140d" stroke-width="2.2">
+     <ellipse cx="0" cy="0" rx="54" ry="7" stroke-dasharray="3 4"/>
+     <rect x="-34" y="-30" width="68" height="30" rx="6"/>
+     <rect x="-18" y="-52" width="36" height="24" rx="8"/>
+     <g transform="translate(0 -46) rotate(25)">
+      <rect x="-11" y="-110" width="22" height="116" rx="11"/>
+      <circle r="14"/>
+      <g transform="translate(0 -104) rotate(140)">
+       <rect x="-9" y="-92" width="18" height="98" rx="9"/>
+       <circle r="11"/>
+       <g transform="translate(0 -92)"><path d="M-12 0v-14M12 0v-14M-12 0h24"/></g>
+      </g>
+     </g>
+    </g>
+    <text x="34" y="340" font-size="13" fill="#04140d" fill-opacity=".75"><tspan class="zh">用真实数据校准</tspan><tspan class="en">calibrated on real data</tspan></text>
+    <!-- real panel -->
+    <rect x="288" y="64" width="256" height="290" rx="18" fill="#fff"/>
+    <path d="M288 250h256v86a18 18 0 0 1-18 18H306a18 18 0 0 1-18-18z" fill="#ffd6e0"/>
+    <rect x="288" y="64" width="256" height="290" rx="18" fill="none" stroke="#04140d" stroke-opacity=".12"/>
+    <text x="306" y="94" font-size="17" font-weight="800" fill="#04140d"><tspan class="zh">真实现场</tspan><tspan class="en">Real site</tspan></text>
+    <text x="306" y="114" font-size="13" fill="#04140d" fill-opacity=".7"><tspan class="zh">影子模式 → 人工确认 → 自主</tspan><tspan class="en">shadow → human-confirmed → autonomous</tspan></text>
+    <!-- conveyor -->
+    <rect x="446" y="304" width="98" height="14" rx="7" fill="#2b302d"/>
+    <rect x="446" y="304" width="98" height="4" rx="2" fill="#5a625e"/>
+    <circle cx="456" cy="311" r="4" fill="#8a948f"/><circle cx="478" cy="311" r="4" fill="#8a948f"/><circle cx="500" cy="311" r="4" fill="#8a948f"/><circle cx="522" cy="311" r="4" fill="#8a948f"/>
+    <rect x="456" y="318" width="6" height="26" fill="#2b302d"/><rect x="528" y="318" width="6" height="26" fill="#2b302d"/>
+    <ellipse cx="490" cy="346" rx="52" ry="5" fill="#04140d" fill-opacity=".14"/>
+    <rect x="462" y="280" width="34" height="24" fill="#c9a26b"/>
+    <rect x="462" y="280" width="34" height="6" fill="#e2c08f"/>
+    <rect x="476" y="280" width="6" height="24" fill="#b08752"/>
+    <g transform="translate(402 320)">
+     <ellipse cx="12" cy="6" rx="58" ry="8" fill="#04140d" fill-opacity=".18"/>
+     <rect x="-34" y="-30" width="68" height="30" rx="6" fill="url(#metal)"/>
+     <rect x="-34" y="-30" width="68" height="5" rx="2" fill="#5d6561"/>
+     <rect x="-18" y="-52" width="36" height="24" rx="8" fill="#00a86b"/>
+     <rect x="-18" y="-52" width="12" height="24" rx="6" fill="#3fd39a"/>
+     <g transform="translate(0 -46) rotate(25)">
+      <rect x="-11" y="-110" width="22" height="116" rx="11" fill="url(#metal)"/>
+      <rect x="-11" y="-110" width="6" height="116" rx="3" fill="#5d6561"/>
+      <circle r="14" fill="#00a86b"/><circle r="5" fill="#04140d"/>
+      <g transform="translate(0 -104) rotate(140)">
+       <rect x="-9" y="-92" width="18" height="98" rx="9" fill="url(#metal)"/>
+       <rect x="-9" y="-92" width="5" height="98" rx="2.5" fill="#5d6561"/>
+       <circle r="11" fill="#00a86b"/><circle r="4" fill="#04140d"/>
+       <g transform="translate(0 -92)" stroke="#121514" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-12 0v-14M12 0v-14M-12 0h24"/></g>
+      </g>
+     </g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band pinkband" aria-labelledby="fit-h">
+ <div class="in">
+  <h2 id="fit-h"><span class="zh">这项服务适合什么样的问题</span><span class="en">Which problems this suits</span></h2>
+  <p class="lead"><span class="zh">"先模拟、后部署"不是万能的。下面这些信号越多，越值得聊一聊。</span><span class="en">Simulation-first is not the answer to everything. The more of these signs you recognise, the more worthwhile a conversation is.</span></p>
+  <div class="two">
+   <div>
+    <h3><span class="zh">适合</span><span class="en">A good fit</span></h3>
+    <ul class="ticks">
+     <li><span class="zh">设备或流程靠有经验的人手动调整，经验难以传承</span><span class="en">A machine or process is tuned by hand by experienced people, and that know-how is hard to pass on</span></li>
+     <li><span class="zh">在真实设备上试错太贵、太慢或有危险</span><span class="en">Trial and error on the real equipment is expensive, slow or unsafe</span></li>
+     <li><span class="zh">已有一些运行数据、机理模型或现成的仿真软件</span><span class="en">You already have some operating data, a physics model or simulation software</span></li>
+     <li><span class="zh">想先看清可行性和风险，再决定投入多少</span><span class="en">You want to see feasibility and risks before deciding how much to invest</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3><span class="zh">不太适合</span><span class="en">Probably not a fit</span></h3>
+    <ul class="ticks no">
+     <li><span class="zh">纯软件流程，例如客服或文档处理。这类问题有更合适的现成工具</span><span class="en">Purely software workflows such as customer service or document handling. Off-the-shelf tools serve these better</span></li>
+     <li><span class="zh">要求一两周内上线到生产环境</span><span class="en">Production go-live needed within a week or two</span></li>
+     <li><span class="zh">现场完全无法提供数据，也不允许接入设备</span><span class="en">No data can be shared and no access to the equipment is possible</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="stages" aria-labelledby="st-h">
+ <div class="in">
+  <h2 id="st-h"><span class="zh">五个阶段，每一步都有交付物和验收标准</span><span class="en">Five stages, each with a deliverable and an acceptance test</span></h2>
+  <p class="lead"><span class="zh">你可以只买其中一个阶段，也可以从头做到尾。每个阶段结束时你都拿到能独立使用的成果，再决定要不要继续。</span><span class="en">Buy a single stage or the whole path. Each stage ends with something you can use on its own, and only then do you decide whether to continue.</span></p>
+  <div class="track" id="track"></div>
+  <div id="stagelist"></div>
+ </div>
+</section>
+
+<section class="band dark" id="risk" aria-labelledby="rk-h">
+ <div class="in">
+  <h2 id="rk-h"><span class="zh">风险怎么控制</span><span class="en">How risk is handled</span></h2>
+  <p class="lead"><span class="zh">把 AI 接到真实设备上，最大的顾虑是出错。整个流程就是围绕"随时可以停、可以退"设计的。</span><span class="en">The biggest worry about connecting AI to real equipment is failure. The whole process is designed so you can stop or step back at any point.</span></p>
+  <div class="risk">
+   <div><h3><span class="zh">按阶段验收</span><span class="en">Stage gates</span></h3><p><span class="zh">每个阶段开始前写明验收标准。没达到，就不进入下一阶段。</span><span class="en">Acceptance criteria are written before each stage starts. If they are not met, the next stage does not begin.</span></p></div>
+   <div><h3><span class="zh">先在模拟里出错</span><span class="en">Fail in simulation first</span></h3><p><span class="zh">危险工况、极端参数都先在模拟中反复测试，并列出 Agent 失败的场景。</span><span class="en">Dangerous conditions and extreme parameters are tested repeatedly in simulation, and the agent's failure cases are listed for you.</span></p></div>
+   <div><h3><span class="zh">硬性安全约束</span><span class="en">Hard safety limits</span></h3><p><span class="zh">你定义"绝不允许"的操作范围，Agent 的输出在这个范围外会被拦截。</span><span class="en">You define what must never happen, and any agent output outside those limits is blocked.</span></p></div>
+   <div><h3><span class="zh">随时回退</span><span class="en">Always reversible</span></h3><p><span class="zh">上线后保留人工接管，并可一键切回原来的控制方式。</span><span class="en">After go-live, operators can take over and switch back to the original control at any time.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="examples" aria-labelledby="ex-h">
+ <div class="in">
+  <h2 id="ex-h"><span class="zh">这种方法已经在哪些地方被证明可行</span><span class="en">Where this approach has already worked</span></h2>
+  <p class="note"><span class="zh">以下是公开发表的第三方工作，用来说明"先在模拟中训练、再部署到现实"能解决哪类问题。它们不是 The Agent Bank 的项目或客户。</span><span class="en">These are published third-party results, shown to illustrate what simulation-first training can do. They are not projects or clients of The Agent Bank.</span></p>
+  <div class="cases" id="cases"></div>
+ </div>
+</section>
+
+<section class="band pinkband" id="data" aria-labelledby="dt-h">
+ <div class="in">
+  <h2 id="dt-h"><span class="zh">你的数据和成果归你</span><span class="en">Your data and results stay yours</span></h2>
+  <div class="dl">
+   <div><h3><span class="zh">先签保密协议</span><span class="en">NDA first</span></h3><p><span class="zh">涉及具体工艺和数据之前，可以先签保密协议。</span><span class="en">We can sign an NDA before you share any process details or data.</span></p></div>
+   <div><h3><span class="zh">数据可以不出你的环境</span><span class="en">Data can stay in your environment</span></h3><p><span class="zh">训练和评估可以在你的服务器或云账号里完成。</span><span class="en">Training and evaluation can run on your own servers or cloud account.</span></p></div>
+   <div><h3><span class="zh">交付物归你所有</span><span class="en">You own the deliverables</span></h3><p><span class="zh">为你开发的模拟环境、模型和代码，交付后归你所有。</span><span class="en">The simulation, models and code built for you are yours once delivered.</span></p></div>
+   <div><h3><span class="zh">不公开你的名字</span><span class="en">Your name stays private</span></h3><p><span class="zh">没有你的书面同意，不会对外提及你的公司或项目。</span><span class="en">Your company and project are never mentioned publicly without your written consent.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="ab-h">
+ <div class="in">
+  <div class="card">
+   <div class="mono" aria-hidden="true"></div>
+   <h3>The Agent Bank</h3>
+   <p style="margin:0;color:var(--soft)"><span class="zh">从模拟到现场的 Agent 构建服务</span><span class="en">Agent building from simulation to the real site</span></p>
+   <ul class="kv">
+    <li><b><span class="zh">技术范围</span><span class="en">Technical scope</span></b><span class="zh">物理过程数值模拟、强化学习、多智能体、路径规划、机器人控制</span><span class="en">Numerical simulation of physical processes, reinforcement learning, multi-agent systems, path planning, robot control</span></li>
+    <li><b><span class="zh">你的联系人</span><span class="en">Your contact</span></b><span class="zh">一位项目经理，从第一封邮件跟到项目结束</span><span class="en">One project manager, from the first email to the end of the project</span></li>
+    <li><b><span class="zh">沟通方式</span><span class="en">How we communicate</span></b><span class="zh">以邮件为主，需要时再安排会议</span><span class="en">Mainly by email, with meetings only when needed</span></li>
+    <li><b><span class="zh">语言</span><span class="en">Languages</span></b>中文 · English</li>
+   </ul>
+  </div>
+  <div>
+   <h2 id="ab-h"><span class="zh">只做这一件事的小公司</span><span class="en">A small company that does one thing</span></h2>
+   <p class="lead"><span class="zh">The Agent Bank 刻意保持小规模，同一时间只接少量项目，不转包。</span><span class="en">The Agent Bank stays small on purpose. It takes on only a few projects at a time and does not subcontract.</span></p>
+   <p><span class="zh">我们的出发点是数值模拟和强化学习这两门功夫。数值模拟回答"模拟器在哪些工况下可信、误差有多大"；强化学习回答"怎样在模拟里把控制策略练好"。两者缺一，Agent 都很难在现场站得住。</span><span class="en">The work rests on two disciplines. Numerical simulation answers under which conditions the simulator can be trusted and how large its error is. Reinforcement learning answers how to train a good control policy inside it. Without both, an agent rarely holds up on a real site.</span></p>
+   <p><span class="zh">所以每个项目都从同一个问题开始：模拟器和现实差多远？Agent 在模拟里学得再好，也只有在这个问题回答清楚之后，才值得搬到现场。</span><span class="en">So every project starts with the same question: how far is the simulator from reality? However well an agent does in simulation, it is only worth moving to the real site once that question has a clear answer.</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="band green contact" id="contact" aria-labelledby="ct-h">
+ <div class="in">
+  <div>
+   <h2 id="ct-h"><span class="zh">用几句话描述你的需求</span><span class="en">Describe your need in a few lines</span></h2>
+   <p class="lead"><span class="zh">不需要准备完整资料，也不需要先确定预算。告诉我们你想自动化什么、现在怎么做，就够了。全程以邮件沟通，不必约时间开会。</span><span class="en">No full documentation or budget needed yet. Tell us what you want to automate and how it is done today. That is enough. Everything runs by email, with no need to book a meeting.</span></p>
+   <ol class="next">
+    <li><span class="zh">项目经理在两个工作日内用邮件回复你</span><span class="en">A project manager replies by email within two working days</span></li>
+    <li><span class="zh">免费的书面初步评估：是否适合、可能的路线、还需要哪些资料</span><span class="en">A free written first assessment: whether it fits, a likely route, and what else we need</span></li>
+    <li><span class="zh">适合的话，给出可行性诊断的范围和固定报价</span><span class="en">If it fits, the scope and fixed price of a feasibility diagnosis</span></li>
+   </ol>
+  </div>
+  <form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+   <div><label for="f-name"><span class="zh">你的名字</span><span class="en">Your name</span></label><input id="f-name" name="name" autocomplete="name"></div>
+   <div><label for="f-org"><span class="zh">公司或机构</span><span class="en">Company or institution</span> <small><span class="zh">选填</span><span class="en">optional</span></small></label><input id="f-org" name="org" autocomplete="organization"></div>
+   <div class="full"><label for="f-mail"><span class="zh">邮箱</span><span class="en">Email</span></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+   <div class="full"><label for="f-what"><span class="zh">想自动化的是什么？</span><span class="en">What do you want to automate?</span></label><textarea id="f-what" name="what" required data-zh="例如：一台真空镀膜设备的工艺参数调节" data-en="e.g. tuning process parameters on a vacuum coating machine"></textarea></div>
+   <div class="full"><label for="f-now"><span class="zh">现在是怎么做的？</span><span class="en">How is it done today?</span> <small><span class="zh">选填</span><span class="en">optional</span></small></label><textarea id="f-now" name="now" data-zh="例如：两位工程师根据经验每天手动调整" data-en="e.g. two engineers adjust it by hand every day from experience"></textarea></div>
+   <div><label for="f-data"><span class="zh">已有哪些数据或模型？</span><span class="en">What data or models exist?</span></label>
+    <select id="f-data" name="data">
+     <option value="" data-zh="请选择" data-en="Choose one"></option>
+     <option data-zh="有运行数据" data-en="Operating data"></option>
+     <option data-zh="有机理模型或仿真软件" data-en="A physics model or simulation software"></option>
+     <option data-zh="两者都有" data-en="Both"></option>
+     <option data-zh="都还没有" data-en="Neither yet"></option>
+     <option data-zh="不确定" data-en="Not sure"></option>
+    </select></div>
+   <div><label for="f-when"><span class="zh">希望什么时候开始？</span><span class="en">When would you like to start?</span></label>
+    <select id="f-when" name="when">
+     <option value="" data-zh="请选择" data-en="Choose one"></option>
+     <option data-zh="尽快" data-en="As soon as possible"></option>
+     <option data-zh="三个月内" data-en="Within three months"></option>
+     <option data-zh="半年内" data-en="Within six months"></option>
+     <option data-zh="还在了解" data-en="Just exploring"></option>
+    </select></div>
+   <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+   <input type="hidden" name="_subject" id="f-subject" value="">
+   <input type="hidden" name="language" id="f-lang" value="">
+   <p class="err" id="err" role="alert"></p>
+   <div class="full"><button class="btn" type="submit" id="f-send"><span class="zh">提交需求</span><span class="en">Send my request</span></button></div>
+   <p class="fine"><span class="zh">提交后，我们会在两个工作日内用邮件回复到你填写的邮箱。你的信息只用于回复这次咨询。</span><span class="en">After you submit, we reply by email to the address you gave within two working days. Your details are used only to answer this enquiry.</span></p>
+   <div id="out" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="fq-h">
+ <div class="in">
+  <h2 id="fq-h"><span class="zh">常见问题</span><span class="en">Common questions</span></h2>
+  <div id="faqlist"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <div><b style="color:#fff">The Agent Bank</b><br><span class="zh">从模拟到现场的 Agent 构建服务</span><span class="en">Agent building from simulation to the real site</span></div>
+  <div><a href="#contact"><span class="zh">通过需求表单联系我们</span><span class="en">Contact us through the request form</span></a><br><span class="zh">页面更新于 2026 年 12 月 · © 2026 The Agent Bank</span><span class="en">Page updated December 2026 · © 2026 The Agent Bank</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const S=[
+ {id:'s1',zh:'可行性诊断',en:'Feasibility diagnosis',
+  szh:'先判断值不值得做，以及该怎么做。',sen:'First decide whether it is worth doing, and how.',
+  d:['现场或远程了解流程、设备和约束；判断是否适合"先模拟、后部署"，还是传统控制或优化就够；估算数据和建模的难度。','We study the process, equipment and constraints on site or remotely, judge whether simulation-first is right or whether classical control or optimisation is enough, and estimate the data and modelling effort.'],
+  g:['一份可行性报告：推荐路线、主要风险、后续阶段的范围和报价。','A feasibility report: recommended route, main risks, and the scope and price of the later stages.'],
+  p:['一两位熟悉现场的人的时间；流程说明、现有控制方式、可共享的数据样本。','Time from one or two people who know the site; a process description, the current control method, and any data samples you can share.'],
+  a:['你拿到报告，再决定是否继续。','You receive the report and decide whether to continue.']},
+ {id:'s2',zh:'模拟环境构建与校准',en:'Simulation build and calibration',
+  szh:'搭出能代表你现场的模拟器，并量化它和现实的差距。',sen:'A simulator that represents your site, with its gap to reality measured.',
+  d:['用物理机理模型、数据驱动模型或两者结合搭建模拟环境，再用真实运行数据校准。','We build the simulation from physics models, data-driven models or both, then calibrate it against real operating data.'],
+  g:['可运行的模拟环境和源代码，以及校准报告，说明在哪些工况下误差可以接受。不训练 Agent，它本身也能用于方案评估和人员培训。','A working simulator with source code, plus a calibration report showing where its error is acceptable. Even without an agent it is useful for evaluating options and training staff.'],
+  p:['历史运行数据、设备参数、图纸或机理资料。','Historical operating data, equipment parameters, drawings or physics documentation.'],
+  a:['在约定的验证数据上，关键指标的误差在约定范围内。','On agreed validation data, the error on key metrics falls within the agreed range.']},
+ {id:'s3',zh:'在模拟中训练 Agent',en:'Training the agent in simulation',
+  szh:'让 Agent 在模拟里安全地试错成千上万次。',sen:'The agent makes its thousands of mistakes safely, in simulation.',
+  d:['用强化学习等方法训练控制策略，加入安全约束，随机化参数以覆盖现场可能遇到的工况，并与现有控制方式对比。','We train the control policy with reinforcement learning or related methods, add safety constraints, randomise parameters to cover the conditions your site may meet, and compare against your current control.'],
+  g:['训练好的策略、对比评测报告、已知失败场景清单。','The trained policy, a comparison report and a list of known failure cases.'],
+  p:['目标和约束的定义：什么算好，什么绝不允许。','Your definition of the goal and the limits: what counts as good, and what must never happen.'],
+  a:['在模拟测试集上达到约定指标，且不违反安全约束。','Agreed metrics are met on the simulation test set without breaking any safety limit.']},
+ {id:'s4',zh:'现场部署',en:'Deployment to the real site',
+  szh:'分三步上线，每一步都可以停下或退回。',sen:'Go-live in three steps, each of which can be paused or reversed.',
+  d:['先接入你的现有系统，再按下面三步逐步放权。','We connect to your existing system, then hand over control in the three steps below.'],
+  g:['部署好的系统、运行与回退手册、每一步的验收记录。','The deployed system, an operating and rollback manual, and acceptance records for each step.'],
+  p:['接入控制系统或设备接口的权限，以及现场人员的配合。','Access to the control system or equipment interface, and support from site staff.'],
+  a:['每一步都有书面通过标准，达到后才进入下一步。','Each step has written pass criteria that must be met before the next.'],
+  steps:[['影子模式：只看不动，与实际操作对比','Shadow mode: observes only, compared with actual operation'],['人工确认：Agent 提建议，人批准后执行','Human-confirmed: the agent proposes, a person approves'],['自主运行：保留人工接管和回退','Autonomous: with operator takeover and rollback']]},
+ {id:'s5',zh:'持续迭代',en:'Continuous improvement',
+  szh:'现场在变，模拟器和 Agent 也跟着变。',sen:'Your site changes, and so do the simulator and the agent.',
+  d:['收集现场运行数据，回流校准模拟器，定期重新训练和评估；设备或工况变化时及时调整。','We collect field data, feed it back to recalibrate the simulator, retrain and re-evaluate on a schedule, and adjust when equipment or conditions change.'],
+  g:['定期报告，以及更新后的模型和模拟器。','Regular reports, plus updated models and simulator.'],
+  p:['持续访问运行数据。','Ongoing access to operating data.'],
+  a:['按月或按季度约定，可随时停止。','Agreed monthly or quarterly, and can be stopped at any time.']}
+];
+const C=[
+ {tz:'化工过程控制',te:'Chemical process control',hz:'蒸馏塔连续 35 天由 AI 自主控制',he:'A distillation column run autonomously by AI for 35 days',
+  wz:'横河电机与 JSR 先用工厂模拟器生成 AI 控制模型，经安全检查后接入现有控制系统。2022 年在一座蒸馏塔上连续自主控制 840 小时，据公告稳定了产品质量并节省了能源。',
+  we:'Yokogawa and JSR first generated the AI control model with a plant simulator, then connected it to the existing control system after safety checks. In 2022 it controlled a distillation column for 840 hours straight; the announcement reports stable quality and energy savings.',
+  rz:'对应：过去靠熟练操作员手动调节的连续生产流程。',re:'Relevant to: continuous processes that used to rely on skilled operators adjusting by hand.',
+  src:'Yokogawa press release, 2022',url:'https://yokogawa.com/news/press-releases/2022/2022-03-22'},
+ {tz:'科研装置',te:'Scientific instruments',hz:'在模拟中学会控制核聚变装置的磁场',he:'Learning to control a fusion device\'s magnetic field in simulation',
+  wz:'DeepMind 与瑞士洛桑联邦理工学院在模拟器中训练一个神经网络，同时控制 TCV 托卡马克的全部磁线圈，再在真实装置上验证，把等离子体塑造成多种形状。',
+  we:'DeepMind and EPFL trained a single neural network in simulation to drive all the magnetic coils of the TCV tokamak, then validated it on the real device, shaping the plasma into several configurations.',
+  rz:'对应：精密、昂贵、实验机时有限的科研仪器。',re:'Relevant to: precise, expensive instruments with limited experiment time.',
+  src:'Degrave et al., Nature 602, 2022',url:'https://www.doi.org/10.1038/s41586-021-04301-9'},
+ {tz:'机器人',te:'Robotics',hz:'用真实数据校准模拟器，四足机器人直接上手',he:'A simulator calibrated on real data, transferred straight to a legged robot',
+  wz:'苏黎世联邦理工学院用真实机器人采集的数据学出关节执行器模型，放进模拟器；在模拟中训练的运动策略随后直接用于真实的 ANYmal 四足机器人。',
+  we:'ETH Zurich learned a model of the joint actuators from data recorded on the physical robot and placed it in the simulator. Locomotion policies trained in that simulation were then used on the real ANYmal robot.',
+  rz:'对应：正是第二阶段"用真实数据校准模拟器"的做法。',re:'Relevant to: exactly the stage-two practice of calibrating the simulator with real data.',
+  src:'Hwangbo et al., Science Robotics, 2019',url:'https://arxiv.org/abs/1901.08652'},
+ {tz:'户外自主系统',te:'Autonomous field systems',hz:'平流层气球导航，在模拟中训练后实地飞行 39 天',he:'Stratospheric balloon navigation, trained in simulation, flown for 39 days',
+  wz:'Loon 团队让控制器在模拟器中积累了数千万小时的模拟飞行，之后在太平洋上空进行了 39 天实测，据其报告比原有导航系统更常停留在目标范围内，且用电更少。',
+  we:'The Loon team trained its controller on tens of millions of simulated flight hours, then tested it for 39 days over the Pacific; they report it stayed in range of the target more often than the previous system while using less power.',
+  rz:'对应：环境多变、无法在现实中反复试错的系统。',re:'Relevant to: systems in changing environments where real-world trial and error is impossible.',
+  src:'Bellemare et al., Nature, 2020 · Loon blog',url:'https://www.x.company/blog/posts/drifting-efficiently-through-the-stratosphere-using-deep-reinforcement-learning/'}
+];
+const F=[
+ ['价格怎么算？','How is pricing set?','每个阶段单独报价。可行性诊断范围小，价格固定；后续阶段在诊断之后，根据工作量给出报价。','Each stage is priced separately. The feasibility diagnosis is small and fixed-price; later stages are quoted after it, based on the work involved.'],
+ ['没有现成的模拟器可以吗？','What if we have no simulator?','可以。搭建模拟环境就是第二阶段的工作。诊断时会先判断用机理模型、数据驱动模型还是两者结合。','That is fine. Building the simulation is stage two. The diagnosis decides whether physics models, data-driven models or both fit best.'],
+ ['我们的数据很少，行吗？','We have very little data. Is that a problem?','机理模型可以弥补一部分数据不足。诊断时会告诉你还缺哪些数据，以及用最低成本补齐的办法。','Physics models can make up for part of the gap. The diagnosis tells you which data are missing and the cheapest way to collect them.'],
+ ['一定要用强化学习吗？','Does it have to be reinforcement learning?','不一定。如果传统控制或优化方法已经够用，诊断报告会直接这么建议。','No. If classical control or optimisation is enough, the diagnosis report will say so.'],
+ ['可以只买其中一个阶段吗？','Can I buy just one stage?','可以。例如只要一个校准好的模拟环境，用来评估改造方案或培训操作人员。','Yes. For example, just a calibrated simulator to evaluate upgrade options or train operators.'],
+ ['一定要开会或打电话吗？','Do we have to meet or call?','不需要。需求确认、评估和进度汇报都可以用邮件完成。只有在部署阶段需要现场配合时，才会和你约定时间。','No. Requirements, assessments and progress reports can all be handled by email. A time is arranged with you only when deployment needs support on site.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b=(z,e)=>`<span class="zh">${esc(z)}</span><span class="en">${esc(e)}</span>`;
+document.getElementById('track').innerHTML=S.map(s=>`<a href="#${s.id}">${b(s.zh,s.en)}</a>`).join('');
+document.getElementById('stagelist').innerHTML=S.map(s=>`<article class="stage" id="${s.id}"><div><h3>${b(s.zh,s.en)}</h3><p class="sum">${b(s.szh,s.sen)}</p></div><div class="grid4">
+<div><b>${b('我们做什么','What we do')}</b><p>${b(s.d[0],s.d[1])}</p>${s.steps?`<div class="steps3">${s.steps.map(x=>`<span>${b(x[0],x[1])}</span>`).join('')}</div>`:''}</div>
+<div><b>${b('你得到什么','What you get')}</b><p>${b(s.g[0],s.g[1])}</p></div>
+<div><b>${b('需要你提供','What you provide')}</b><p>${b(s.p[0],s.p[1])}</p></div>
+<div><b>${b('怎样算完成','How it is accepted')}</b><p>${b(s.a[0],s.a[1])}</p></div></div></article>`).join('');
+document.getElementById('cases').innerHTML=C.map(c=>`<article class="case"><span class="tag">${b(c.tz,c.te)}</span><h3>${b(c.hz,c.he)}</h3><p>${b(c.wz,c.we)}</p><p class="why">${b(c.rz,c.re)}</p><p class="src"><a href="${esc(c.url)}" rel="noopener">${esc(c.src)}</a></p></article>`).join('');
+document.getElementById('faqlist').innerHTML=F.map(f=>`<details><summary>${b(f[0],f[1])}</summary><p>${b(f[2],f[3])}</p></details>`).join('');
+
+const root=document.documentElement;
+const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
+ for(const el of document.querySelectorAll('[data-zh]')){const v=el.dataset[l];if(el.tagName==='OPTION')el.textContent=v;else el.placeholder=v}
+ document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('tab-lang',l)}catch(e){}};
+let start='zh';
+try{start=localStorage.getItem('tab-lang')||''}catch(e){start=''}
+if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
+if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
+setL(start);
+for(const bt of document.querySelectorAll('.lang button'))bt.addEventListener('click',()=>setL(bt.dataset.set));
+
+const f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
+const T={zh:{need:'请填写邮箱和想自动化的内容。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到你的需求。我们会在两个工作日内用邮件回复到你填写的邮箱。',bad:'提交没有成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上才会真正发送，这次内容没有发出。'},
+ en:{need:'Please fill in your email and what you want to automate.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Thank you, we have your request. We will reply by email to the address you gave within two working days.',bad:'Your request did not go through, possibly a network problem. Please try again in a moment.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
+const show=(k,cls)=>{const t=T[root.dataset.l==='zh'?'zh':'en'];out.className=cls;out.textContent=t[k]};
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const t=T[root.dataset.l==='zh'?'zh':'en'];
+ const mail=document.getElementById('f-mail').value.trim(),what=document.getElementById('f-what').value.trim();
+ out.className='';
+ if(!mail||!what){err.textContent=t.need;return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent=t.mail;return}
+ err.textContent='';
+ document.getElementById('f-subject').value='The Agent Bank: '+what.slice(0,60);
+ document.getElementById('f-lang').value=root.dataset.l;
+ if(!/(^|\.)theagentbank\.com$|\.github\.io$/.test(location.hostname)){show('pre','bad');return}
+ send.disabled=true;const old=send.innerHTML;send.textContent=t.sending;
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+  if(!r.ok)throw new Error(r.status);
+  f.reset();show('ok','ok');
+ }catch(x){show('bad','bad')}
+ finally{send.disabled=false;send.innerHTML=old}
+});
+}
+</script>
+</body>
+</html>
