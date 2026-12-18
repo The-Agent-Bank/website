@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溃坝水流（液体）｜验证案例｜The Agent Bank</title>
+<meta name="description" content="水柱倒塌后，水头向前推进。计时起点用小水柱标定，大水柱平均相差 3%，最大 7%。 After a water column collapses, the front moves forward. The start time was calibrated on the small column; on the large column the mean difference is 3% and the largest 7%.">
+<link rel="canonical" href="https://www.theagentbank.com/cases/dam-break/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.theagentbank.com/cases/dam-break/">
+<meta property="og:title" content="溃坝水流（液体）｜验证案例｜The Agent Bank"><meta property="og:description" content="水柱倒塌后，水头向前推进。计时起点用小水柱标定，大水柱平均相差 3%，最大 7%。">
+<meta property="og:image" content="https://www.theagentbank.com/sims/hero_poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+html[data-l=zh] .en,html[data-l=en] .zh{display:none!important}
+a{color:var(--em2)}
+.in{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink);font-size:18px}
+.logo small{font-weight:500;color:var(--ink2);font-size:14px;margin-left:8px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:5px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--em);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--em2)}.btn.sm{padding:7px 14px;font-size:15px}
+section{padding:72px 0}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 16px;max-width:20em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 4px}
+.tags{color:var(--ink2);font-size:15px;letter-spacing:.02em}
+.lead{color:var(--ink2);max-width:46em;margin:0 0 22px}
+.hero{padding:40px 0 56px;background:linear-gradient(#fff,var(--bg))}
+.hero .cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:28px}
+.hv{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9eef2}
+.hv video{display:block;width:100%;height:auto}
+.hv svg{position:absolute;inset:0;width:100%;height:100%}
+.hv .tagbox{position:absolute;left:12px;top:10px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.85);border-radius:8px;padding:4px 10px;display:flex;gap:14px;align-items:center}
+.hv .replay{position:absolute;right:10px;top:10px;font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.9);border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}
+.cap{color:var(--ink2);font-size:15px;margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0 10px}
+.legend i{display:inline-block;margin-right:-8px}
+.legend .ln{width:20px;height:2px;background:var(--sim)}
+.legend .dt{width:9px;height:9px;border-radius:50%;background:var(--exp)}
+.legend .dt2{width:9px;height:9px;border-radius:50%;background:var(--sim)}
+.legend .ln2{width:20px;height:2px;background:var(--exp)}
+.legend .dash{width:20px;height:0;border-top:2px dashed var(--exp)}
+.grid8{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid8 li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 6px}
+.grid8 p{margin:0 0 10px;color:var(--ink2);font-size:15px}
+.alt{background:var(--bg)}
+.benches{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.bench .media{background:#20262c;display:flex;justify-content:center}
+.bench .media video{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+.bench#b-dam .media{background:#e9eef2}
+.bench .body{padding:16px 18px 14px}
+.bench .body p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+.bench .res{color:var(--ink)!important;font-weight:500}
+.chart{margin:8px 0 0;height:190px}.chart svg{width:100%;height:100%;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink2)}
+.limit{margin:20px 0 0;color:var(--ink2);font-size:15px}
+.dl{margin-top:14px}
+.prec{margin-top:44px}.prec h3{font-size:20px}
+.prec ul{list-style:none;padding:0;margin:10px 0 0}
+.prec li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.prec li b{color:var(--ink);margin-right:8px}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.steps li>b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+.steps p{margin:0;color:var(--ink2);font-size:15px}
+.formwrap{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;margin-top:20px}
+.covers ul{padding-left:20px;margin:8px 0;color:var(--ink2)}
+form{display:grid;gap:16px}
+form label.f{font-weight:700;display:block;margin-bottom:6px}
+form small{font-weight:400;color:var(--ink2)}
+input[type=email],input[type=text],textarea{width:100%;font:inherit;border:1px solid #c7d0d8;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:120px}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:15px}
+.fine{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.err{color:#b3261e;font-size:14px;margin:0;min-height:1em}
+#out.ok{color:var(--em2)}#out.bad{color:#b3261e}
+.hp{position:absolute;left:-9999px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:6px;padding:0}
+details{border-top:1px solid var(--line);padding:14px 0}details summary{cursor:pointer;font-weight:700}
+details p{color:var(--ink2);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink2);font-size:14px}
+.tip{position:fixed;pointer-events:none;background:#16202a;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
+@media (max-width:900px){.grid8{grid-template-columns:1fr 1fr}.benches{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.formwrap{grid-template-columns:1fr}}
+@media (max-width:520px){.grid8{grid-template-columns:1fr}header .logo small{display:none}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){video.sim{display:none}.bench .media,.hv{background-size:cover}}
+
+header nav a.nl{color:var(--ink);text-decoration:none;font-size:15px}
+header nav a.nl[aria-current=page]{color:var(--em2);font-weight:700}
+.hero2{padding:36px 0 48px;background:linear-gradient(#fff,var(--bg))}
+.hero2 .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.car{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#20262c;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.car .sl{position:absolute;inset:0;opacity:0;transition:opacity .15s ease;pointer-events:none}.car .sl.on{opacity:1}.car .sl.lt{background:#e9eef2}.car .sl.dk{background:#20262c}.car .sl.kd{background:#1c2126}
+.car video{display:block;width:100%;height:100%;object-fit:contain}.car .sl.lt video{object-position:50% 100%}
+.car .ov span{position:absolute;left:1.6%;max-width:13%;font-size:clamp(10px,1.45vw,14px);line-height:1.25;color:#55606b;font-weight:500}.car .ov span.ai{color:#1f6cb4}.car .ov .lg{font-weight:400;font-size:clamp(9px,1.2vw,12px)}.car .ov .lg i{display:inline-block;width:14px;height:2px;background:#8a939c;vertical-align:middle;margin-right:4px}.car .ov .lg.ai i{background:#1f6cb4}
+.car .ar{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(22,32,42,.55);color:#fff;font-size:22px;line-height:38px;text-align:center;padding:0;cursor:pointer;z-index:2;opacity:.8}
+.car .ar:hover,.car .ar:focus-visible{opacity:1}.car .ar.pv{left:10px}.car .ar.nx{right:10px}
+.cdots{display:flex;justify-content:center;gap:2px;margin:10px 0 2px}.cdots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cdots button i{display:block;width:8px;height:8px;border-radius:50%;background:#c4ccd3;transition:background .2s,transform .2s}.cdots button[aria-current=true] i{background:var(--sim);transform:scale(1.25)}
+.ccap{min-height:2.9em;text-align:center}
+.hero2 h1{margin-top:8px}
+.hero2 .lead{font-size:18px}
+.hero2 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c7d0d8}.btn.ghost:hover{background:var(--bg)}
+.hvid{border-radius:14px;overflow:hidden;background:#20262c;border:1px solid var(--line)}
+.hvid video,.hvid img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+.band{background:#16202a;color:#fff;padding:64px 0}
+.band .big{font-size:clamp(24px,3.4vw,38px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 18px;max-width:22em}
+.band p{color:#c9d2da;max-width:44em;margin:0 0 14px}
+.band a{color:#7fe0b8}
+.three{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three li{border-top:3px solid var(--em);padding:14px 2px 0}
+.three p{margin:0;color:var(--ink2);font-size:15px}
+.excard{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px;text-decoration:none;color:inherit}
+.excard:hover{border-color:#b7c3cc}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.excard p{color:var(--ink2);margin:0 0 12px}
+.excard .chart{height:220px;margin:0}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.exgrid .excard{grid-template-columns:1fr;margin-top:0;align-content:start}.exgrid .excard .chart{height:200px}
+.thumbs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.thumbs a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thumbs a:hover{border-color:#b7c3cc}
+.thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#20262c}
+.thumbs div{padding:10px 12px}.thumbs h3{font-size:16px}.thumbs p{margin:0;font-size:14px;color:var(--ink2)}
+.more{display:inline-block;margin-top:14px}
+.steps3{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:8px 0 22px;color:var(--ink2);font-size:15px}
+.steps3 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.narrow{max-width:760px}
+.label{display:block;font-size:14px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.label.ext{color:#234a73;background:#eaf2fb;border-color:#c5d9ef}
+article.doc h1{font-size:clamp(26px,3.6vw,40px)}
+article.doc h2{font-size:22px;margin:34px 0 8px}
+article.doc p,article.doc li{color:var(--ink2)}
+article.doc ul{padding-left:20px}article.doc li{margin:4px 0}
+table.t{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+table.t th{color:var(--ink2);font-weight:500}table.t td.n{font-variant-numeric:tabular-nums}
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 4px;margin:14px 0}
+.fig .chart{height:300px}
+.ext li{margin:0 0 14px}.ext b{color:var(--ink)}
+.caseg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.caseg a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.caseg a:hover{border-color:#b7c3cc}
+.caseg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#20262c}
+.caseg div{padding:14px 16px}.caseg p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.cmedia{background:#20262c;border-radius:14px;overflow:hidden;display:flex;justify-content:center;margin:10px 0 6px}
+.cmedia video{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.cmedia.light{background:#e9eef2}
+.res{font-weight:500;color:var(--ink)!important}
+dl.facts{margin:10px 0}dl.facts dt{font-weight:700;color:var(--ink);margin-top:12px}dl.facts dd{margin:2px 0 0;color:var(--ink2)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.ctab{margin:30px 0 0;padding:20px;border-radius:12px;background:var(--bg);display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ctab p{margin:0;color:var(--ink)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
+@media (max-width:900px){.hero2 .in{grid-template-columns:1fr;gap:22px}.hvid video,.hvid img{max-height:52vh}
+ .three{grid-template-columns:1fr}.excard{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}.caseg{grid-template-columns:1fr}}
+@media (max-width:520px){header nav a.nl{display:none}.thumbs{grid-template-columns:1fr 1fr}.thumbs div{padding:8px}.thumbs h3{font-size:14px}.thumbs p{font-size:13px}}
+</style>
+</head>
+<body data-tzh="溃坝水流（液体）｜验证案例｜The Agent Bank" data-ten="Dam break (liquid) | Benchmarks | The Agent Bank">
+<header><div class="in">
+ <a class="logo" href="../../">The Agent Bank</a>
+ <nav><a class="nl" href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a class="nl" href="../../cases/" aria-current=page><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="true">中文</button><button id="b-en" data-set="en" aria-pressed="false">EN</button></div>
+ <a class="btn sm" href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
+</div></header>
+<main>
+<section><div class="in narrow"><article class="doc">
+ <p class="tags"><a href="../../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a></p>
+ <h1><span class="zh" lang="zh-CN">溃坝水流（液体）</span><span class="en" lang="en">Dam break (liquid)</span></h1>
+ <div class="cmedia light"><video class="sim" muted loop playsinline autoplay preload="metadata" poster="../../sims/dam_poster.png" aria-label="溃坝水流（液体）仿真动画" data-zh-label="溃坝水流（液体）仿真动画" data-en-label="Dam break (liquid) simulation"><source src="../../sims/dam.webm" type="video/webm"><source src="../../sims/dam.mp4" type="video/mp4"></video></div>
+ <div class="fig"><figure class="chart" data-chart="dam" role="img" aria-label="溃坝水流（液体）"></figure><p class="legend"><i class="ln"></i><span class="zh" lang="zh-CN">我们的仿真</span><span class="en" lang="en">Our simulation</span><i class="dt"></i><span class="zh" lang="zh-CN">已发表的实测值</span><span class="en" lang="en">Published measurements</span></p></div>
+ <p class="zh res" lang="zh-CN">水柱倒塌后，水头向前推进。计时起点用小水柱标定，大水柱平均相差 3%，最大 7%。</p><p class="en res" lang="en">After a water column collapses, the front moves forward. The start time was calibrated on the small column; on the large column the mean difference is 3% and the largest 7%.</p>
+ <h2><span class="zh" lang="zh-CN">实验、方法和偏差</span><span class="en" lang="en">Experiment, method and deviations</span></h2>
+ <dl class="facts"><dt><span class="zh" lang="zh-CN">实验</span><span class="en" lang="en">Experiment</span></dt><dd><span class="zh" lang="zh-CN">水柱突然失去挡板，倒塌后沿底面向前流。测量水头位置随时间的变化。</span><span class="en" lang="en">A column of water is released and spreads along the floor. The position of the water front is measured over time.</span></dd><dt><span class="zh" lang="zh-CN">对照数据</span><span class="en" lang="en">Reference data</span></dt><dd><span class="zh" lang="zh-CN">Martin 和 Moyce，1952，两种水柱尺寸。</span><span class="en" lang="en">Martin & Moyce, 1952, two column sizes.</span></dd><dt><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></dt><dd><span class="zh" lang="zh-CN">二维物质点法，弱可压缩流体。底面计入摩擦，摩擦系数取在结果不再变化的范围（0.02 到 0.1）。不计底面摩擦时，水头平均偏快约 15%。</span><span class="en" lang="en">2D material point method, weakly compressible fluid, with floor friction. The friction coefficient was set within the range where results stop changing (0.02 to 0.1). Without floor friction, the front runs about 15% fast on average.</span></dd><dt><span class="zh" lang="zh-CN">标定</span><span class="en" lang="en">Calibration</span></dt><dd><span class="zh" lang="zh-CN">计时起点。原文说明，记录的起始时刻只是"最早可能的时刻"，纸挡板的释放也会影响开头。我们只用小水柱的数据定出起点偏移（无量纲时间 0.21），大水柱的数据留作检验。</span><span class="en" lang="en">The start time. The paper states that its recorded zero time is only the earliest possible moment, and that releasing the paper gate affects the start. We set the start-time offset (0.21 in dimensionless time) from the small column only, and kept the large column for checking.</span></dd><dt><span class="zh" lang="zh-CN">结果</span><span class="en" lang="en">Result</span></dt><dd><span class="zh" lang="zh-CN">大水柱平均相差 3%，最大 7%。小水柱（标定用）最大相差 8%。</span><span class="en" lang="en">For the large column the mean difference is 3% and the largest 7%. For the small column (used for calibration) the largest is 8%.</span></dd><dt><span class="zh" lang="zh-CN">不标定起点时</span><span class="en" lang="en">Without the start-time calibration</span></dt><dd><span class="zh" lang="zh-CN">两组数据从 T = 1.5 起平均相差 6%，最大 13%；最开始一段仿真偏快，最多 15%。</span><span class="en" lang="en">From T = 1.5 on, the mean difference over both columns is 6% and the largest 13%; in the first moments the simulation runs ahead by up to 15%.</span></dd><dt><span class="zh" lang="zh-CN">偏差</span><span class="en" lang="en">Deviation</span></dt><dd><span class="zh" lang="zh-CN">大水柱最后一段（T 约 8 以后）仿真偏慢 5% 到 7%。</span><span class="en" lang="en">For the large column after about T = 8, the simulation runs 5% to 7% slow.</span></dd></dl>
+ <h2><span class="zh" lang="zh-CN">计算设置</span><span class="en" lang="en">Simulation settings</span></h2><table class="t"><tbody><tr><th><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></th><td><span class="zh" lang="zh-CN">二维物质点法，弱可压缩</span><span class="en" lang="en">2D material point method, weakly compressible</span></td></tr><tr><th><span class="zh" lang="zh-CN">分辨率</span><span class="en" lang="en">Resolution</span></th><td><span class="zh" lang="zh-CN">网格 1/64 水柱宽，约 3.3 万个物质点</span><span class="en" lang="en">cell = 1/64 of column width, about 33,000 material points</span></td></tr><tr><th><span class="zh" lang="zh-CN">时间步长</span><span class="en" lang="en">Time step</span></th><td><span class="zh" lang="zh-CN">约 0.00024（无量纲时间）</span><span class="en" lang="en">about 0.00024 (dimensionless time)</span></td></tr><tr><th><span class="zh" lang="zh-CN">标定的参数</span><span class="en" lang="en">Calibrated</span></th><td><span class="zh" lang="zh-CN">计时起点偏移，无量纲时间 0.21（用小水柱）</span><span class="en" lang="en">start-time offset, 0.21 dimensionless (from the small column)</span></td></tr><tr><th><span class="zh" lang="zh-CN">取文献值或常用值的参数</span><span class="en" lang="en">Literature or standard values</span></th><td><span class="zh" lang="zh-CN">水的密度；底面摩擦系数 0.02 到 0.1</span><span class="en" lang="en">water density; floor friction coefficient 0.02 to 0.1</span></td></tr></tbody></table>
+ <h2><span class="zh" lang="zh-CN">参考文献</span><span class="en" lang="en">Reference</span></h2><p>Martin, J. C., Moyce, W. J. (1952). Phil. Trans. R. Soc. A 244, 312–324.</p>
+ <p><a class="zh" lang="zh-CN" href="../../docs/demo-report-zh.pdf">下载演示报告（PDF，含全部 5 个算例）</a><a class="en" lang="en" href="../../docs/demo-report-en.pdf">Download the demo report (PDF, covering all five benchmarks)</a></p>
+ <div class="pn"><span></span><a href="../../cases/silo-discharge/"><span class="zh" lang="zh-CN">料仓卸料（颗粒）</span><span class="en" lang="en">Silo discharge (granular)</span> →</a></div>
+ <div class="ctab"><p><span class="zh" lang="zh-CN">您的工序也有类似的问题？</span><span class="en" lang="en">Something similar in your process?</span></p><a class="btn" href="../../#contact"><span class="zh" lang="zh-CN">描述您的工序</span><span class="en" lang="en">Describe your process</span></a></div>
+</article></div></section>
+</main>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><a href="../../examples/powder-dosing/"><span class="zh" lang="zh-CN">粉料例子</span><span class="en" lang="en">Powder example</span></a><a href="../../examples/spray-coating/"><span class="zh" lang="zh-CN">喷涂例子</span><span class="en" lang="en">Spraying example</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<script>{
+const root=document.documentElement;
+const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
+ for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];
+ for(const v of document.querySelectorAll('[data-en-label]'))v.setAttribute('aria-label',l==='zh'?v.dataset.zhLabel:v.dataset.enLabel);
+ document.title=l==='zh'?document.body.dataset.tzh:document.body.dataset.ten;
+ document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('tab-lang',l)}catch(e){}
+ if(window.drawAll)drawAll()};
+let start='';try{start=localStorage.getItem('tab-lang')||''}catch(e){}
+if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
+if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
+for(const bt of document.querySelectorAll('.lang button'))bt.addEventListener('click',()=>setL(bt.dataset.set));
+/* ---- charts ---- */
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+const showTip=(e,s)=>{tip.textContent=s;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-28)+'px';tip.style.opacity=1};
+const hideTip=()=>{tip.style.opacity=0};
+const L=()=>root.dataset.l==='zh'?0:1;
+function axes(svg,o,W,H,m){
+ const X=v=>m.l+(W-m.l-m.r)*v/o.xmax, Y=v=>H-m.b-(H-m.t-m.b)*v/o.ymax;
+ for(const t of o.yt){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
+ for(const t of o.xt){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
+ el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){
+  const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=o.x[i];
+  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=o.y[i]}
+ return [X,Y]}
+function line(svg,xs,ys,X,Y,col){let d='';xs.forEach((x,i)=>{d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(ys[i]).toFixed(1)});el('path',{d,fill:'none',stroke:col,'stroke-width':2,'stroke-linejoin':'round'},svg)}
+function dots(svg,xs,ys,X,Y,col,fmt,hollow){xs.forEach((x,i)=>{
+ const c=el('circle',{cx:X(x),cy:Y(ys[i]),r:4.5,fill:hollow?'#fff':col,stroke:hollow?col:'#fff','stroke-width':hollow?2:1.5},svg);
+ const h=el('circle',{cx:X(x),cy:Y(ys[i]),r:11,fill:'transparent'},svg);
+ h.addEventListener('mousemove',e=>showTip(e,fmt(x,ys[i])));h.addEventListener('mouseleave',hideTip)})}
+const CH={"dam": {"sim": [[0.0, 0.21, 0.31, 0.41, 0.51, 0.61, 0.71, 0.81, 0.91, 1.01, 1.11, 1.21, 1.31, 1.41, 1.51, 1.61, 1.71, 1.81, 1.91, 2.01, 2.11, 2.21, 2.31, 2.41, 2.51, 2.61, 2.71, 2.81, 2.91, 3.01, 3.11, 3.21, 3.31, 3.41, 3.51, 3.61, 3.71, 3.81, 3.91, 4.01, 4.11, 4.21, 4.31, 4.41, 4.51, 4.61, 4.71, 4.81, 4.91, 5.01, 5.11, 5.21, 5.31, 5.41, 5.51, 5.61, 5.71, 5.81, 5.91, 6.01, 6.11, 6.21, 6.31, 6.41, 6.51, 6.61, 6.71, 6.81, 6.91, 7.01, 7.11, 7.21, 7.31, 7.41, 7.51, 7.61, 7.71, 7.81, 7.91, 8.01, 8.11, 8.21, 8.31, 8.41, 8.51, 8.61, 8.71, 8.81, 8.91, 9.01, 9.11, 9.21, 9.31, 9.41], [1.0, 0.996, 0.999, 1.018, 1.056, 1.109, 1.165, 1.223, 1.281, 1.342, 1.408, 1.478, 1.557, 1.649, 1.745, 1.845, 1.946, 2.051, 2.161, 2.274, 2.391, 2.512, 2.635, 2.76, 2.889, 3.02, 3.155, 3.293, 3.434, 3.579, 3.723, 3.874, 4.024, 4.179, 4.335, 4.489, 4.648, 4.808, 4.967, 5.123, 5.281, 5.442, 5.606, 5.771, 5.933, 6.094, 6.256, 6.418, 6.584, 6.749, 6.916, 7.081, 7.247, 7.408, 7.569, 7.738, 7.913, 8.074, 8.22, 8.374, 8.532, 8.692, 8.86, 9.023, 9.183, 9.326, 9.47, 9.633, 9.79, 9.946, 10.094, 10.242, 10.38, 10.53, 10.683, 10.827, 10.967, 11.116, 11.258, 11.404, 11.547, 11.69, 11.826, 11.956, 12.1, 12.213, 12.284, 12.342, 12.397, 12.551, 12.769, 12.988, 13.211, 13.432]], "exp": [[[0.849, 1.212, 1.602, 2.283, 2.95, 3.598, 3.905, 4.592, 4.961, 5.316], [1.245, 1.443, 1.884, 2.689, 3.728, 4.528, 4.999, 5.841, 6.271, 6.717]], [[0.832, 1.219, 1.997, 2.547, 3.345, 4.034, 4.418, 5.091, 5.685, 6.306, 6.822, 7.439, 8.031, 8.633, 9.237], [1.217, 1.474, 2.292, 2.995, 4.134, 4.944, 5.881, 6.98, 7.945, 8.966, 9.986, 10.963, 11.977, 13.005, 13.97]]], "x": ["时间 T = t√(2g/a)", "Time T = t√(2g/a)"], "y": ["水头位置 Z", "Front Z = z/a"], "xmax": 9.5, "ymax": 15, "xt": [0, 2, 4, 6, 8], "yt": [0, 5, 10, 15]}, "hop": {"simpts": [[3, 5, 7.5, 10, 12.5], [0.261, 0.334, 0.407, 0.455, 0.517]], "law": [[2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5, 5.75, 6.0, 6.25, 6.5, 6.75, 7.0, 7.25, 7.5, 7.75, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0, 10.25, 10.5, 10.75, 11.0, 11.25, 11.5, 11.75, 12.0, 12.25, 12.5, 12.75, 13.0, 13.25, 13.5, 13.75, 14.0], [0.205, 0.217, 0.229, 0.24, 0.251, 0.261, 0.271, 0.281, 0.29, 0.299, 0.307, 0.316, 0.324, 0.332, 0.34, 0.347, 0.355, 0.362, 0.369, 0.376, 0.383, 0.39, 0.397, 0.403, 0.41, 0.416, 0.422, 0.429, 0.435, 0.441, 0.447, 0.452, 0.458, 0.464, 0.47, 0.475, 0.481, 0.486, 0.491, 0.497, 0.502, 0.507, 0.512, 0.517, 0.522, 0.527, 0.532, 0.537, 0.542]], "x": ["出口半宽 R（毫米）", "Outlet half-width R (mm)"], "y": ["出口中心流速（米/秒）", "Centre speed at outlet (m/s)"], "xmax": 14, "ymax": 0.7, "xt": [0, 4, 8, 12], "yt": [0, 0.2, 0.4, 0.6], "cal": 12.5}, "melt": {"sim": [[0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0, 1.17, 1.33, 1.5, 1.67, 1.83, 2.0, 2.17, 2.33, 2.5, 2.67, 2.83, 3.0, 3.17, 3.33, 3.5, 3.67, 3.83, 4.0, 4.17, 4.33, 4.5, 4.67, 4.83, 5.0, 5.17, 5.33, 5.5, 5.67, 5.83, 6.0, 6.17, 6.33, 6.5, 6.67, 6.83, 7.0, 7.17, 7.33, 7.5, 7.67, 7.83, 8.0, 8.17, 8.33, 8.5, 8.67, 8.83, 9.0, 9.17, 9.33, 9.5, 9.67, 9.83, 10.0, 10.17, 10.33, 10.5, 10.67, 10.83, 11.0, 11.17, 11.33, 11.5, 11.67, 11.83, 12.0, 12.17, 12.33, 12.5, 12.67, 12.83, 13.0, 13.17, 13.33, 13.5, 13.67, 13.83, 14.0, 14.17, 14.33, 14.5, 14.67, 14.83, 15.0, 15.17, 15.33, 15.5, 15.67, 15.83, 16.0, 16.17, 16.33, 16.5, 16.67, 16.83, 17.0, 17.17, 17.33, 17.5, 17.67, 17.83, 18.0, 18.17, 18.33, 18.5, 18.67, 18.83, 19.0, 19.17, 19.33, 19.5, 19.67, 19.83, 20.0, 20.17, 20.33, 20.5, 20.67, 20.83, 21.0, 21.17, 21.33, 21.5, 21.67], [0.0, 0.024, 0.038, 0.049, 0.059, 0.067, 0.075, 0.082, 0.089, 0.095, 0.101, 0.107, 0.113, 0.119, 0.125, 0.131, 0.136, 0.142, 0.147, 0.153, 0.158, 0.163, 0.169, 0.174, 0.179, 0.184, 0.189, 0.194, 0.198, 0.203, 0.208, 0.213, 0.217, 0.222, 0.227, 0.231, 0.236, 0.241, 0.245, 0.25, 0.255, 0.259, 0.264, 0.268, 0.273, 0.278, 0.282, 0.287, 0.291, 0.296, 0.301, 0.305, 0.31, 0.314, 0.319, 0.323, 0.328, 0.332, 0.336, 0.341, 0.345, 0.35, 0.354, 0.358, 0.362, 0.366, 0.371, 0.375, 0.379, 0.383, 0.387, 0.391, 0.395, 0.399, 0.404, 0.408, 0.412, 0.416, 0.42, 0.424, 0.428, 0.432, 0.436, 0.44, 0.444, 0.448, 0.453, 0.457, 0.461, 0.465, 0.469, 0.473, 0.477, 0.481, 0.485, 0.489, 0.493, 0.497, 0.501, 0.505, 0.509, 0.513, 0.517, 0.521, 0.525, 0.529, 0.533, 0.537, 0.541, 0.545, 0.549, 0.553, 0.557, 0.561, 0.565, 0.569, 0.572, 0.576, 0.58, 0.584, 0.588, 0.592, 0.596, 0.6, 0.604, 0.608, 0.612, 0.616, 0.62, 0.623, 0.627]], "exp1": [[2.22, 3.36, 4.95, 6.74, 8.84, 11.1, 13.96, 16.79, 18.99, 21.25], [0.12, 0.161, 0.205, 0.227, 0.279, 0.34, 0.431, 0.503, 0.564, 0.617]], "x": ["时间（分钟）", "Time (min)"], "y": ["已熔化的比例", "Fraction melted"], "xmax": 22, "ymax": 0.8, "xt": [0, 5, 10, 15, 20], "yt": [0, 0.2, 0.4, 0.6, 0.8], "ncal": 3}, "kw": {"crack": [[50.21, 50.46, 50.75, 51.0, 51.29, 51.5, 51.75, 51.88, 52.13, 52.32, 52.58, 52.75, 53.0, 53.25, 53.42, 53.62, 53.88, 54.05, 54.3, 54.38, 54.62, 54.8, 55.0, 55.25, 55.45, 55.7, 55.8, 56.05, 56.38, 56.62, 56.95, 57.45, 57.88, 58.25, 58.45, 58.7, 58.88, 59.05, 59.3, 59.55, 59.75, 60.0, 60.25, 60.5, 60.68, 60.8, 61.12, 61.38, 61.55, 61.75, 62.0, 62.2, 62.45, 62.75, 63.0, 63.25, 63.45, 63.62, 63.88, 64.12, 64.38, 64.62, 64.8, 65.05, 65.43, 65.62, 65.8, 66.12, 66.3, 66.62, 66.88, 67.12, 67.38, 67.62, 67.8, 68.12, 68.38, 68.55, 68.88, 69.12, 69.38, 69.55, 69.8, 70.05, 70.25, 70.55, 71.0, 71.45, 71.95, 72.25, 72.62, 73.05, 73.3, 73.5, 73.62, 73.88, 73.92, 74.12, 74.32, 74.42, 74.57, 74.75, 74.88, 74.92, 75.08, 75.12, 75.32, 75.42, 75.68, 75.82, 75.92, 76.12, 76.38, 76.57, 76.62, 76.88, 77.08, 77.25, 77.42, 77.62, 77.75, 77.88, 78.0, 78.25, 78.29, 78.5, 78.75, 78.75, 79.0, 79.21, 79.46, 79.71, 80.0, 80.46, 81.04, 81.46, 81.5], [125.25, 125.75, 126.25, 126.75, 127.25, 127.75, 128.25, 128.75, 129.25, 129.75, 130.25, 130.75, 131.25, 131.75, 132.25, 132.75, 133.25, 133.75, 134.25, 134.75, 135.25, 135.75, 136.25, 136.75, 137.25, 137.75, 138.25, 138.75, 139.25, 139.75, 140.5, 141.5, 142.5, 143.25, 143.75, 144.25, 144.75, 145.25, 145.75, 146.25, 146.75, 147.25, 147.75, 148.25, 148.75, 149.25, 149.75, 150.25, 150.75, 151.25, 151.75, 152.25, 152.75, 153.25, 153.75, 154.25, 154.75, 155.25, 155.75, 156.25, 156.75, 157.25, 157.75, 158.25, 158.75, 159.25, 159.75, 160.25, 160.75, 161.25, 161.75, 162.25, 162.75, 163.25, 163.75, 164.25, 164.75, 165.25, 165.75, 166.25, 166.75, 167.25, 167.75, 168.25, 168.75, 169.5, 170.5, 171.5, 172.5, 173.5, 174.5, 175.5, 176.25, 176.75, 177.25, 177.75, 178.25, 178.75, 179.25, 179.75, 180.25, 180.75, 181.25, 181.75, 182.25, 182.75, 183.25, 183.75, 184.25, 184.75, 185.25, 185.75, 186.25, 186.75, 187.25, 187.75, 188.25, 188.75, 189.25, 189.75, 190.25, 190.75, 191.25, 191.75, 192.25, 192.75, 193.25, 193.75, 194.25, 194.75, 195.25, 195.75, 196.25, 197.0, 198.0, 199.0, 200.0]]}, "powder": [["A01", 12, 19.3, 0], ["A02", -16, 19.5, 0], ["A03", 5, 20.4, 0], ["A04", -22, 19.1, 0], ["A05", 9, 19.7, 0], ["A06", 18, 20.6, 0], ["A07", -8, 19.0, 0], ["A08", 28, 20.3, 0], ["A09", -12, 19.4, 0], ["A10", -14, 19.7, 0], ["B01", 84, 17.4, 1], ["B02", 8, 17.6, 0], ["B03", -14, 18.0, 0], ["B04", 6, 17.8, 0], ["B05", 12, 17.9, 0], ["B06", 72, 17.2, 1], ["B07", -18, 17.7, 0], ["B08", 24, 17.5, 0], ["B09", -6, 18.2, 0], ["B10", -8, 17.7, 0]], "drop": [{"ppm": 0, "role": "calibration", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.468, 0.733, 0.915, 1.068, 1.207, 1.327, 1.432, 1.524, 1.607, 1.683, 1.747, 1.805, 1.855, 1.9, 1.94, 1.974, 2.007, 2.032, 2.054, 2.073, 2.09, 2.105, 2.114, 2.123, 2.127, 2.131, 2.134, 2.136, 2.135, 2.133, 2.131, 2.13, 2.13, 2.128, 2.127, 2.126, 2.124, 2.123, 2.12, 2.119, 2.118, 2.117, 2.116, 2.115, 2.114, 2.113, 2.111, 2.11, 2.109, 2.108, 2.107, 2.107, 2.107, 2.107, 2.106, 2.105, 2.105, 2.101, 2.095, 2.09, 2.085, 2.076, 2.069, 2.062, 2.05, 2.04, 2.028, 2.013, 2.002, 1.989], "exp": [[0.15, 1.02], [0.45, 1.48], [0.7, 1.75], [0.92, 1.98], [1.2, 2.05], [1.45, 2.1], [1.7, 2.12], [1.95, 2.12], [2.2, 2.07], [2.65, 2.05], [3.15, 1.78]], "smax": 2.136, "emax": 2.12, "err": 0.8}, {"ppm": 100, "role": "prediction", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.464, 0.722, 0.912, 1.06, 1.192, 1.306, 1.406, 1.494, 1.575, 1.649, 1.712, 1.766, 1.816, 1.86, 1.899, 1.934, 1.963, 1.993, 2.016, 2.035, 2.05, 2.062, 2.073, 2.077, 2.081, 2.083, 2.086, 2.085, 2.083, 2.081, 2.08, 2.078, 2.077, 2.076, 2.075, 2.075, 2.073, 2.071, 2.071, 2.07, 2.069, 2.068, 2.067, 2.066, 2.065, 2.065, 2.063, 2.061, 2.06, 2.059, 2.058, 2.058, 2.057, 2.054, 2.049, 2.047, 2.043, 2.04, 2.039, 2.037, 2.036, 2.035, 2.035, 2.032, 2.026, 2.022, 2.016, 2.008, 2.003, 1.995], "exp": [[0.15, 0.9], [0.4, 1.4], [0.65, 1.72], [0.85, 1.88], [1.05, 1.98], [1.25, 2.03], [1.6, 2.05], [1.85, 2.08], [2.1, 2.07], [2.4, 2.08], [2.8, 2.05], [3.35, 1.95]], "smax": 2.086, "emax": 2.08, "err": 0.3}, {"ppm": 1000, "role": "prediction", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.465, 0.727, 0.907, 1.054, 1.183, 1.301, 1.406, 1.497, 1.579, 1.655, 1.72, 1.779, 1.834, 1.881, 1.925, 1.964, 1.999, 2.03, 2.058, 2.082, 2.104, 2.122, 2.137, 2.149, 2.16, 2.167, 2.171, 2.173, 2.173, 2.171, 2.17, 2.169, 2.168, 2.167, 2.167, 2.165, 2.164, 2.163, 2.162, 2.161, 2.16, 2.159, 2.158, 2.157, 2.156, 2.154, 2.153, 2.152, 2.151, 2.15, 2.149, 2.144, 2.14, 2.134, 2.129, 2.127, 2.124, 2.122, 2.122, 2.12, 2.119, 2.118, 2.117, 2.11, 2.101, 2.093, 2.086, 2.077, 2.069, 2.062], "exp": [[0.1, 1.12], [0.35, 1.5], [0.55, 1.75], [0.8, 1.95], [1.0, 2.1], [1.2, 2.2], [1.4, 2.18], [1.6, 2.3], [1.8, 2.32], [2.3, 2.32], [2.8, 2.3], [3.3, 2.32]], "smax": 2.173, "emax": 2.32, "err": -6.3}], "spray": [["A1", 48, 68, 58, 212], ["A2", 51, 69, 60, 208], ["A3", 47, 71, 59, 215], ["A4", 52, 67, 59, 210], ["A5", 49, 70, 60, 211], ["A6", 53, 68, 61, 209], ["A7", 46, 69, 58, 214], ["A8", 50, 66, 58, 210], ["B1", 54, 66, 60, 236], ["B2", 55, 65, 60, 232], ["B3", 53, 67, 60, 238], ["B4", 56, 66, 61, 233], ["B5", 52, 64, 58, 235], ["B6", 55, 67, 61, 231], ["B7", 54, 65, 59, 237], ["B8", 53, 66, 60, 234]]};
+function draw(f){
+ const k=f.dataset.chart,W=f.clientWidth||400,H=f.clientHeight||190,m={l:44,r:10,t:8,b:30};
+ f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
+ if(k==='dam'){const o=CH.dam,[X,Y]=axes(svg,o,W,H,m);line(svg,o.sim[0],o.sim[1],X,Y,'var(--sim)');
+  o.exp.forEach((s,j)=>dots(svg,s[0],s[1],X,Y,'var(--exp)',(x,y)=>(L()?(j?'Large column':'Small column (calibration)'):(j?'大水柱':'小水柱（标定）'))+'  T='+x+'  Z='+y,j===1))}
+ if(k==='hop'){const o=CH.hop,[X,Y]=axes(svg,o,W,H,m);line(svg,o.law[0],o.law[1],X,Y,'var(--exp)');
+  dots(svg,o.simpts[0],o.simpts[1],X,Y,'var(--sim)',(x,y)=>(L()?'Simulation':'仿真')+'  R='+x+' mm  v='+y+' m/s'+(x===o.cal?(L()?' (calibration)':'（标定点）'):''));
+  const cx=X(o.cal),cy=Y(o.simpts[1][o.simpts[0].indexOf(o.cal)]);el('circle',{cx,cy,r:8,fill:'none',stroke:'var(--ink2)','stroke-dasharray':'2 2'},svg)}
+ if(k==='melt'){const o=CH.melt,[X,Y]=axes(svg,o,W,H,m);line(svg,o.sim[0],o.sim[1],X,Y,'var(--sim)');
+  dots(svg,o.exp1[0],o.exp1[1],X,Y,'var(--exp)',(x,y)=>(L()?'Measured':'实测')+'  t='+x+' min  '+(y*100).toFixed(0)+'%');
+  const xe=X(o.exp1[0][o.ncal-1])+6;el('rect',{x:m.l,y:m.t,width:xe-m.l,height:H-m.t-m.b,fill:'#16202a',opacity:.05},svg);
+  for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:m.l+4,y:m.t+12,class:cl},svg);t.textContent=i?'calibration':'标定段'}}
+ if(k==='kw'){const o=CH.kw,s=Math.min((W-20)/200,(H-10)/100),ox=(W-200*s)/2,oy=5,X=y=>ox+y*s,Y=x=>oy+(100-x)*s;
+  el('rect',{x:X(0),y:Y(100),width:200*s,height:100*s,fill:'#eef1f4',stroke:'#9aa6b1'},svg);
+  for(const yc of [75,125])el('line',{x1:X(yc),x2:X(yc),y1:Y(0),y2:Y(50),stroke:'#16202a','stroke-width':2},svg);
+  const xs=o.crack[0],ys=o.crack[1];line(svg,ys,xs,X,Y,'var(--sim)');line(svg,ys.map(y=>200-y),xs,X,Y,'var(--sim)');
+  const r=30,a=70*Math.PI/180;el('line',{x1:X(125),y1:Y(50),x2:X(125+r*Math.sin(a)),y2:Y(50+r*Math.cos(a)),stroke:'var(--exp)','stroke-width':2,'stroke-dasharray':'5 4'},svg);
+  el('line',{x1:X(75),y1:Y(50),x2:X(75-r*Math.sin(a)),y2:Y(50+r*Math.cos(a)),stroke:'var(--exp)','stroke-width':2,'stroke-dasharray':'5 4'},svg);
+  for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(100),y:Y(5),class:cl,'text-anchor':'middle'},svg);t.textContent=i?'↑ impact':'↑ 冲击';
+   const t2=el('text',{x:X(2),y:Y(3),class:cl},svg);t2.textContent=i?'plate 100 × 200 mm':'钢板 100 × 200 毫米'}}
+}
+
+
+function drawPowder(f){const P=CH.powder,W=f.clientWidth||400,H=f.clientHeight||220,m={l:46,r:12,t:10,b:32};
+ f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
+ const o={xmax:4,ymax:180,xt:[],yt:[],x:['每批用时（秒）','Time per batch (s)'],y:['偏差（克）','Error (g)']};
+ const x0=16.5,x1=21,y0=-60,y1=100,X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
+ for(const t of [-50,0,50,100]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
+ for(const t of [17,18,19,20,21]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
+ el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=o.x[i];
+  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=o.y[i]}
+ el('rect',{x:X(x0),y:Y(50),width:X(20)-X(x0),height:Y(-50)-Y(50),fill:'#00875a',opacity:.06,stroke:'#00875a','stroke-dasharray':'5 4'},svg);
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(x0)+6,y:Y(50)+14,class:cl},svg);t.textContent=i?'within limits':'达标范围'}
+ for(const [id,e,s,r] of P){const isA=id[0]==='A',col=isA?'#8a96a3':'var(--sim)';
+  const c=el('circle',{cx:X(s),cy:Y(e),r:5,fill:r?'#fff':col,stroke:r?col:'#fff','stroke-width':r?2:1.5},svg);
+  const h=el('circle',{cx:X(s),cy:Y(e),r:11,fill:'transparent'},svg);
+  h.addEventListener('mousemove',ev=>showTip(ev,id+'  '+s+(L()?' s  ':' 秒  ')+(e>0?'+':'')+e+(L()?' g':' 克')+(r?(L()?'  first after refill':'  补料后第一批'):'')));h.addEventListener('mouseleave',hideTip)}}
+
+function drawDrop(f){const P=CH.drop,W=f.clientWidth||400,H=f.clientHeight||220,m={l:40,r:8,t:36,b:34},gap=W<480?8:14;
+ f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
+ const pw=(W-m.l-m.r-2*gap)/3,y0=0,y1=2.6,Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
+ const nm=[['纯水','Pure water'],['100 ppm','100 ppm'],['1000 ppm','1000 ppm']],rl=[['标定用','calibration'],['预测','prediction'],['预测','prediction']];
+ for(const t of [0,0.5,1,1.5,2,2.5]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t.toFixed(1)}
+ P.forEach((c,i)=>{const x0=m.l+i*(pw+gap),X=v=>x0+pw*v/3.5;
+  el('line',{x1:x0,x2:x0+pw,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
+  for(const t of [0,1,2,3]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
+  for(const [j,cl] of [[0,'zh'],[1,'en']]){const h=el('text',{x:x0+pw/2,y:m.t-20,'text-anchor':'middle',class:cl,'font-weight':600},svg);h.textContent=nm[i][j];
+   const r=el('text',{x:x0+pw/2,y:m.t-6,'text-anchor':'middle',class:cl,fill:'#5b6670'},svg);r.textContent=rl[i][j]}
+  line(svg,c.t,c.x,X,Y,'var(--sim)');
+  const hz=el('rect',{x:x0,y:m.t,width:pw,height:H-m.t-m.b,fill:'transparent'},svg);
+  const vl=el('line',{x1:0,x2:0,y1:m.t,y2:H-m.b,stroke:'#9aa6b1','stroke-dasharray':'3 3',opacity:0},svg);
+  hz.addEventListener('mousemove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,tv=Math.max(0,Math.min(3.5,(px-x0)/pw*3.5));
+   let k=0;while(k<c.t.length-1&&c.t[k+1]<=tv)k++;vl.setAttribute('x1',X(c.t[k]));vl.setAttribute('x2',X(c.t[k]));vl.setAttribute('opacity',1);
+   showTip(ev,(L()?'Our simulation  t* ':'我们的仿真  无量纲时间 ')+c.t[k].toFixed(2)+'  '+c.x[k].toFixed(2))});
+  hz.addEventListener('mouseleave',()=>{vl.setAttribute('opacity',0);hideTip()});
+  dots(svg,c.exp.map(p=>p[0]),c.exp.map(p=>p[1]),X,Y,'var(--exp)',(x,y)=>(L()?'Measured (Fig. 9)  t* ':'实测（论文图 9）  无量纲时间 ')+x+'  '+y.toFixed(2))});
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=i?'Dimensionless time':'无量纲时间';
+  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=i?'Spread / drop diameter':'铺开直径 / 原直径'}}
+function drawSpray(f){const P=CH.spray,W=f.clientWidth||400,H=f.clientHeight||220,m={l:46,r:12,t:10,b:32};
+ f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
+ const x0=44,x1=58,y0=62,y1=74,X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
+ for(const t of [62,66,70,74]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
+ for(const t of [44,48,52,56]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
+ el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
+ const ax=[['每块板最薄点（微米）','Thinnest point per panel (µm)'],['最厚点（微米）','Thickest point (µm)']];
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=ax[0][i];
+  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=ax[1][i]}
+ el('rect',{x:X(50),y:Y(70),width:X(x1)-X(50),height:Y(y0)-Y(70),fill:'#00875a',opacity:.06,stroke:'#00875a','stroke-dasharray':'5 4'},svg);
+ for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(50)+6,y:Y(70)+14,class:cl},svg);t.textContent=i?'within limits':'合格范围'}
+ const seen={};for(const [id,mn,mx,avg,g] of P){const k=mn+','+mx;const off=(seen[k]=(seen[k]||0)+1)-1;const isA=id[0]==='A',col=isA?'#8a96a3':'var(--sim)';
+  const cx=X(mn)+off*7,cy=Y(mx);el('circle',{cx,cy,r:5,fill:col,stroke:'#fff','stroke-width':1.5},svg);
+  const h=el('circle',{cx,cy,r:11,fill:'transparent'},svg);
+  h.addEventListener('mousemove',ev=>showTip(ev,id+'  '+mn+'–'+mx+(L()?' µm  paint ':' 微米  用漆 ')+g+(L()?' g':' 克')));h.addEventListener('mouseleave',hideTip)}}
+window.drawAll=()=>{for(const f of document.querySelectorAll('figure.chart'))({powder:drawPowder,drop:drawDrop,spray:drawSpray}[f.dataset.chart]||draw)(f)};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});setL(start);}</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我们怎样检验自己的仿真｜The Agent Bank</title>
+<meta name="description" content="5 个公开实验：溃坝、料仓卸料、冲击断裂、金属熔化、液滴撞击铺展，和实测差多少。 Five published experiments: dam break, silo discharge, impact fracture, metal melting and drop impact, with the difference from measurement.">
+<link rel="canonical" href="https://www.theagentbank.com/cases/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.theagentbank.com/cases/">
+<meta property="og:title" content="我们怎样检验自己的仿真｜The Agent Bank"><meta property="og:description" content="5 个公开实验：溃坝、料仓卸料、冲击断裂、金属熔化、液滴撞击铺展，和实测差多少。">
+<meta property="og:image" content="https://www.theagentbank.com/sims/hero_poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+html[data-l=zh] .en,html[data-l=en] .zh{display:none!important}
+a{color:var(--em2)}
+.in{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink);font-size:18px}
+.logo small{font-weight:500;color:var(--ink2);font-size:14px;margin-left:8px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:5px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--em);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--em2)}.btn.sm{padding:7px 14px;font-size:15px}
+section{padding:72px 0}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 16px;max-width:20em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 4px}
+.tags{color:var(--ink2);font-size:15px;letter-spacing:.02em}
+.lead{color:var(--ink2);max-width:46em;margin:0 0 22px}
+.hero{padding:40px 0 56px;background:linear-gradient(#fff,var(--bg))}
+.hero .cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:28px}
+.hv{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9eef2}
+.hv video{display:block;width:100%;height:auto}
+.hv svg{position:absolute;inset:0;width:100%;height:100%}
+.hv .tagbox{position:absolute;left:12px;top:10px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.85);border-radius:8px;padding:4px 10px;display:flex;gap:14px;align-items:center}
+.hv .replay{position:absolute;right:10px;top:10px;font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.9);border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}
+.cap{color:var(--ink2);font-size:15px;margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0 10px}
+.legend i{display:inline-block;margin-right:-8px}
+.legend .ln{width:20px;height:2px;background:var(--sim)}
+.legend .dt{width:9px;height:9px;border-radius:50%;background:var(--exp)}
+.legend .dt2{width:9px;height:9px;border-radius:50%;background:var(--sim)}
+.legend .ln2{width:20px;height:2px;background:var(--exp)}
+.legend .dash{width:20px;height:0;border-top:2px dashed var(--exp)}
+.grid8{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid8 li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 6px}
+.grid8 p{margin:0 0 10px;color:var(--ink2);font-size:15px}
+.alt{background:var(--bg)}
+.benches{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.bench .media{background:#20262c;display:flex;justify-content:center}
+.bench .media video{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+.bench#b-dam .media{background:#e9eef2}
+.bench .body{padding:16px 18px 14px}
+.bench .body p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+.bench .res{color:var(--ink)!important;font-weight:500}
+.chart{margin:8px 0 0;height:190px}.chart svg{width:100%;height:100%;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink2)}
+.limit{margin:20px 0 0;color:var(--ink2);font-size:15px}
+.dl{margin-top:14px}
+.prec{margin-top:44px}.prec h3{font-size:20px}
+.prec ul{list-style:none;padding:0;margin:10px 0 0}
+.prec li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.prec li b{color:var(--ink);margin-right:8px}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.steps li>b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+.steps p{margin:0;color:var(--ink2);font-size:15px}
+.formwrap{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;margin-top:20px}
+.covers ul{padding-left:20px;margin:8px 0;color:var(--ink2)}
+form{display:grid;gap:16px}
+form label.f{font-weight:700;display:block;margin-bottom:6px}
+form small{font-weight:400;color:var(--ink2)}
+input[type=email],input[type=text],textarea{width:100%;font:inherit;border:1px solid #c7d0d8;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:120px}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:15px}
+.fine{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.err{color:#b3261e;font-size:14px;margin:0;min-height:1em}
+#out.ok{color:var(--em2)}#out.bad{color:#b3261e}
+.hp{position:absolute;left:-9999px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:6px;padding:0}
+details{border-top:1px solid var(--line);padding:14px 0}details summary{cursor:pointer;font-weight:700}
+details p{color:var(--ink2);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink2);font-size:14px}
+.tip{position:fixed;pointer-events:none;background:#16202a;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
+@media (max-width:900px){.grid8{grid-template-columns:1fr 1fr}.benches{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.formwrap{grid-template-columns:1fr}}
+@media (max-width:520px){.grid8{grid-template-columns:1fr}header .logo small{display:none}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){video.sim{display:none}.bench .media,.hv{background-size:cover}}
+
+header nav a.nl{color:var(--ink);text-decoration:none;font-size:15px}
+header nav a.nl[aria-current=page]{color:var(--em2);font-weight:700}
+.hero2{padding:36px 0 48px;background:linear-gradient(#fff,var(--bg))}
+.hero2 .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.car{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#20262c;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.car .sl{position:absolute;inset:0;opacity:0;transition:opacity .15s ease;pointer-events:none}.car .sl.on{opacity:1}.car .sl.lt{background:#e9eef2}.car .sl.dk{background:#20262c}.car .sl.kd{background:#1c2126}
+.car video{display:block;width:100%;height:100%;object-fit:contain}.car .sl.lt video{object-position:50% 100%}
+.car .ov span{position:absolute;left:1.6%;max-width:13%;font-size:clamp(10px,1.45vw,14px);line-height:1.25;color:#55606b;font-weight:500}.car .ov span.ai{color:#1f6cb4}.car .ov .lg{font-weight:400;font-size:clamp(9px,1.2vw,12px)}.car .ov .lg i{display:inline-block;width:14px;height:2px;background:#8a939c;vertical-align:middle;margin-right:4px}.car .ov .lg.ai i{background:#1f6cb4}
+.car .ar{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(22,32,42,.55);color:#fff;font-size:22px;line-height:38px;text-align:center;padding:0;cursor:pointer;z-index:2;opacity:.8}
+.car .ar:hover,.car .ar:focus-visible{opacity:1}.car .ar.pv{left:10px}.car .ar.nx{right:10px}
+.cdots{display:flex;justify-content:center;gap:2px;margin:10px 0 2px}.cdots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cdots button i{display:block;width:8px;height:8px;border-radius:50%;background:#c4ccd3;transition:background .2s,transform .2s}.cdots button[aria-current=true] i{background:var(--sim);transform:scale(1.25)}
+.ccap{min-height:2.9em;text-align:center}
+.hero2 h1{margin-top:8px}
+.hero2 .lead{font-size:18px}
+.hero2 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c7d0d8}.btn.ghost:hover{background:var(--bg)}
+.hvid{border-radius:14px;overflow:hidden;background:#20262c;border:1px solid var(--line)}
+.hvid video,.hvid img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+.band{background:#16202a;color:#fff;padding:64px 0}
+.band .big{font-size:clamp(24px,3.4vw,38px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 18px;max-width:22em}
+.band p{color:#c9d2da;max-width:44em;margin:0 0 14px}
+.band a{color:#7fe0b8}
+.three{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three li{border-top:3px solid var(--em);padding:14px 2px 0}
+.three p{margin:0;color:var(--ink2);font-size:15px}
+.excard{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px;text-decoration:none;color:inherit}
+.excard:hover{border-color:#b7c3cc}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.excard p{color:var(--ink2);margin:0 0 12px}
+.excard .chart{height:220px;margin:0}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.exgrid .excard{grid-template-columns:1fr;margin-top:0;align-content:start}.exgrid .excard .chart{height:200px}
+.thumbs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.thumbs a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thumbs a:hover{border-color:#b7c3cc}
+.thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#20262c}
+.thumbs div{padding:10px 12px}.thumbs h3{font-size:16px}.thumbs p{margin:0;font-size:14px;color:var(--ink2)}
+.more{display:inline-block;margin-top:14px}
+.steps3{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:8px 0 22px;color:var(--ink2);font-size:15px}
+.steps3 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.narrow{max-width:760px}
+.label{display:block;font-size:14px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.label.ext{color:#234a73;background:#eaf2fb;border-color:#c5d9ef}
+article.doc h1{font-size:clamp(26px,3.6vw,40px)}
+article.doc h2{font-size:22px;margin:34px 0 8px}
+article.doc p,article.doc li{color:var(--ink2)}
+article.doc ul{padding-left:20px}article.doc li{margin:4px 0}
+table.t{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+table.t th{color:var(--ink2);font-weight:500}table.t td.n{font-variant-numeric:tabular-nums}
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 4px;margin:14px 0}
+.fig .chart{height:300px}
+.ext li{margin:0 0 14px}.ext b{color:var(--ink)}
+.caseg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.caseg a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.caseg a:hover{border-color:#b7c3cc}
+.caseg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#20262c}
+.caseg div{padding:14px 16px}.caseg p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.cmedia{background:#20262c;border-radius:14px;overflow:hidden;display:flex;justify-content:center;margin:10px 0 6px}
+.cmedia video{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.cmedia.light{background:#e9eef2}
+.res{font-weight:500;color:var(--ink)!important}
+dl.facts{margin:10px 0}dl.facts dt{font-weight:700;color:var(--ink);margin-top:12px}dl.facts dd{margin:2px 0 0;color:var(--ink2)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.ctab{margin:30px 0 0;padding:20px;border-radius:12px;background:var(--bg);display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ctab p{margin:0;color:var(--ink)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
+@media (max-width:900px){.hero2 .in{grid-template-columns:1fr;gap:22px}.hvid video,.hvid img{max-height:52vh}
+ .three{grid-template-columns:1fr}.excard{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}.caseg{grid-template-columns:1fr}}
+@media (max-width:520px){header nav a.nl{display:none}.thumbs{grid-template-columns:1fr 1fr}.thumbs div{padding:8px}.thumbs h3{font-size:14px}.thumbs p{font-size:13px}}
+</style>
+</head>
+<body data-tzh="我们怎样检验自己的仿真｜The Agent Bank" data-ten="How we check our simulations | The Agent Bank">
+<header><div class="in">
+ <a class="logo" href="../">The Agent Bank</a>
+ <nav><a class="nl" href="../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a class="nl" href="../cases/" aria-current=page><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="true">中文</button><button id="b-en" data-set="en" aria-pressed="false">EN</button></div>
+ <a class="btn sm" href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
+</div></header>
+<main>
+<section><div class="in">
+ <h1><span class="zh" lang="zh-CN">我们怎样检验自己的仿真</span><span class="en" lang="en">How we check our simulations</span></h1>
+ <p class="zh lead" lang="zh-CN">仿真算得准不准，要和实测对照才知道。我们挑了 5 个有经典实测数据的公开实验，用自己的方法重算，把差多少写清楚。案例页的图中，橙色是实测，蓝色是我们的结果。</p><p class="en lead" lang="en">Whether a simulation is accurate is only known by comparing it with measurements. We picked five public experiments with classic measured data, recomputed them with our own methods, and state how far off we are. In the charts on each page, orange is measured and blue is our result.</p>
+ <div class="caseg"><a href="../cases/dam-break/"><img loading="lazy" src="../sims/dam_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">溃坝水流（液体）</span><span class="en" lang="en">Dam break (liquid)</span></h3><p class="zh" lang="zh-CN">水柱倒塌后，水头向前推进。计时起点用小水柱标定，大水柱平均相差 3%，最大 7%。</p><p class="en" lang="en">After a water column collapses, the front moves forward. The start time was calibrated on the small column; on the large column the mean difference is 3% and the largest 7%.</p></div></a><a href="../cases/silo-discharge/"><img loading="lazy" src="../sims/hopper_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">料仓卸料（颗粒）</span><span class="en" lang="en">Silo discharge (granular)</span></h3><p class="zh" lang="zh-CN">钢珠从料仓出口流出的速度。滚动阻力用最宽的出口标定，其余 4 种出口相差 1% 到 4%。</p><p class="en" lang="en">How fast steel beads leave the silo outlet. Rolling resistance was calibrated at the widest outlet; at the other four widths the difference is 1% to 4%.</p></div></a><a href="../cases/impact-fracture/"><img loading="lazy" src="../sims/kalthoff_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">冲击断裂（固体）</span><span class="en" lang="en">Impact fracture (solid)</span></h3><p class="zh" lang="zh-CN">带缺口的钢板受冲击后，裂纹往哪个方向走。材料参数取文献值，没有标定。整条裂纹方向 65° 到 68°，实测约 70°。</p><p class="en" lang="en">Which way the crack runs after a notched steel plate is struck. Material values come from the literature, with no calibration. The whole crack runs at 65° to 68°; the measured angle is about 70°.</p></div></a><a href="../cases/metal-melting/"><img loading="lazy" src="../sims/melt_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">金属熔化（加热）</span><span class="en" lang="en">Metal melting (heating)</span></h3><p class="zh" lang="zh-CN">镓块从一侧加热，熔化的比例随时间变化。传热系数用前 5 分钟标定，之后 16 分钟内相差 0% 到 13%。</p><p class="en" lang="en">The fraction of a gallium block melted over time when it is heated from one side. Heat transfer was calibrated on the first 5 minutes; over the next 16 minutes the difference is 0% to 13%.</p></div></a><a href="../cases/drop-impact/"><img loading="lazy" src="../sims/drop_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">液滴撞击铺展（喷涂）</span><span class="en" lang="en">Drop impact and spreading (spraying)</span></h3><p class="zh" lang="zh-CN">约 2 毫米的水滴以 1 米/秒撞上不锈钢板后铺开。只用纯水标定一个数，再直接预测加了表面活性剂的两种水：最大铺展和实测相差 +0.3% 和 -6.3%。</p><p class="en" lang="en">A water drop of about 2 mm hits a steel plate at 1 m/s and spreads. One number was calibrated on pure water; for the two liquids with surfactant, predicted with no further adjustment, the maximum spread differs from measurement by +0.3% and -6.3%.</p></div></a></div>
+ <p class="zh limit" lang="zh-CN">这些是标准算例，条件比产线简单。贵司的工序要用贵司的实测数据重新标定。</p><p class="en limit" lang="en">These are standard benchmarks, simpler than a production line. Your process would be calibrated again against your own measurements.</p>
+ <p class="dl"><a class="btn zh" lang="zh-CN" href="../docs/demo-report-zh.pdf">下载演示报告（PDF，含全部 5 个算例）</a><a class="btn en" lang="en" href="../docs/demo-report-en.pdf">Download the demo report (PDF, all five benchmarks)</a></p>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><a href="../examples/powder-dosing/"><span class="zh" lang="zh-CN">粉料例子</span><span class="en" lang="en">Powder example</span></a><a href="../examples/spray-coating/"><span class="zh" lang="zh-CN">喷涂例子</span><span class="en" lang="en">Spraying example</span></a><a href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<script>{
+const root=document.documentElement;
+const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
+ for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];
+ for(const v of document.querySelectorAll('[data-en-label]'))v.setAttribute('aria-label',l==='zh'?v.dataset.zhLabel:v.dataset.enLabel);
+ document.title=l==='zh'?document.body.dataset.tzh:document.body.dataset.ten;
+ document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('tab-lang',l)}catch(e){}
+ if(window.drawAll)drawAll()};
+let start='';try{start=localStorage.getItem('tab-lang')||''}catch(e){}
+if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
+if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
+for(const bt of document.querySelectorAll('.lang button'))bt.addEventListener('click',()=>setL(bt.dataset.set));
+setL(start);}</script>
+</body>
+</html>
