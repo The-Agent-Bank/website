@@ -10,7 +10,7 @@
 <meta property="og:title" content="External research: closed-loop control of direct ink writing | The Agent Bank"><meta property="og:description" content="A reading of Piovarči et al. (2022) on closed-loop control of direct ink writing trained in simulation.">
 <meta property="og:image" content="https://www.theagentbank.com/sims/v7_slosh_poster.png">
 <link rel="preload" href="../../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style><meta name="robots" content="noindex">
 <style>
 :root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -207,7 +207,7 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
 @media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
 
-.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero{padding:56px 0 48px;background:linear-gradient(#fff,var(--bg))}
 .v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
 .v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
@@ -229,7 +229,25 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 .v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
 .v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
-h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}
+.caseg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.caseg .cv{padding:0;aspect-ratio:16/10}.caseg .tx{padding:12px 14px 14px}.caseg h3{font-size:16px;margin:0}.caseg .err{color:#c4561a;font-weight:700;font-size:20px;margin:4px 0 2px}.caseg .tx p:last-child{margin:0;font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.caseg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:520px){.caseg{grid-template-columns:1fr!important}}
+.tv .tt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.tv .tt button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tv .tt{flex-wrap:nowrap;gap:5px}.tv .tt button{font-size:13px;padding:6px 10px}}.tv .tt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tv .tp .cv{border-radius:12px;overflow:hidden;border:1px solid var(--line)}.tv .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 2px 0}
+.tv .tx .h{margin:0;font-size:19px;font-weight:700;color:var(--ink);flex-basis:100%}.tv .tx .num{margin:0;font-size:16px;font-weight:600;color:var(--ink2)}.tv .tx .more{font-size:15px}
+.terms{list-style:none;padding:0;margin:4px 0 14px;display:grid;gap:6px}.terms li{padding-left:22px;position:relative;font-size:16px}.terms li::before{content:'✓';position:absolute;left:0;color:var(--em);font-weight:700}
+.v7hero h1.slg{font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:.03em;font-weight:800;margin:0 0 22px}
+html[data-l=en] .v7hero h1.slg{font-size:min(50px,4.2vw);letter-spacing:-.02em}@media (max-width:900px){html[data-l=en] .v7hero h1.slg{font-size:min(50px,8.4vw)}}
+.slg .l1,.slg .l2{display:block;white-space:nowrap}.slg .l1{color:#8d99a6;font-weight:600}.slg .l2{color:var(--ink)}
+.slg .l1 i{display:inline-block;font-style:normal;transform:translateY(var(--d)) rotate(var(--r))}
+.mats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 14px}.mats li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:#e6ecf0;color:var(--ink2)}
+.flow{list-style:none;display:grid;gap:7px;padding:0;margin:0 0 26px;font-size:16px;font-weight:600;color:var(--ink)}
+.flow li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.flow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--em);color:#fff;font-size:12px;font-weight:700}
+.vs2{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:17px}.vs2 li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+@media (max-width:520px){.vs2{font-size:15px}}.vs2 .k{font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef1f4;color:#5b6672}.vs2 .k.ai{background:#e3eef8;color:#1f6fb2}.vs2 .ar{color:#9aa6b2}
+body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
 @media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
 .legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
@@ -253,12 +271,12 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
 <body data-tzh="外部研究解读：浆料直写控制｜The Agent Bank" data-ten="External research: closed-loop control of direct ink writing | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="../../">The Agent Bank</a>
- <nav><a class="nl" href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <nav><a class="nl" href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
  <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
 <section><div class="in narrow"><article class="doc">
- <p class="label ext"><span class="zh" lang="zh-CN">外部研究解读：这是其他机构发表的工作，不是本公司的项目。</span><span class="en" lang="en">External research: this is work published by another organisation, not a project of The Agent Bank.</span></p>
+ <p class="label ext"><span class="zh" lang="zh-CN">外部研究解读，非本公司项目</span><span class="en" lang="en">External research, not our project</span></p>
  <h1><span class="zh" lang="zh-CN">边打印边调整：在仿真里训练的浆料直写控制</span><span class="en" lang="en">Adjusting while printing: direct ink writing control trained in simulation</span></h1>
  <p><span class="zh" lang="zh-CN">Piovarči 等，Closed-Loop Control of Direct Ink Writing via Reinforcement Learning，ACM Transactions on Graphics 41(4)，2022。作者来自奥地利科学技术研究所、麻省理工学院等机构。</span><span class="en" lang="en">Piovarči et al., Closed-Loop Control of Direct Ink Writing via Reinforcement Learning, ACM Transactions on Graphics 41(4), 2022. The authors are from the Institute of Science and Technology Austria, MIT and other institutions.</span> <a href="https://arxiv.org/abs/2201.11819"><span class="zh" lang="zh-CN">原文</span><span class="en" lang="en">Paper</span></a></p>
  <h2><span class="zh" lang="zh-CN">他们做了什么</span><span class="en" lang="en">What they did</span></h2>
@@ -270,7 +288,7 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
  <h2><span class="zh" lang="zh-CN">对贵司的工序意味着什么</span><span class="en" lang="en">What it means for your process</span></h2>
  <ul><li><span class="zh" lang="zh-CN">仿真不需要完美，只要把现场最主要的波动放进去，训练出的控制方法就可能用到真机上。我们的做法也是这样：先用实测把仿真里最关键的部分标定准。</span><span class="en" lang="en">The simulation does not have to be perfect. If it contains the main fluctuations on site, a controller trained in it may carry over to the real machine. We work the same way: first calibrate the most important parts of the simulation against measurements.</span></li><li><span class="zh" lang="zh-CN">稠度变化大时要另外训练，说明测准材料性质仍然是前提。</span><span class="en" lang="en">Needing separate training when consistency changes a lot shows that measuring the material’s properties accurately is still the starting point.</span></li></ul>
  <p><a href="../../vision/">← <span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a></p>
- <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">您的工序也这样？</span><span class="en" lang="en">Seeing this in your process?</span></h2><p class="zh lead" lang="zh-CN">描述您的工序，2 个工作日内收到免费的书面评估。</p><p class="en lead" lang="en">Describe your process and get a free written assessment within 2 working days.</p><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+ <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">您的工序也这样？</span><span class="en" lang="en">Seeing this in your process?</span></h2><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
   <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
    <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
    <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
@@ -281,13 +299,13 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
   <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/research/ink-writing/">
   <p class="err" id="err" role="alert"></p>
-  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
+  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交</span><span class="en" lang="en">Send</span></button>
   <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
   <div id="out" role="status" aria-live="polite"></div>
  </form></div>
 </article></div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';

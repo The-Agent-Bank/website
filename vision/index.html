@@ -10,7 +10,7 @@
 <meta property="og:title" content="Vision | The Agent Bank"><meta property="og:description" content="Our vision: put the wildest physics under control, starting with powders, slurries, liquids and melts.">
 <meta property="og:image" content="https://www.theagentbank.com/sims/v7_slosh_poster.png">
 <link rel="preload" href="../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style><meta name="robots" content="noindex">
 <style>
 :root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -207,7 +207,7 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
 @media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
 
-.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero{padding:56px 0 48px;background:linear-gradient(#fff,var(--bg))}
 .v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
 .v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
@@ -229,7 +229,25 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 .v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
 .v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
-h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}
+.caseg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.caseg .cv{padding:0;aspect-ratio:16/10}.caseg .tx{padding:12px 14px 14px}.caseg h3{font-size:16px;margin:0}.caseg .err{color:#c4561a;font-weight:700;font-size:20px;margin:4px 0 2px}.caseg .tx p:last-child{margin:0;font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.caseg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:520px){.caseg{grid-template-columns:1fr!important}}
+.tv .tt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.tv .tt button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tv .tt{flex-wrap:nowrap;gap:5px}.tv .tt button{font-size:13px;padding:6px 10px}}.tv .tt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tv .tp .cv{border-radius:12px;overflow:hidden;border:1px solid var(--line)}.tv .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 2px 0}
+.tv .tx .h{margin:0;font-size:19px;font-weight:700;color:var(--ink);flex-basis:100%}.tv .tx .num{margin:0;font-size:16px;font-weight:600;color:var(--ink2)}.tv .tx .more{font-size:15px}
+.terms{list-style:none;padding:0;margin:4px 0 14px;display:grid;gap:6px}.terms li{padding-left:22px;position:relative;font-size:16px}.terms li::before{content:'✓';position:absolute;left:0;color:var(--em);font-weight:700}
+.v7hero h1.slg{font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:.03em;font-weight:800;margin:0 0 22px}
+html[data-l=en] .v7hero h1.slg{font-size:min(50px,4.2vw);letter-spacing:-.02em}@media (max-width:900px){html[data-l=en] .v7hero h1.slg{font-size:min(50px,8.4vw)}}
+.slg .l1,.slg .l2{display:block;white-space:nowrap}.slg .l1{color:#8d99a6;font-weight:600}.slg .l2{color:var(--ink)}
+.slg .l1 i{display:inline-block;font-style:normal;transform:translateY(var(--d)) rotate(var(--r))}
+.mats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 14px}.mats li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:#e6ecf0;color:var(--ink2)}
+.flow{list-style:none;display:grid;gap:7px;padding:0;margin:0 0 26px;font-size:16px;font-weight:600;color:var(--ink)}
+.flow li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.flow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--em);color:#fff;font-size:12px;font-weight:700}
+.vs2{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:17px}.vs2 li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+@media (max-width:520px){.vs2{font-size:15px}}.vs2 .k{font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef1f4;color:#5b6672}.vs2 .k.ai{background:#e3eef8;color:#1f6fb2}.vs2 .ar{color:#9aa6b2}
+body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
 @media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
 .legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
@@ -253,7 +271,7 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
 <body data-tzh="愿景｜The Agent Bank" data-ten="Vision | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="../">The Agent Bank</a>
- <nav><a class="nl" href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <nav><a class="nl" href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
  <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
@@ -271,8 +289,8 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
  <p class="zh" lang="zh-CN">我们从粉料、浆料、液体和熔化这类工序起步：现场有记录，节奏不算太快，偏了可以及时停下。每一步都先在仿真里和实测对上，再走向实物，再走向更快、更难的过程。</p><p class="en" lang="en">We start with powders, slurries, liquids and melts: these sites keep records, the pace is manageable, and a process can be stopped when it drifts. Each step is first matched against measurements in simulation, then taken to real equipment, then on to faster and harder processes.</p>
  <p><a href="../control/"><span class="zh" lang="zh-CN">看三组控制对照 →</span><span class="en" lang="en">See the three control comparisons →</span></a></p>
  <h2><span class="zh" lang="zh-CN">前沿已经走到哪里</span><span class="en" lang="en">How far the frontier has come</span></h2>
- <p class="zh" lang="zh-CN">在复杂流体、多相流和等离子体上，已经有人用这类控制做到了下面这些。</p><p class="en" lang="en">In complex fluids, multiphase flow and plasma, this kind of control has already achieved the following.</p>
- <p class="label ext"><span class="zh" lang="zh-CN">外部研究：以下是其他机构发表的工作，不是本公司的项目。</span><span class="en" lang="en">External research: the following is work published by other organisations, not projects of The Agent Bank.</span></p>
+ 
+ <p class="label ext"><span class="zh" lang="zh-CN">外部研究，非本公司项目</span><span class="en" lang="en">External research, not our projects</span></p>
  <ul class="ext">
   <li><b><span class="zh" lang="zh-CN">微流控液滴</span><span class="en" lang="en">Microfluidic droplets</span></b>　<span class="zh" lang="zh-CN">Dressler 等，苏黎世联邦理工学院等，2018，ACS Omega。AI 只看显微镜相机的画面，调节两台泵的流量，把油中水滴控制在目标大小。训练直接在真实芯片上进行。控制液滴大小时，表现超过了参与对比的操作人员。</span><span class="en" lang="en">Dressler et al., ETH Zürich and others, 2018, ACS Omega. Using only the image from a microscope camera, an AI set the flow of two pumps to hold water droplets in oil at a target size. It was trained directly on the real chip. On droplet size it did better than the human operators it was compared with.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6644574/"><span class="zh" lang="zh-CN">原文</span><span class="en" lang="en">Paper</span></a></li>
   <li><b><span class="zh" lang="zh-CN">托卡马克等离子体形状</span><span class="en" lang="en">Tokamak plasma shape</span></b>　<span class="zh" lang="zh-CN">Degrave 等，DeepMind 与洛桑联邦理工学院瑞士等离子体中心，2022，Nature。控制器完全在仿真器里训练，之后不经调整直接用在 TCV 实验装置上，用 19 个线圈、每秒调整 1 万次，控制等离子体的形状，还在装置里同时维持了两团分开的等离子体。</span><span class="en" lang="en">Degrave et al., DeepMind and the Swiss Plasma Center at EPFL, 2022, Nature. The controller was trained entirely in a simulator, then used without adjustment on the TCV device. Through 19 coils, adjusted 10,000 times a second, it controlled the shape of the plasma, and also held two separate plasmas in the vessel at once.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8850200/"><span class="zh" lang="zh-CN">原文</span><span class="en" lang="en">Paper</span></a></li>
@@ -285,7 +303,7 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
  </ul>
  <h2><span class="zh" lang="zh-CN">今天的位置</span><span class="en" lang="en">Where we are today</span></h2>
  <p class="zh" lang="zh-CN">我们的控制结果目前都在仿真中。下一步，是和第一批合作方在实物上验证。</p><p class="en" lang="en">Our control results so far are in simulation. The next step is to prove them on real equipment with our first partners.</p>
- <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">从您的工序开始</span><span class="en" lang="en">Start with your process</span></h2><p class="zh lead" lang="zh-CN">描述您的工序，2 个工作日内收到免费的书面评估。</p><p class="en lead" lang="en">Describe your process and get a free written assessment within 2 working days.</p><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+ <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">从您的工序开始</span><span class="en" lang="en">Start with your process</span></h2><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
   <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
    <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
    <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
@@ -296,13 +314,13 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
   <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/vision/">
   <p class="err" id="err" role="alert"></p>
-  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
+  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交</span><span class="en" lang="en">Send</span></button>
   <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
   <div id="out" role="status" aria-live="polite"></div>
  </form></div>
 </article></div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><a href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';

@@ -207,7 +207,7 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
 @media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
 
-.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero{padding:56px 0 48px;background:linear-gradient(#fff,var(--bg))}
 .v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
 .v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
@@ -229,7 +229,25 @@ details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}de
 .v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
 .v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
-h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}
+.caseg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.caseg .cv{padding:0;aspect-ratio:16/10}.caseg .tx{padding:12px 14px 14px}.caseg h3{font-size:16px;margin:0}.caseg .err{color:#c4561a;font-weight:700;font-size:20px;margin:4px 0 2px}.caseg .tx p:last-child{margin:0;font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.caseg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:520px){.caseg{grid-template-columns:1fr!important}}
+.tv .tt{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.tv .tt button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
+@media (max-width:520px){.tv .tt{flex-wrap:nowrap;gap:5px}.tv .tt button{font-size:13px;padding:6px 10px}}.tv .tt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tv .tp .cv{border-radius:12px;overflow:hidden;border:1px solid var(--line)}.tv .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 2px 0}
+.tv .tx .h{margin:0;font-size:19px;font-weight:700;color:var(--ink);flex-basis:100%}.tv .tx .num{margin:0;font-size:16px;font-weight:600;color:var(--ink2)}.tv .tx .more{font-size:15px}
+.terms{list-style:none;padding:0;margin:4px 0 14px;display:grid;gap:6px}.terms li{padding-left:22px;position:relative;font-size:16px}.terms li::before{content:'✓';position:absolute;left:0;color:var(--em);font-weight:700}
+.v7hero h1.slg{font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:.03em;font-weight:800;margin:0 0 22px}
+html[data-l=en] .v7hero h1.slg{font-size:min(50px,4.2vw);letter-spacing:-.02em}@media (max-width:900px){html[data-l=en] .v7hero h1.slg{font-size:min(50px,8.4vw)}}
+.slg .l1,.slg .l2{display:block;white-space:nowrap}.slg .l1{color:#8d99a6;font-weight:600}.slg .l2{color:var(--ink)}
+.slg .l1 i{display:inline-block;font-style:normal;transform:translateY(var(--d)) rotate(var(--r))}
+.mats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 14px}.mats li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:#e6ecf0;color:var(--ink2)}
+.flow{list-style:none;display:grid;gap:7px;padding:0;margin:0 0 26px;font-size:16px;font-weight:600;color:var(--ink)}
+.flow li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.flow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--em);color:#fff;font-size:12px;font-weight:700}
+.vs2{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:17px}.vs2 li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+@media (max-width:520px){.vs2{font-size:15px}}.vs2 .k{font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef1f4;color:#5b6672}.vs2 .k.ai{background:#e3eef8;color:#1f6fb2}.vs2 .ar{color:#9aa6b2}
+body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
 @media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
 .legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
@@ -253,7 +271,7 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
 <body data-tzh="敞口容器快速搬运不洒：防晃控制（仿真对照）｜The Agent Bank" data-ten="Moving an open tank fast without spilling: anti-slosh control (simulation) | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="../../">The Agent Bank</a>
- <nav><a class="nl" href="../../control/" aria-current=page><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <nav><a class="nl" href="../../control/" aria-current=page><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
  <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
@@ -263,7 +281,7 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
  <p class="zh" lang="zh-CN">下方曲线是箱壁处的液面，虚线是箱口高度。动画放慢了一半。</p><p class="en" lang="en">The curve below is the water level at the tank wall; dashed lines mark the rim. Half speed.</p>
  <h2><span class="zh" lang="zh-CN">情况</span><span class="en" lang="en">The setup</span></h2>
  <dl class="sit"><dt><span class="zh" lang="zh-CN">固定的</span><span class="en" lang="en">Fixed</span></dt><dd><span class="zh" lang="zh-CN">水箱宽 30 厘米、高 15 厘米，放在小车上，1.2 秒内平移 0.6 米后停下。</span><span class="en" lang="en">A tank 30 cm wide and 15 cm tall on a carriage, moved 0.6 m in 1.2 s, then stopped.</span></dd><dt><span class="zh" lang="zh-CN">在变的</span><span class="en" lang="en">Varies</span></dt><dd><span class="zh" lang="zh-CN">水深 7 到 10 厘米。</span><span class="en" lang="en">Water depth, 7 to 10 cm.</span></dd><dt><span class="zh" lang="zh-CN">控制器</span><span class="en" lang="en">Controller</span></dt><dd><span class="zh" lang="zh-CN">每 0.02 秒读小车的位置、速度和两侧液面高度，随时改加速度。</span><span class="en" lang="en">Every 0.02 s it reads the carriage position and speed and the water level at both ends, and sets the acceleration.</span></dd></dl>
- <p class="zh" lang="zh-CN">对照的固定设定：先匀加速，再匀速，最后匀减速，加速和减速各 0.4 秒。在 0.3 到 0.6 秒的几种加减速时长里，这一种停下后晃得最轻。</p><p class="en" lang="en">The fixed setting compared: constant acceleration, constant speed, then constant deceleration, 0.4 s each to speed up and slow down. Of the ramp times from 0.3 to 0.6 s we compared, this one left the least sloshing after the stop.</p>
+ <p class="zh" lang="zh-CN">对照的固定设定：匀加速、匀速、匀减速，加减速各 0.4 秒，是 0.3 到 0.6 秒里停下后晃得最轻的一种。</p><p class="en" lang="en">The fixed setting: constant acceleration, cruise, constant deceleration, 0.4 s each way, the least sloshing of the ramp times from 0.3 to 0.6 s.</p>
  <h2><span class="zh" lang="zh-CN">结果</span><span class="en" lang="en">Results</span></h2>
  <table class="t"><thead><tr><th><span class="zh" lang="zh-CN">水深</span><span class="en" lang="en">Water depth</span></th><th><span class="zh" lang="zh-CN">停下后晃动，固定（毫米）</span><span class="en" lang="en">Sloshing after stop, fixed (mm)</span></th><th><span class="zh" lang="zh-CN">停下后晃动，AI（毫米）</span><span class="en" lang="en">Sloshing after stop, AI (mm)</span></th><th><span class="zh" lang="zh-CN">洒出，固定</span><span class="en" lang="en">Spilled, fixed</span></th><th><span class="zh" lang="zh-CN">洒出，AI</span><span class="en" lang="en">Spilled, AI</span></th></tr></thead><tbody><tr><td>7 <span class="zh" lang="zh-CN">厘米</span><span class="en" lang="en">cm</span></td><td class="n">14.3</td><td class="n">7.2</td><td class="n">1.7%</td><td class="n">&lt; 0.1%</td></tr><tr><td>8 <span class="zh" lang="zh-CN">厘米</span><span class="en" lang="en">cm</span></td><td class="n">13.6</td><td class="n">5.3</td><td class="n">2.1%</td><td class="n">&lt; 0.1%</td></tr><tr><td>9 <span class="zh" lang="zh-CN">厘米</span><span class="en" lang="en">cm</span></td><td class="n">15.9</td><td class="n">3.9</td><td class="n">2.9%</td><td class="n">&lt; 0.1%</td></tr><tr><td>10 <span class="zh" lang="zh-CN">厘米</span><span class="en" lang="en">cm</span></td><td class="n">18.4</td><td class="n">4.2</td><td class="n">4.2%</td><td class="n">&lt; 0.1%</td></tr></tbody></table>
  <p class="zh" lang="zh-CN">晃动是停下后 1.5 秒内箱壁处液面起伏的均方根，洒出按水量计。小车停的位置和目标差不到 1.5 毫米。</p><p class="en" lang="en">Sloshing is the root mean square of the level change at the tank wall over the 1.5 s after the stop; spill is a share of the water. The carriage stopped within 1.5 mm of the target.</p>
@@ -274,8 +292,8 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
  <details class="how"><summary><span class="zh" lang="zh-CN">怎样算的</span><span class="en" lang="en">How it was computed</span></summary>
  <ul><li><span class="zh" lang="zh-CN">流体：OpenFOAM 的 interFoam，二维，网格 2 毫米。小车的加速度作为附加的惯性力加进去。</span><span class="en" lang="en">Fluid: OpenFOAM interFoam, 2D, 2 mm grid. The carriage acceleration enters as an added inertial force.</span></li><li><span class="zh" lang="zh-CN">控制器：一个小型神经网络，在简化的晃动模型里反复试错训练。训练时随机改变水深、阻尼、晃动频率和响应强弱，让它不依赖模型完全准确；之后放到完整的流体仿真里检验。</span><span class="en" lang="en">Controller: a small neural network trained by trial and error in a simplified sloshing model, with water depth, damping, sloshing frequency and response strength varied at random so that it would not rely on the model being exact. It was then tested in the full fluid simulation.</span></li><li><span class="zh" lang="zh-CN">第一版只在固定的简化模型里训练，放到流体仿真里只把晃动减了一半。加上这些随机变化后才得到上面的结果。</span><span class="en" lang="en">A first version trained on a single fixed simplified model only halved the sloshing in the fluid simulation. The results above came after adding the random variation.</span></li></ul>
  <p><a class="zh" lang="zh-CN" href="../../docs/demo-report-zh.pdf">参数和设置见演示报告附录二（PDF）</a><a class="en" lang="en" href="../../docs/demo-report-en.pdf">Parameters and settings are in Appendix 2 of the demo report (PDF)</a></p></details>
- <div class="pn"><a href="../../control/">← <span class="zh" lang="zh-CN">全部控制对照</span><span class="en" lang="en">All control comparisons</span></a><a href="../../control/spray-tuning/"><span class="zh" lang="zh-CN">换了漆要重调：喷涂</span><span class="en" lang="en">Re-tuning after a paint change: spraying</span> →</a></div>
- <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">您的设备也要搬运或倒送液体、浆料？</span><span class="en" lang="en">Does your equipment move or pour liquids or slurries?</span></h2><p class="zh lead" lang="zh-CN">描述您的工序，2 个工作日内收到免费的书面评估。</p><p class="en lead" lang="en">Describe your process and get a free written assessment within 2 working days.</p><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+ <div class="pn"><a href="../../control/">← <span class="zh" lang="zh-CN">全部对照</span><span class="en" lang="en">All comparisons</span></a><a href="../../control/spray-tuning/"><span class="zh" lang="zh-CN">换漆要重调</span><span class="en" lang="en">Paint change</span> →</a></div>
+ <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">您的设备也要搬运或倒送液体、浆料？</span><span class="en" lang="en">Does your equipment move or pour liquids or slurries?</span></h2><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
   <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
    <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
    <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
@@ -286,13 +304,13 @@ h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px
   <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/control/liquid-transfer/">
   <p class="err" id="err" role="alert"></p>
-  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
+  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交</span><span class="en" lang="en">Send</span></button>
   <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
   <div id="out" role="status" aria-live="polite"></div>
  </form></div>
 </article></div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
