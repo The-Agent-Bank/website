@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-l="zh">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我们的长期设想｜The Agent Bank</title>
-<meta name="description" content="让机器在流体、粉体、多相流等快速变化的过程中及时调整。附外部研究。 Machines that adjust in time in fast-changing processes such as fluids, powders and multiphase flow, with external research.">
+<title>Vision | The Agent Bank</title>
+<meta name="description" content="Our vision: put the wildest physics under control, starting with powders, slurries, liquids and melts.">
 <link rel="canonical" href="https://www.theagentbank.com/vision/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.theagentbank.com/vision/">
-<meta property="og:title" content="我们的长期设想｜The Agent Bank"><meta property="og:description" content="让机器在流体、粉体、多相流等快速变化的过程中及时调整。附外部研究。">
-<meta property="og:image" content="https://www.theagentbank.com/sims/hero_poster.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Vision | The Agent Bank"><meta property="og:description" content="Our vision: put the wildest physics under control, starting with powders, slurries, liquids and melts.">
+<meta property="og:image" content="https://www.theagentbank.com/sims/v7_slosh_poster.png">
+<link rel="preload" href="../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style>
 <style>
 :root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -165,29 +165,113 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
 @media (max-width:900px){.hero2 .in{grid-template-columns:1fr;gap:22px}.hvid video,.hvid img{max-height:52vh}
  .three{grid-template-columns:1fr}.excard{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}.caseg{grid-template-columns:1fr}}
 @media (max-width:520px){header nav a.nl{display:none}.thumbs{grid-template-columns:1fr 1fr}.thumbs div{padding:8px}.thumbs h3{font-size:14px}.thumbs p{font-size:13px}}
+
+.car .ov>span.r{left:auto;right:1.6%}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctabs button{font:inherit;font-size:15px;border:1px solid #c7d0d8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ctabs button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ccap{min-height:5.6em;text-align:left}
+.ccap .big{display:block;font-size:clamp(19px,2.1vw,24px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.simnote{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.simtag{position:absolute;right:10px;top:10px;z-index:2;font-size:12px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:6px;padding:1px 7px;pointer-events:none}
+.band .big{max-width:24em}
+.stages{list-style:none;padding:0;margin:22px 0 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:st}
+.stages li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:st}
+.stages li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px}
+.stages h3{font-size:16px}.stages p{margin:4px 0 0;font-size:14px;color:var(--ink2);line-height:1.5}
+.path{color:var(--ink);font-weight:500;margin:6px 0 0}
+.vthumbs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.vthumbs a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vthumbs a:hover{border-color:#b7c3cc}
+.vthumbs video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#20262c}
+.vthumbs div{padding:10px 12px}.vthumbs h3{font-size:15px}.vthumbs p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.vthumbs .num{font-weight:700;color:var(--ink)}
+.contact2{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.reply ol{padding-left:20px;margin:8px 0 16px;color:var(--ink2)}.reply li{margin:4px 0}
+.reply .pdf{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.reply .pdf img{width:64px;height:84px;object-fit:cover;border:1px solid var(--line);background:#fff}
+select{width:100%;font:inherit;border:1px solid #c7d0d8;border-radius:10px;padding:10px 12px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form#f>div{margin-bottom:14px}
+.formbox{margin:40px 0 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.formbox h2{font-size:24px}
+.bignum{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:4px 0 14px;line-height:1.3}
+.bignum small{display:block;font-size:15px;font-weight:400;color:var(--ink2)}
+dl.sit{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 16px}dl.sit dt{font-weight:700;color:var(--ink)}dl.sit dd{margin:0;color:var(--ink2)}
+details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}details.how summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cards3 a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cards3 a:hover{border-color:#b7c3cc}.cards3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9eef2}
+.cards3 div{padding:14px 16px}.cards3 .q{font-size:13px;font-weight:700;color:#8a4b00}.cards3 h3{font-size:18px;margin:4px 0}.cards3 p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.vision-lead{font-size:clamp(22px,2.8vw,30px);line-height:1.45;font-weight:700;color:var(--ink);margin:6px 0 22px}
+@media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
+@media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
+
+.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
+.v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
+.hvbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e8edf2;aspect-ratio:16/9}
+.hvbox video{display:block;width:100%;height:100%;object-fit:cover}
+.scr{padding:56px 0}.scr h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0 0 8px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a4b00;margin:0 0 6px}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.c3 article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;background:#e8edf2;aspect-ratio:16/9}.cv video{display:block;width:100%;height:100%;object-fit:cover}
+.cv .tg{position:absolute;font-size:12px;font-weight:700;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 6px;line-height:1.4}
+.cv .tg.g{color:#5b6672}.cv .tg.a{color:#1f6fb2}
+.fig .cv{margin-bottom:10px;border-radius:8px;overflow:hidden}.fig .cv video{max-height:none;border-radius:0}.fig .cv .tg{font-size:13px}
+.c3 .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.c3 h3{font-size:20px;line-height:1.25;margin:2px 0 8px}
+.c3 .num{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.c3 .more{margin-top:auto;font-size:15px}
+.v5{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
+.v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+@media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
+.legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
+@media (max-width:640px){table.t{display:block;max-width:100%;overflow-x:auto}}
+.steps5{list-style:none;padding:0;margin:22px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;counter-reset:st}
+.steps5 li{counter-increment:st;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;color:var(--ink)}
+.steps5 li::before{content:counter(st);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.steps5 li+li{position:relative}.steps5 .ar{color:#9aa6b1;font-weight:400}
+.vis{background:#16202a;color:#e8eef3;padding:64px 0}
+.vis .in{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:center}
+.vis h2{color:#fff;font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.vis p{color:#c8d3dc;font-size:18px}.vis a{color:#9fd0ff}
+.vis video{display:block;width:100%;max-width:340px;margin-left:auto;border-radius:12px;aspect-ratio:4/5;object-fit:cover;background:#0e151b}
+.ask{display:grid;grid-template-columns:4fr 7fr;gap:40px;align-items:start}
+.ask .pdf{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin-top:14px}
+.ask .pdf img{width:150px;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.vhid{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.v7hero .in{grid-template-columns:1fr;gap:18px}.c3{grid-template-columns:1fr}.v5{grid-template-columns:repeat(2,minmax(0,1fr))}.vis .in{grid-template-columns:1fr}.vis video{margin:0;max-width:260px}.ask{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
-<body data-tzh="我们的长期设想｜The Agent Bank" data-ten="Our long-term view | The Agent Bank">
+<body data-tzh="愿景｜The Agent Bank" data-ten="Vision | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="../">The Agent Bank</a>
- <nav><a class="nl" href="../vision/" aria-current=page><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a class="nl" href="../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="true">中文</button><button id="b-en" data-set="en" aria-pressed="false">EN</button></div>
- <a class="btn sm" href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
+ <nav><a class="nl" href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
 <section><div class="in narrow"><article class="doc">
- <h1><span class="zh" lang="zh-CN">我们的长期设想</span><span class="en" lang="en">Our long-term view</span></h1>
- <p class="zh" lang="zh-CN">现在大部分产线的做法，是先定好一组参数，再尽量让材料保持一致。材料一变，就得停下来，请有经验的人重新调。遇到变化特别快的工序，只能降低速度，或者干脆不用这种材料。</p><p class="en" lang="en">Most production lines today fix a set of parameters and then try to keep the material the same. When the material changes, the line stops and someone experienced re-tunes it. Where a process changes very fast, the only options are to slow down or to avoid that material altogether.</p>
- <p class="zh" lang="zh-CN">我们想换一种做法：给机器一个想要的结果，让它边做边看材料的反应，自己找出这一次该怎么做。比如只给出成品的形状，由机器在加工中一边观察，一边找出做到这个形状的动作。</p><p class="en" lang="en">We want to work the other way round: give the machine the result you want, and let it watch how the material responds and work out what to do this time. For example, give it only the shape of the finished part, and let it find the moves that produce that shape as it works.</p>
- <p class="zh" lang="zh-CN">流体、粉体、多相流、等离子体，这些过程变化快，各部分互相牵连。人能同时盯住的东西有限，反应也有限。机器可以同时看很多处，每秒调整成千上万次。已经有研究显示，这类过程交给机器高速调整，可以稳住，还能维持新的形状（见下方外部研究）。</p><p class="en" lang="en">Fluids, powders, multiphase flow and plasma change fast, and every part affects the others. A person can only watch so much and react so fast. A machine can watch many places at once and adjust thousands of times a second. Research has already shown that processes like these, adjusted by a machine at high speed, can be held steady and even kept in new shapes (see the external research below).</p>
- <p class="zh" lang="zh-CN">我们的长期目标，是让这样的控制走进普通的加工现场。到那时，现在被当作麻烦的流动、铺展和变形，也许能变成新的加工手段。</p><p class="en" lang="en">Our long-term aim is to bring this kind of control into ordinary manufacturing. Then the flow, spreading and deformation that are a nuisance today might become new ways to make things.</p>
+ <h1><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></h1>
+ <p class="vision-lead"><span class="zh" lang="zh-CN">我们的愿景，是驾驭最难驯服的物理过程。</span><span class="en" lang="en">Our vision: put the wildest physics under control.</span></p>
+ <p class="zh" lang="zh-CN">会流动、结团、飞溅、熔化的过程，变化快、难预测，工厂往往只能放慢速度、留足余量，或者干脆绕开。</p><p class="en" lang="en">Processes that flow, clump, splash or melt change fast and are hard to predict, so factories slow down, leave wide margins or avoid them altogether.</p>
+ <p class="zh" lang="zh-CN">我们先在仿真里把这些过程摸清楚，再让设备上的控制跟着材料的变化调整。</p><p class="en" lang="en">We learn these processes in simulation first, then let the control on the equipment adjust as the material changes.</p>
+ <p class="zh" lang="zh-CN">混乱一旦被驾驭，就成了工具。</p><p class="en" lang="en">Chaos, once mastered, becomes a tool.</p>
  <h2><span class="zh" lang="zh-CN">为什么现在可以开始</span><span class="en" lang="en">Why this can start now</span></h2>
  <ul><li><span class="zh" lang="zh-CN">复杂材料的仿真已经能算到可以和实验对照的程度。</span><span class="en" lang="en">Simulation of complex materials can now be checked against experiments.</span> <a href="../cases/"><span class="zh" lang="zh-CN">我们用 5 个公开实验检验过自己的仿真 →</span><span class="en" lang="en">We have checked ours against five published experiments →</span></a></li>
   <li><span class="zh" lang="zh-CN">相机、称重、测温这类测量已经很便宜，可以连续记录整个过程。</span><span class="en" lang="en">Cameras, scales and temperature sensors are cheap enough to record a whole process continuously.</span></li>
   <li><span class="zh" lang="zh-CN">AI 可以先在仿真里反复试，学会控制方法，再拿到真实设备上检验。</span><span class="en" lang="en">AI can practise in simulation first, learn a control method, and then be tested on real equipment.</span></li></ul>
  <h2><span class="zh" lang="zh-CN">从哪里开始</span><span class="en" lang="en">Where we start</span></h2>
- <p class="zh" lang="zh-CN">粉料、浆料、加热和熔化这类工序。现场通常有记录，过程不算太快，出了偏差可以及时停下。我们先在这些工序上做出可靠的结果。</p><p class="en" lang="en">Powders, slurries, heating and melting. These sites usually keep records, the processes are not too fast, and they can be stopped when something drifts. We are building reliable results there first.</p>
- <h2><span class="zh" lang="zh-CN">更远的方向</span><span class="en" lang="en">Further ahead</span></h2>
- <p class="zh" lang="zh-CN">复杂流体、多相流、等离子体。下面几项研究说明，这类控制已经有人做到了什么程度。</p><p class="en" lang="en">Complex fluids, multiphase flow and plasma. The research below shows how far this kind of control has already gone.</p>
+ <p class="zh" lang="zh-CN">我们从粉料、浆料、液体和熔化这类工序起步：现场有记录，节奏不算太快，偏了可以及时停下。每一步都先在仿真里和实测对上，再走向实物，再走向更快、更难的过程。</p><p class="en" lang="en">We start with powders, slurries, liquids and melts: these sites keep records, the pace is manageable, and a process can be stopped when it drifts. Each step is first matched against measurements in simulation, then taken to real equipment, then on to faster and harder processes.</p>
+ <p><a href="../control/"><span class="zh" lang="zh-CN">看三组控制对照 →</span><span class="en" lang="en">See the three control comparisons →</span></a></p>
+ <h2><span class="zh" lang="zh-CN">前沿已经走到哪里</span><span class="en" lang="en">How far the frontier has come</span></h2>
+ <p class="zh" lang="zh-CN">在复杂流体、多相流和等离子体上，已经有人用这类控制做到了下面这些。</p><p class="en" lang="en">In complex fluids, multiphase flow and plasma, this kind of control has already achieved the following.</p>
  <p class="label ext"><span class="zh" lang="zh-CN">外部研究：以下是其他机构发表的工作，不是本公司的项目。</span><span class="en" lang="en">External research: the following is work published by other organisations, not projects of The Agent Bank.</span></p>
  <ul class="ext">
   <li><b><span class="zh" lang="zh-CN">微流控液滴</span><span class="en" lang="en">Microfluidic droplets</span></b>　<span class="zh" lang="zh-CN">Dressler 等，苏黎世联邦理工学院等，2018，ACS Omega。AI 只看显微镜相机的画面，调节两台泵的流量，把油中水滴控制在目标大小。训练直接在真实芯片上进行。控制液滴大小时，表现超过了参与对比的操作人员。</span><span class="en" lang="en">Dressler et al., ETH Zürich and others, 2018, ACS Omega. Using only the image from a microscope camera, an AI set the flow of two pumps to hold water droplets in oil at a target size. It was trained directly on the real chip. On droplet size it did better than the human operators it was compared with.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6644574/"><span class="zh" lang="zh-CN">原文</span><span class="en" lang="en">Paper</span></a></li>
@@ -199,25 +283,54 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
   <li><b>2022</b>　<span class="zh" lang="zh-CN">横河电机与 JSR：用工厂仿真器训练的 AI 自主控制一座化工蒸馏塔，连续 35 天。</span><span class="en" lang="en">Yokogawa and JSR: an AI trained on a plant simulator ran a chemical distillation column on its own for 35 days.</span> <a href="https://yokogawa.com/news/press-releases/2022/2022-03-22"><span class="zh" lang="zh-CN">来源</span><span class="en" lang="en">Source</span></a></li>
   <li><b>2020</b>　<span class="zh" lang="zh-CN">Masinelli 等：用强化学习调节激光功率，控制激光焊接的质量（IEEE Access）。</span><span class="en" lang="en">Masinelli et al.: reinforcement learning sets laser power to control laser weld quality (IEEE Access).</span> <a href="https://doi.org/10.1109/ACCESS.2020.2998052"><span class="zh" lang="zh-CN">来源</span><span class="en" lang="en">Source</span></a></li>
  </ul>
- <h2><span class="zh" lang="zh-CN">我们现在的位置</span><span class="en" lang="en">Where we are now</span></h2>
- <p class="zh" lang="zh-CN">这些还是长期方向，我们还没有做到。第一步是在客户的工序上把仿真算准，写清误差，再一起判断 AI 控制值不值得做。</p><p class="en" lang="en">This is a long-term direction, and we have not done it yet. The first step is to make the simulation accurate on your process, state its error, and then decide together whether AI control is worth doing.</p>
- <div class="ctab"><p><span class="zh" lang="zh-CN">从您的工序开始</span><span class="en" lang="en">Start with your process</span></p><a class="btn" href="../#contact"><span class="zh" lang="zh-CN">描述您的工序</span><span class="en" lang="en">Describe your process</span></a></div>
+ <h2><span class="zh" lang="zh-CN">今天的位置</span><span class="en" lang="en">Where we are today</span></h2>
+ <p class="zh" lang="zh-CN">我们的控制结果目前都在仿真中。下一步，是和第一批合作方在实物上验证。</p><p class="en" lang="en">Our control results so far are in simulation. The next step is to prove them on real equipment with our first partners.</p>
+ <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">从您的工序开始</span><span class="en" lang="en">Start with your process</span></h2><p class="zh lead" lang="zh-CN">描述您的工序，2 个工作日内收到免费的书面评估。</p><p class="en lead" lang="en">Describe your process and get a free written assessment within 2 working days.</p><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+  <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
+   <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
+   <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
+  <div><label class="f" for="f-mail"><span class="zh" lang="zh-CN">邮箱</span><span class="en" lang="en">Email</span> <small><span class="zh" lang="zh-CN">建议用工作邮箱</span><span class="en" lang="en">a work address is best</span></small></label><input id="f-mail" type="email" name="email" autocomplete="email" required></div>
+  <div class="frow"><div><label class="f" for="f-type"><span class="zh" lang="zh-CN">工序类型</span><span class="en" lang="en">Type of process</span></label><select id="f-type" name="process_type"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="powder" data-zht="粉料、颗粒" data-ent="Powders and granules">Powders and granules</option><option value="slurry" data-zht="浆料、涂布" data-ent="Slurries and coating">Slurries and coating</option><option value="spray" data-zht="喷涂" data-ent="Spraying">Spraying</option><option value="liquid" data-zht="液体搬运、灌装" data-ent="Moving or filling liquids">Moving or filling liquids</option><option value="heat" data-zht="加热、熔化" data-ent="Heating and melting">Heating and melting</option><option value="other" data-zht="其他" data-ent="Other">Other</option></select></div>
+   <div><label class="f" for="f-want"><span class="zh" lang="zh-CN">想先做什么</span><span class="en" lang="en">What you want first</span></label><select id="f-want" name="first_step"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="ask" data-zht="先听听能不能做" data-ent="First, whether it can be done">First, whether it can be done</option><option value="sim" data-zht="只要把过程算准" data-ent="Only an accurate simulation">Only an accurate simulation</option><option value="control" data-zht="想让设备自己调整" data-ent="Equipment that adjusts itself">Equipment that adjusts itself</option><option value="unsure" data-zht="还不确定" data-ent="Not sure yet">Not sure yet</option></select></div></div>
+  <div><label class="f" for="f-org"><span class="zh" lang="zh-CN">公司或机构</span><span class="en" lang="en">Company or organisation</span> <small><span class="zh" lang="zh-CN">选填</span><span class="en" lang="en">optional</span></small></label><input id="f-org" type="text" name="organisation" autocomplete="organization"></div>
+  <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/vision/">
+  <p class="err" id="err" role="alert"></p>
+  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
+  <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
+  <div id="out" role="status" aria-live="polite"></div>
+ </form></div>
 </article></div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><a href="../examples/powder-dosing/"><span class="zh" lang="zh-CN">粉料例子</span><span class="en" lang="en">Powder example</span></a><a href="../examples/spray-coating/"><span class="zh" lang="zh-CN">喷涂例子</span><span class="en" lang="en">Spraying example</span></a><a href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
- for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];
+ for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];for(const o of document.querySelectorAll('[data-zht]'))o.textContent=l==='zh'?o.dataset.zht:o.dataset.ent;
  for(const v of document.querySelectorAll('[data-en-label]'))v.setAttribute('aria-label',l==='zh'?v.dataset.zhLabel:v.dataset.enLabel);
  document.title=l==='zh'?document.body.dataset.tzh:document.body.dataset.ten;
  document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
  try{localStorage.setItem('tab-lang',l)}catch(e){}
- if(window.drawAll)drawAll()};
+ if(window.onLang)onLang(l);if(window.drawAll)drawAll()};
 let start='';try{start=localStorage.getItem('tab-lang')||''}catch(e){}
 if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
 if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
 for(const bt of document.querySelectorAll('.lang button'))bt.addEventListener('click',()=>setL(bt.dataset.set));
-setL(start);}</script>
+setL(start);
+const f=document.getElementById('f');if(f){const out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
+const T={zh:{need:'请写下您的工序和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复；需要补充信息时会发邮件问您。没收到的话，请看一下垃圾邮件。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
+ en:{need:'Please describe your process and give your email.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Received. You’ll get a written reply within 2 working days. If we need more detail, we’ll email you. If nothing arrives, please check your spam folder.',bad:'That didn’t go through, possibly a network problem. Please try again shortly.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
+const show=(k,cls)=>{const t=T[root.dataset.l==='zh'?'zh':'en'];out.className=cls;out.textContent=t[k]};
+for(const a of document.querySelectorAll('[data-want]'))a.addEventListener('click',()=>{const s=document.getElementById('f-want');if(s)s.value=a.dataset.want});
+f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.l==='zh'?'zh':'en'];
+ const mail=document.getElementById('f-mail').value.trim(),what=document.getElementById('f-what').value.trim();out.className='';out.textContent='';
+ if(!mail||!what){err.textContent=t.need;return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent=t.mail;return}
+ err.textContent='';document.getElementById('f-subject').value='The Agent Bank: '+what.slice(0,60);document.getElementById('f-lang').value=root.dataset.l;
+ if(!/(^|\.)theagentbank\.com$|\.github\.io$/.test(location.hostname)){show('pre','bad');return}
+ send.disabled=true;const old=send.innerHTML;send.textContent=t.sending;
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();show('ok','ok')}
+ catch(x){show('bad','bad')}finally{send.disabled=false;send.innerHTML=old}})}
+}</script>
 </body>
 </html>

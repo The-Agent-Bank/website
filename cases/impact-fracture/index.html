@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-l="zh">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>冲击断裂（固体）｜验证案例｜The Agent Bank</title>
-<meta name="description" content="带缺口的钢板受冲击后，裂纹往哪个方向走。材料参数取文献值，没有标定。整条裂纹方向 65° 到 68°，实测约 70°。 Which way the crack runs after a notched steel plate is struck. Material values come from the literature, with no calibration. The whole crack runs at 65° to 68°; the measured angle is about 70°.">
+<title>Impact fracture simulation: the Kalthoff–Winkler experiment | The Agent Bank</title>
+<meta name="description" content="Which way the crack runs after a notched steel plate is struck. Material values come from the literature, with no calibration. The whole crack runs at 65° to 68°; the measured angle is about 70°.">
 <link rel="canonical" href="https://www.theagentbank.com/cases/impact-fracture/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.theagentbank.com/cases/impact-fracture/">
-<meta property="og:title" content="冲击断裂（固体）｜验证案例｜The Agent Bank"><meta property="og:description" content="带缺口的钢板受冲击后，裂纹往哪个方向走。材料参数取文献值，没有标定。整条裂纹方向 65° 到 68°，实测约 70°。">
-<meta property="og:image" content="https://www.theagentbank.com/sims/hero_poster.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Impact fracture simulation: the Kalthoff–Winkler experiment | The Agent Bank"><meta property="og:description" content="Which way the crack runs after a notched steel plate is struck. Material values come from the literature, with no calibration. The whole crack runs at 65° to 68°; the measured angle is about 70°.">
+<meta property="og:image" content="https://www.theagentbank.com/sims/kalthoff_poster.png">
+<link rel="preload" href="../../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style>
 <style>
 :root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -165,40 +165,138 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
 @media (max-width:900px){.hero2 .in{grid-template-columns:1fr;gap:22px}.hvid video,.hvid img{max-height:52vh}
  .three{grid-template-columns:1fr}.excard{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}.caseg{grid-template-columns:1fr}}
 @media (max-width:520px){header nav a.nl{display:none}.thumbs{grid-template-columns:1fr 1fr}.thumbs div{padding:8px}.thumbs h3{font-size:14px}.thumbs p{font-size:13px}}
+
+.car .ov>span.r{left:auto;right:1.6%}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctabs button{font:inherit;font-size:15px;border:1px solid #c7d0d8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ctabs button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ccap{min-height:5.6em;text-align:left}
+.ccap .big{display:block;font-size:clamp(19px,2.1vw,24px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.simnote{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.simtag{position:absolute;right:10px;top:10px;z-index:2;font-size:12px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:6px;padding:1px 7px;pointer-events:none}
+.band .big{max-width:24em}
+.stages{list-style:none;padding:0;margin:22px 0 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:st}
+.stages li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:st}
+.stages li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px}
+.stages h3{font-size:16px}.stages p{margin:4px 0 0;font-size:14px;color:var(--ink2);line-height:1.5}
+.path{color:var(--ink);font-weight:500;margin:6px 0 0}
+.vthumbs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.vthumbs a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vthumbs a:hover{border-color:#b7c3cc}
+.vthumbs video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#20262c}
+.vthumbs div{padding:10px 12px}.vthumbs h3{font-size:15px}.vthumbs p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.vthumbs .num{font-weight:700;color:var(--ink)}
+.contact2{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.reply ol{padding-left:20px;margin:8px 0 16px;color:var(--ink2)}.reply li{margin:4px 0}
+.reply .pdf{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.reply .pdf img{width:64px;height:84px;object-fit:cover;border:1px solid var(--line);background:#fff}
+select{width:100%;font:inherit;border:1px solid #c7d0d8;border-radius:10px;padding:10px 12px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form#f>div{margin-bottom:14px}
+.formbox{margin:40px 0 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.formbox h2{font-size:24px}
+.bignum{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:4px 0 14px;line-height:1.3}
+.bignum small{display:block;font-size:15px;font-weight:400;color:var(--ink2)}
+dl.sit{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 16px}dl.sit dt{font-weight:700;color:var(--ink)}dl.sit dd{margin:0;color:var(--ink2)}
+details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}details.how summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cards3 a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cards3 a:hover{border-color:#b7c3cc}.cards3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9eef2}
+.cards3 div{padding:14px 16px}.cards3 .q{font-size:13px;font-weight:700;color:#8a4b00}.cards3 h3{font-size:18px;margin:4px 0}.cards3 p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.vision-lead{font-size:clamp(22px,2.8vw,30px);line-height:1.45;font-weight:700;color:var(--ink);margin:6px 0 22px}
+@media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
+@media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
+
+.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
+.v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
+.hvbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e8edf2;aspect-ratio:16/9}
+.hvbox video{display:block;width:100%;height:100%;object-fit:cover}
+.scr{padding:56px 0}.scr h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0 0 8px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a4b00;margin:0 0 6px}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.c3 article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;background:#e8edf2;aspect-ratio:16/9}.cv video{display:block;width:100%;height:100%;object-fit:cover}
+.cv .tg{position:absolute;font-size:12px;font-weight:700;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 6px;line-height:1.4}
+.cv .tg.g{color:#5b6672}.cv .tg.a{color:#1f6fb2}
+.fig .cv{margin-bottom:10px;border-radius:8px;overflow:hidden}.fig .cv video{max-height:none;border-radius:0}.fig .cv .tg{font-size:13px}
+.c3 .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.c3 h3{font-size:20px;line-height:1.25;margin:2px 0 8px}
+.c3 .num{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.c3 .more{margin-top:auto;font-size:15px}
+.v5{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
+.v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+@media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
+.legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
+@media (max-width:640px){table.t{display:block;max-width:100%;overflow-x:auto}}
+.steps5{list-style:none;padding:0;margin:22px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;counter-reset:st}
+.steps5 li{counter-increment:st;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;color:var(--ink)}
+.steps5 li::before{content:counter(st);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.steps5 li+li{position:relative}.steps5 .ar{color:#9aa6b1;font-weight:400}
+.vis{background:#16202a;color:#e8eef3;padding:64px 0}
+.vis .in{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:center}
+.vis h2{color:#fff;font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.vis p{color:#c8d3dc;font-size:18px}.vis a{color:#9fd0ff}
+.vis video{display:block;width:100%;max-width:340px;margin-left:auto;border-radius:12px;aspect-ratio:4/5;object-fit:cover;background:#0e151b}
+.ask{display:grid;grid-template-columns:4fr 7fr;gap:40px;align-items:start}
+.ask .pdf{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin-top:14px}
+.ask .pdf img{width:150px;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.vhid{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.v7hero .in{grid-template-columns:1fr;gap:18px}.c3{grid-template-columns:1fr}.v5{grid-template-columns:repeat(2,minmax(0,1fr))}.vis .in{grid-template-columns:1fr}.vis video{margin:0;max-width:260px}.ask{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
-<body data-tzh="冲击断裂（固体）｜验证案例｜The Agent Bank" data-ten="Impact fracture (solid) | Benchmarks | The Agent Bank">
+<body data-tzh="冲击断裂仿真：Kalthoff–Winkler 实验对照｜The Agent Bank" data-ten="Impact fracture simulation: the Kalthoff–Winkler experiment | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="../../">The Agent Bank</a>
- <nav><a class="nl" href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a class="nl" href="../../cases/" aria-current=page><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="true">中文</button><button id="b-en" data-set="en" aria-pressed="false">EN</button></div>
- <a class="btn sm" href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
+ <nav><a class="nl" href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="../../cases/" aria-current=page><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
 <section><div class="in narrow"><article class="doc">
- <p class="tags"><a href="../../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a></p>
- <h1><span class="zh" lang="zh-CN">冲击断裂（固体）</span><span class="en" lang="en">Impact fracture (solid)</span></h1>
+ <p class="kick"><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a> · <span class="zh" lang="zh-CN">冲击断裂 · Kalthoff–Winkler</span><span class="en" lang="en">Impact fracture · Kalthoff–Winkler</span></p>
+ <h1><span class="zh" lang="zh-CN">不做标定，裂纹方向和实测差 5° 以内。</span><span class="en" lang="en">No calibration. Within 5° of the lab.</span></h1>
+ <p class="bignum"><span class="zh" lang="zh-CN">65° 到 68°，实测约 70°</span><span class="en" lang="en">65° to 68°, measured about 70°</span></p>
  <div class="cmedia"><video class="sim" muted loop playsinline autoplay preload="metadata" poster="../../sims/kalthoff_poster.png" aria-label="冲击断裂（固体）仿真动画" data-zh-label="冲击断裂（固体）仿真动画" data-en-label="Impact fracture (solid) simulation"><source src="../../sims/kalthoff.webm" type="video/webm"><source src="../../sims/kalthoff.mp4" type="video/mp4"></video></div>
- <div class="fig"><figure class="chart" data-chart="kw" role="img" aria-label="冲击断裂（固体）" data-zh-label="冲击断裂（固体）" data-en-label="Impact fracture (solid)"></figure><p class="legend"><i class="ln"></i><span class="zh" lang="zh-CN">我们算出的裂纹</span><span class="en" lang="en">Our computed crack</span><i class="dash"></i><span class="zh" lang="zh-CN">实测 70° 方向</span><span class="en" lang="en">Measured 70° direction</span></p></div>
+ <div class="fig"><figure class="chart" data-chart="kw" role="img" aria-label="Impact fracture (solid)" data-zh-label="冲击断裂（固体）" data-en-label="Impact fracture (solid)"></figure><p class="legend"><span class="lg"><i class="ln"></i><span class="zh" lang="zh-CN">我们算出的裂纹</span><span class="en" lang="en">Our computed crack</span></span><span class="lg"><i class="dash"></i><span class="zh" lang="zh-CN">实测 70° 方向</span><span class="en" lang="en">Measured 70° direction</span></span></p></div>
  <p class="zh res" lang="zh-CN">带缺口的钢板受冲击后，裂纹往哪个方向走。材料参数取文献值，没有标定。整条裂纹方向 65° 到 68°，实测约 70°。</p><p class="en res" lang="en">Which way the crack runs after a notched steel plate is struck. Material values come from the literature, with no calibration. The whole crack runs at 65° to 68°; the measured angle is about 70°.</p>
- <h2><span class="zh" lang="zh-CN">实验、方法和偏差</span><span class="en" lang="en">Experiment, method and deviations</span></h2>
- <dl class="facts"><dt><span class="zh" lang="zh-CN">实验</span><span class="en" lang="en">Experiment</span></dt><dd><span class="zh" lang="zh-CN">钢板沿冲击方向长 100 毫米、横向宽 200 毫米。受冲击的边上有两道 50 毫米长的缺口，相距 50 毫米，钢弹撞在两道缺口之间。测量裂纹方向。</span><span class="en" lang="en">A steel plate 100 mm long in the impact direction and 200 mm wide. The struck edge has two notches, 50 mm long and 50 mm apart, and a steel projectile hits between them. The crack direction is measured.</span></dd><dt><span class="zh" lang="zh-CN">对照数据</span><span class="en" lang="en">Reference data</span></dt><dd><span class="zh" lang="zh-CN">Kalthoff 和 Winkler，1988，实测裂纹角约 70°。</span><span class="en" lang="en">Kalthoff & Winkler, 1988, measured crack angle about 70°.</span></dd><dt><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></dt><dd><span class="zh" lang="zh-CN">二维近场动力学，裂纹自然出现，不需要事先指定路径。实验中钢弹以 32 米/秒撞击，同种材料相撞时接触面速度约为一半，所以冲击区施加 16.5 米/秒。</span><span class="en" lang="en">2D peridynamics. Cracks form on their own, with no path set in advance. In the experiment a steel projectile strikes at 32 m/s; when two bodies of the same material collide, the contact face moves at about half that speed, so 16.5 m/s is applied at the impact zone.</span></dd><dt><span class="zh" lang="zh-CN">标定</span><span class="en" lang="en">Calibration</span></dt><dd><span class="zh" lang="zh-CN">没有。弹性模量、密度、断裂能都取文献值。</span><span class="en" lang="en">None. Elastic modulus, density and fracture energy are literature values.</span></dd><dt><span class="zh" lang="zh-CN">结果</span><span class="en" lang="en">Result</span></dt><dd><span class="zh" lang="zh-CN">裂纹从缺口尖端一直扩展到板边，中途没有停顿。整条裂纹的方向（从尖端到板边），点间距 1、0.5、0.33、0.25 毫米时为 65°、65°、68°、67°，最细的三种为 65° 到 68°。</span><span class="en" lang="en">The cracks run from the notch tips to the plate edge without stopping. Measured from tip to edge, the whole crack runs at 65°, 65°, 68° and 67° for point spacings of 1, 0.5, 0.33 and 0.25 mm, so 65° to 68° on the three finest.</span></dd><dt><span class="zh" lang="zh-CN">偏差</span><span class="en" lang="en">Deviation</span></dt><dd><span class="zh" lang="zh-CN">点间距 1 和 0.5 毫米时，裂纹最初 10 毫米偏平（54° 和 61°），两道缺口之间还多出一处实验中没有的损伤。0.33 和 0.25 毫米时没有这两点。</span><span class="en" lang="en">At 1 and 0.5 mm spacing the first 10 mm of the crack is flatter (54° and 61°), and there is extra damage between the notches that the experiment does not show. Neither appears at 0.33 or 0.25 mm.</span></dd></dl>
- <h2><span class="zh" lang="zh-CN">计算设置</span><span class="en" lang="en">Simulation settings</span></h2><table class="t"><tbody><tr><th><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></th><td><span class="zh" lang="zh-CN">二维近场动力学，作用范围为点间距的 4 倍</span><span class="en" lang="en">2D peridynamics, interaction range 4× point spacing</span></td></tr><tr><th><span class="zh" lang="zh-CN">分辨率</span><span class="en" lang="en">Resolution</span></th><td><span class="zh" lang="zh-CN">钢板 100 × 200 毫米，点间距 1、0.5、0.33、0.25 毫米四种</span><span class="en" lang="en">plate 100 × 200 mm; point spacing 1, 0.5, 0.33 and 0.25 mm</span></td></tr><tr><th><span class="zh" lang="zh-CN">时间步长</span><span class="en" lang="en">Time step</span></th><td><span class="zh" lang="zh-CN">约 0.08 微秒（1 毫米间距）</span><span class="en" lang="en">about 0.08 µs (1 mm spacing)</span></td></tr><tr><th><span class="zh" lang="zh-CN">标定的参数</span><span class="en" lang="en">Calibrated</span></th><td><span class="zh" lang="zh-CN">无</span><span class="en" lang="en">none</span></td></tr><tr><th><span class="zh" lang="zh-CN">取文献值或常用值的参数</span><span class="en" lang="en">Literature or standard values</span></th><td><span class="zh" lang="zh-CN">弹性模量 190 GPa，密度 8000 kg/m³，断裂能 2.2×10⁴ J/m²，冲击区速度 16.5 m/s</span><span class="en" lang="en">elastic modulus 190 GPa, density 8000 kg/m³, fracture energy 2.2×10⁴ J/m², impact-zone speed 16.5 m/s</span></td></tr></tbody></table>
+ <p><span class="zh" lang="zh-CN">这类过程用在：冲压、切割和破碎。</span><span class="en" lang="en">Where this kind of process matters: stamping, cutting and crushing.</span></p>
+ <details class="how"><summary><span class="zh" lang="zh-CN">实验、方法和偏差</span><span class="en" lang="en">Experiment, method and deviations</span></summary><dl class="facts"><dt><span class="zh" lang="zh-CN">实验</span><span class="en" lang="en">Experiment</span></dt><dd><span class="zh" lang="zh-CN">钢板沿冲击方向长 100 毫米、横向宽 200 毫米。受冲击的边上有两道 50 毫米长的缺口，相距 50 毫米，钢弹撞在两道缺口之间。测量裂纹方向。</span><span class="en" lang="en">A steel plate 100 mm long in the impact direction and 200 mm wide. The struck edge has two notches, 50 mm long and 50 mm apart, and a steel projectile hits between them. The crack direction is measured.</span></dd><dt><span class="zh" lang="zh-CN">对照数据</span><span class="en" lang="en">Reference data</span></dt><dd><span class="zh" lang="zh-CN">Kalthoff 和 Winkler，1988，实测裂纹角约 70°。</span><span class="en" lang="en">Kalthoff & Winkler, 1988, measured crack angle about 70°.</span></dd><dt><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></dt><dd><span class="zh" lang="zh-CN">二维近场动力学，裂纹自然出现，不需要事先指定路径。实验中钢弹以 32 米/秒撞击，同种材料相撞时接触面速度约为一半，所以冲击区施加 16.5 米/秒。</span><span class="en" lang="en">2D peridynamics. Cracks form on their own, with no path set in advance. In the experiment a steel projectile strikes at 32 m/s; when two bodies of the same material collide, the contact face moves at about half that speed, so 16.5 m/s is applied at the impact zone.</span></dd><dt><span class="zh" lang="zh-CN">标定</span><span class="en" lang="en">Calibration</span></dt><dd><span class="zh" lang="zh-CN">没有。弹性模量、密度、断裂能都取文献值。</span><span class="en" lang="en">None. Elastic modulus, density and fracture energy are literature values.</span></dd><dt><span class="zh" lang="zh-CN">结果</span><span class="en" lang="en">Result</span></dt><dd><span class="zh" lang="zh-CN">裂纹从缺口尖端一直扩展到板边，中途没有停顿。整条裂纹的方向（从尖端到板边），点间距 1、0.5、0.33、0.25 毫米时为 65°、65°、68°、67°，最细的三种为 65° 到 68°。</span><span class="en" lang="en">The cracks run from the notch tips to the plate edge without stopping. Measured from tip to edge, the whole crack runs at 65°, 65°, 68° and 67° for point spacings of 1, 0.5, 0.33 and 0.25 mm, so 65° to 68° on the three finest.</span></dd><dt><span class="zh" lang="zh-CN">偏差</span><span class="en" lang="en">Deviation</span></dt><dd><span class="zh" lang="zh-CN">点间距 1 和 0.5 毫米时，裂纹最初 10 毫米偏平（54° 和 61°），两道缺口之间还多出一处实验中没有的损伤。0.33 和 0.25 毫米时没有这两点。</span><span class="en" lang="en">At 1 and 0.5 mm spacing the first 10 mm of the crack is flatter (54° and 61°), and there is extra damage between the notches that the experiment does not show. Neither appears at 0.33 or 0.25 mm.</span></dd></dl></details>
+ <details class="how"><summary><span class="zh" lang="zh-CN">计算设置</span><span class="en" lang="en">Simulation settings</span></summary><table class="t"><tbody><tr><th><span class="zh" lang="zh-CN">方法</span><span class="en" lang="en">Method</span></th><td><span class="zh" lang="zh-CN">二维近场动力学，作用范围为点间距的 4 倍</span><span class="en" lang="en">2D peridynamics, interaction range 4× point spacing</span></td></tr><tr><th><span class="zh" lang="zh-CN">分辨率</span><span class="en" lang="en">Resolution</span></th><td><span class="zh" lang="zh-CN">钢板 100 × 200 毫米，点间距 1、0.5、0.33、0.25 毫米四种</span><span class="en" lang="en">plate 100 × 200 mm; point spacing 1, 0.5, 0.33 and 0.25 mm</span></td></tr><tr><th><span class="zh" lang="zh-CN">时间步长</span><span class="en" lang="en">Time step</span></th><td><span class="zh" lang="zh-CN">约 0.08 微秒（1 毫米间距）</span><span class="en" lang="en">about 0.08 µs (1 mm spacing)</span></td></tr><tr><th><span class="zh" lang="zh-CN">标定的参数</span><span class="en" lang="en">Calibrated</span></th><td><span class="zh" lang="zh-CN">无</span><span class="en" lang="en">none</span></td></tr><tr><th><span class="zh" lang="zh-CN">取文献值或常用值的参数</span><span class="en" lang="en">Literature or standard values</span></th><td><span class="zh" lang="zh-CN">弹性模量 190 GPa，密度 8000 kg/m³，断裂能 2.2×10⁴ J/m²，冲击区速度 16.5 m/s</span><span class="en" lang="en">elastic modulus 190 GPa, density 8000 kg/m³, fracture energy 2.2×10⁴ J/m², impact-zone speed 16.5 m/s</span></td></tr></tbody></table></details>
  <h2><span class="zh" lang="zh-CN">参考文献</span><span class="en" lang="en">Reference</span></h2><p>Kalthoff, J. F., Winkler, S. (1988). Impact Loading and Dynamic Behaviour of Materials, 185–195.</p>
  <p><a class="zh" lang="zh-CN" href="../../docs/demo-report-zh.pdf">下载演示报告（PDF，含全部 5 个算例）</a><a class="en" lang="en" href="../../docs/demo-report-en.pdf">Download the demo report (PDF, covering all five benchmarks)</a></p>
  <div class="pn"><a href="../../cases/silo-discharge/">← <span class="zh" lang="zh-CN">料仓卸料（颗粒）</span><span class="en" lang="en">Silo discharge (granular)</span></a><a href="../../cases/metal-melting/"><span class="zh" lang="zh-CN">金属熔化（加热）</span><span class="en" lang="en">Metal melting (heating)</span> →</a></div>
- <div class="ctab"><p><span class="zh" lang="zh-CN">您的工序也有类似的问题？</span><span class="en" lang="en">Something similar in your process?</span></p><a class="btn" href="../../#contact"><span class="zh" lang="zh-CN">描述您的工序</span><span class="en" lang="en">Describe your process</span></a></div>
+ <div class="formbox" id="contact"><h2><span class="zh" lang="zh-CN">需要把您的过程算准？</span><span class="en" lang="en">Need your process simulated accurately?</span></h2><p class="zh lead" lang="zh-CN">描述您的工序，2 个工作日内收到免费的书面评估。</p><p class="en lead" lang="en">Describe your process and get a free written assessment within 2 working days.</p><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+  <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
+   <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
+   <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
+  <div><label class="f" for="f-mail"><span class="zh" lang="zh-CN">邮箱</span><span class="en" lang="en">Email</span> <small><span class="zh" lang="zh-CN">建议用工作邮箱</span><span class="en" lang="en">a work address is best</span></small></label><input id="f-mail" type="email" name="email" autocomplete="email" required></div>
+  <div class="frow"><div><label class="f" for="f-type"><span class="zh" lang="zh-CN">工序类型</span><span class="en" lang="en">Type of process</span></label><select id="f-type" name="process_type"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="powder" data-zht="粉料、颗粒" data-ent="Powders and granules">Powders and granules</option><option value="slurry" data-zht="浆料、涂布" data-ent="Slurries and coating">Slurries and coating</option><option value="spray" data-zht="喷涂" data-ent="Spraying">Spraying</option><option value="liquid" data-zht="液体搬运、灌装" data-ent="Moving or filling liquids">Moving or filling liquids</option><option value="heat" data-zht="加热、熔化" data-ent="Heating and melting">Heating and melting</option><option value="other" data-zht="其他" data-ent="Other">Other</option></select></div>
+   <div><label class="f" for="f-want"><span class="zh" lang="zh-CN">想先做什么</span><span class="en" lang="en">What you want first</span></label><select id="f-want" name="first_step"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="ask" data-zht="先听听能不能做" data-ent="First, whether it can be done">First, whether it can be done</option><option value="sim" data-zht="只要把过程算准" data-ent="Only an accurate simulation">Only an accurate simulation</option><option value="control" data-zht="想让设备自己调整" data-ent="Equipment that adjusts itself">Equipment that adjusts itself</option><option value="unsure" data-zht="还不确定" data-ent="Not sure yet">Not sure yet</option></select></div></div>
+  <div><label class="f" for="f-org"><span class="zh" lang="zh-CN">公司或机构</span><span class="en" lang="en">Company or organisation</span> <small><span class="zh" lang="zh-CN">选填</span><span class="en" lang="en">optional</span></small></label><input id="f-org" type="text" name="organisation" autocomplete="organization"></div>
+  <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/cases/impact-fracture/">
+  <p class="err" id="err" role="alert"></p>
+  <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
+  <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
+  <div id="out" role="status" aria-live="polite"></div>
+ </form></div>
 </article></div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><a href="../../examples/powder-dosing/"><span class="zh" lang="zh-CN">粉料例子</span><span class="en" lang="en">Powder example</span></a><a href="../../examples/spray-coating/"><span class="zh" lang="zh-CN">喷涂例子</span><span class="en" lang="en">Spraying example</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="../../control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="../../cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="../../#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="../../vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="../../#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
- for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];
+ for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];for(const o of document.querySelectorAll('[data-zht]'))o.textContent=l==='zh'?o.dataset.zht:o.dataset.ent;
  for(const v of document.querySelectorAll('[data-en-label]'))v.setAttribute('aria-label',l==='zh'?v.dataset.zhLabel:v.dataset.enLabel);
  document.title=l==='zh'?document.body.dataset.tzh:document.body.dataset.ten;
  document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
  try{localStorage.setItem('tab-lang',l)}catch(e){}
- if(window.drawAll)drawAll()};
+ if(window.onLang)onLang(l);if(window.drawAll)drawAll()};
 let start='';try{start=localStorage.getItem('tab-lang')||''}catch(e){}
 if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
 if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
@@ -300,6 +398,21 @@ function drawSpray(f){const P=CH.spray,W=f.clientWidth||400,H=f.clientHeight||22
   const h=el('circle',{cx,cy,r:11,fill:'transparent'},svg);
   h.addEventListener('mousemove',ev=>showTip(ev,id+'  '+mn+'–'+mx+(L()?' µm  paint ':' 微米  用漆 ')+g+(L()?' g':' 克')));h.addEventListener('mouseleave',hideTip)}}
 window.drawAll=()=>{for(const f of document.querySelectorAll('figure.chart'))({powder:drawPowder,drop:drawDrop,spray:drawSpray}[f.dataset.chart]||draw)(f)};
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});setL(start);}</script>
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});setL(start);
+const f=document.getElementById('f');if(f){const out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
+const T={zh:{need:'请写下您的工序和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复；需要补充信息时会发邮件问您。没收到的话，请看一下垃圾邮件。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
+ en:{need:'Please describe your process and give your email.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Received. You’ll get a written reply within 2 working days. If we need more detail, we’ll email you. If nothing arrives, please check your spam folder.',bad:'That didn’t go through, possibly a network problem. Please try again shortly.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
+const show=(k,cls)=>{const t=T[root.dataset.l==='zh'?'zh':'en'];out.className=cls;out.textContent=t[k]};
+for(const a of document.querySelectorAll('[data-want]'))a.addEventListener('click',()=>{const s=document.getElementById('f-want');if(s)s.value=a.dataset.want});
+f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.l==='zh'?'zh':'en'];
+ const mail=document.getElementById('f-mail').value.trim(),what=document.getElementById('f-what').value.trim();out.className='';out.textContent='';
+ if(!mail||!what){err.textContent=t.need;return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent=t.mail;return}
+ err.textContent='';document.getElementById('f-subject').value='The Agent Bank: '+what.slice(0,60);document.getElementById('f-lang').value=root.dataset.l;
+ if(!/(^|\.)theagentbank\.com$|\.github\.io$/.test(location.hostname)){show('pre','bad');return}
+ send.disabled=true;const old=send.innerHTML;send.textContent=t.sending;
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();show('ok','ok')}
+ catch(x){show('bad','bad')}finally{send.disabled=false;send.innerHTML=old}})}
+}</script>
 </body>
 </html>

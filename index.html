@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-l="zh">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Agent Bank｜让机器学会驾驭材料的变化</title>
-<meta name="description" content="用实测和仿真把粉料、浆料、熔化等工序算清楚，再让 AI 学会根据材料的实际反应及时调整。免费书面可行性评估。 Measurements and simulation for powder, slurry and melting processes, and AI that adjusts as the material responds. Free written feasibility assessment.">
+<title>Adaptive control and simulation for powder, slurry and liquid processes | The Agent Bank</title>
+<meta name="description" content="Powder, slurry, liquid and melt processes: simulation calibrated to your measurements, and control trained to adjust as the material changes. Free written feasibility assessment.">
 <link rel="canonical" href="https://www.theagentbank.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.theagentbank.com/">
-<meta property="og:title" content="The Agent Bank｜让机器学会驾驭材料的变化"><meta property="og:description" content="用实测和仿真把粉料、浆料、熔化等工序算清楚，再让 AI 学会根据材料的实际反应及时调整。免费书面可行性评估。">
-<meta property="og:image" content="https://www.theagentbank.com/sims/hero_poster.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Adaptive control and simulation for powder, slurry and liquid processes | The Agent Bank"><meta property="og:description" content="Powder, slurry, liquid and melt processes: simulation calibrated to your measurements, and control trained to adjust as the material changes. Free written feasibility assessment.">
+<meta property="og:image" content="https://www.theagentbank.com/sims/v7_slosh_poster.png">
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}</style>
 <style>
 :root{--ink:#16202a;--ink2:#4a5866;--line:#dfe5ea;--bg:#f6f8fa;--em:#00875a;--em2:#006b47;--sim:#257de0;--exp:#f47230;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -165,228 +165,195 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--ink2)}
 @media (max-width:900px){.hero2 .in{grid-template-columns:1fr;gap:22px}.hvid video,.hvid img{max-height:52vh}
  .three{grid-template-columns:1fr}.excard{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}.caseg{grid-template-columns:1fr}}
 @media (max-width:520px){header nav a.nl{display:none}.thumbs{grid-template-columns:1fr 1fr}.thumbs div{padding:8px}.thumbs h3{font-size:14px}.thumbs p{font-size:13px}}
+
+.car .ov>span.r{left:auto;right:1.6%}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctabs button{font:inherit;font-size:15px;border:1px solid #c7d0d8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.ctabs button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ccap{min-height:5.6em;text-align:left}
+.ccap .big{display:block;font-size:clamp(19px,2.1vw,24px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.simnote{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.simtag{position:absolute;right:10px;top:10px;z-index:2;font-size:12px;font-weight:700;color:#8a4b00;background:#fff1de;border:1px solid #f3d3a6;border-radius:6px;padding:1px 7px;pointer-events:none}
+.band .big{max-width:24em}
+.stages{list-style:none;padding:0;margin:22px 0 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:st}
+.stages li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:st}
+.stages li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px}
+.stages h3{font-size:16px}.stages p{margin:4px 0 0;font-size:14px;color:var(--ink2);line-height:1.5}
+.path{color:var(--ink);font-weight:500;margin:6px 0 0}
+.vthumbs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.vthumbs a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vthumbs a:hover{border-color:#b7c3cc}
+.vthumbs video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#20262c}
+.vthumbs div{padding:10px 12px}.vthumbs h3{font-size:15px}.vthumbs p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.vthumbs .num{font-weight:700;color:var(--ink)}
+.contact2{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.reply ol{padding-left:20px;margin:8px 0 16px;color:var(--ink2)}.reply li{margin:4px 0}
+.reply .pdf{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.reply .pdf img{width:64px;height:84px;object-fit:cover;border:1px solid var(--line);background:#fff}
+select{width:100%;font:inherit;border:1px solid #c7d0d8;border-radius:10px;padding:10px 12px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form#f>div{margin-bottom:14px}
+.formbox{margin:40px 0 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.formbox h2{font-size:24px}
+.bignum{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);margin:4px 0 14px;line-height:1.3}
+.bignum small{display:block;font-size:15px;font-weight:400;color:var(--ink2)}
+dl.sit{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 16px}dl.sit dt{font-weight:700;color:var(--ink)}dl.sit dd{margin:0;color:var(--ink2)}
+details.how{margin:24px 0 0;border-top:1px solid var(--line);padding-top:12px}details.how summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cards3 a{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cards3 a:hover{border-color:#b7c3cc}.cards3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9eef2}
+.cards3 div{padding:14px 16px}.cards3 .q{font-size:13px;font-weight:700;color:#8a4b00}.cards3 h3{font-size:18px;margin:4px 0}.cards3 p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.vision-lead{font-size:clamp(22px,2.8vw,30px);line-height:1.45;font-weight:700;color:var(--ink);margin:6px 0 22px}
+@media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.vthumbs{grid-template-columns:1fr 1fr}.contact2{grid-template-columns:1fr;gap:10px}.cards3{grid-template-columns:1fr}}
+@media (max-width:520px){.stages{grid-template-columns:1fr}.frow{grid-template-columns:1fr}dl.sit{grid-template-columns:1fr}dl.sit dd{margin-bottom:6px}}
+
+.v7hero{padding:34px 0 40px;background:linear-gradient(#fff,var(--bg))}
+.v7hero .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.v7hero h1 .ln{display:block}.v7hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px}
+.v7hero .lead{font-size:clamp(17px,1.6vw,19px)}
+.hvbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e8edf2;aspect-ratio:16/9}
+.hvbox video{display:block;width:100%;height:100%;object-fit:cover}
+.scr{padding:56px 0}.scr h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0 0 8px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a4b00;margin:0 0 6px}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.c3 article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;background:#e8edf2;aspect-ratio:16/9}.cv video{display:block;width:100%;height:100%;object-fit:cover}
+.cv .tg{position:absolute;font-size:12px;font-weight:700;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 6px;line-height:1.4}
+.cv .tg.g{color:#5b6672}.cv .tg.a{color:#1f6fb2}
+.fig .cv{margin-bottom:10px;border-radius:8px;overflow:hidden}.fig .cv video{max-height:none;border-radius:0}.fig .cv .tg{font-size:13px}
+.c3 .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.c3 h3{font-size:20px;line-height:1.25;margin:2px 0 8px}
+.c3 .num{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.c3 .more{margin-top:auto;font-size:15px}
+.v5{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.v5 li{display:flex}.v5 a{flex:1;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v5 a:hover{border-color:#b7c3cc}.v5 .cv{aspect-ratio:16/10}
+.v5 .nm{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:14px;line-height:1.35}.v5 .nm span{font-weight:600}.v5 .nm b{color:#c4561a;font-weight:600;font-size:13px}
+h1,h2,h3,.kick,.num{text-wrap:balance}.bignum small{display:block;margin-top:6px;text-wrap:pretty}p,li,dd,summary{text-wrap:pretty}body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-space:nowrap}
+@media (max-width:440px){header .in{gap:8px}header nav{gap:6px}header .btn.sm{padding:7px 10px;font-size:13px}header .logo{font-size:16px}header .lang button{padding-left:8px;padding-right:8px}}
+.legend .lg{display:inline-block;margin-right:14px}.v7hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zh h1,h1 .zh,h2 .zh,h3 .zh,.num .zh,.bignum .zh,.kick .zh{word-break:keep-all;overflow-wrap:anywhere}.v7hero .btn{white-space:nowrap}
+@media (max-width:640px){table.t{display:block;max-width:100%;overflow-x:auto}}
+.steps5{list-style:none;padding:0;margin:22px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;counter-reset:st}
+.steps5 li{counter-increment:st;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;color:var(--ink)}
+.steps5 li::before{content:counter(st);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.steps5 li+li{position:relative}.steps5 .ar{color:#9aa6b1;font-weight:400}
+.vis{background:#16202a;color:#e8eef3;padding:64px 0}
+.vis .in{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:center}
+.vis h2{color:#fff;font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.vis p{color:#c8d3dc;font-size:18px}.vis a{color:#9fd0ff}
+.vis video{display:block;width:100%;max-width:340px;margin-left:auto;border-radius:12px;aspect-ratio:4/5;object-fit:cover;background:#0e151b}
+.ask{display:grid;grid-template-columns:4fr 7fr;gap:40px;align-items:start}
+.ask .pdf{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin-top:14px}
+.ask .pdf img{width:150px;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.vhid{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.v7hero .in{grid-template-columns:1fr;gap:18px}.c3{grid-template-columns:1fr}.v5{grid-template-columns:repeat(2,minmax(0,1fr))}.vis .in{grid-template-columns:1fr}.vis video{margin:0;max-width:260px}.ask{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
-<body data-tzh="The Agent Bank｜让机器学会驾驭材料的变化" data-ten="The Agent Bank | Teaching machines to master materials that keep changing">
+<body data-tzh="粉料、浆料、液体工序的自适应控制和仿真｜The Agent Bank" data-ten="Adaptive control and simulation for powder, slurry and liquid processes | The Agent Bank">
 <header><div class="in">
  <a class="logo" href="./">The Agent Bank</a>
- <nav><a class="nl" href="vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a class="nl" href="cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="true">中文</button><button id="b-en" data-set="en" aria-pressed="false">EN</button></div>
- <a class="btn sm" href="./#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
+ <nav><a class="nl" href="control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a class="nl" href="cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a class="nl" href="./#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><div class="lang" role="group" aria-label="Language"><button id="b-zh" data-set="zh" aria-pressed="false">中文</button><button id="b-en" data-set="en" aria-pressed="true">EN</button></div>
+ <a class="btn sm" href="#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></nav>
 </div></header>
 <main>
-<section class="hero2"><div class="in">
+<section class="v7hero"><div class="in">
  <div>
-  <p class="tags"><span class="zh" lang="zh-CN">粉料 · 浆料 · 熔化 · 多相流</span><span class="en" lang="en">Powders · Slurries · Melting · Multiphase flow</span></p>
-  <h1><span class="zh" lang="zh-CN">让机器学会驾驭材料的变化</span><span class="en" lang="en">Teaching machines to master materials that keep changing</span></h1>
-  <p class="zh lead" lang="zh-CN">粉料受潮，浆料变稠，熔池忽大忽小。我们用实测和仿真把过程算清楚，再让 AI 学会根据材料的实际反应及时调整。</p><p class="en lead" lang="en">Powder picks up moisture, slurry thickens, a melt pool grows and shrinks. We use measurements and simulation to work out what the process is doing, then teach AI to adjust as the material actually responds.</p>
-  <div class="cta"><a class="btn" href="#contact"><span class="zh" lang="zh-CN">描述您的工序</span><span class="en" lang="en">Describe your process</span></a><a class="btn ghost" href="examples/powder-dosing/"><span class="zh" lang="zh-CN">看一个具体例子</span><span class="en" lang="en">See a worked example</span></a></div>
+  <h1><span class="zh" lang="zh-CN"><span class="ln">材料在变，</span><span class="ln">结果不变。</span></span><span class="en" lang="en"><span class="ln">The material changes.</span><span class="ln">The result holds.</span></span></h1>
+  <p class="zh lead" lang="zh-CN">粉料、浆料、液体、熔化工序：先用实测标定仿真，再在仿真里把控制练好。</p><p class="en lead" lang="en">Control for powders, slurries, liquids and melts, trained in a simulation calibrated to your process.</p>
+  <div class="cta"><a class="btn" href="#contact"><span class="zh" lang="zh-CN">获取免费评估</span><span class="en" lang="en">Get a free assessment</span></a><a class="btn ghost" href="#control"><span class="zh" lang="zh-CN">看三组对照</span><span class="en" lang="en">See the comparisons</span></a></div>
  </div>
- <figure style="margin:0"><div class="car" id="hcar" role="region" aria-roledescription="carousel" aria-label="仿真动画 / Simulations" tabindex="0"><div class="sl lt on" role="group" aria-roledescription="slide" aria-label="1 / 6"><video muted playsinline preload="auto" poster="sims/drop_start.png" data-rate="2" aria-label="液滴撞击不锈钢板后铺开" data-zh-label="液滴撞击不锈钢板后铺开" data-en-label="A water drop hits a steel plate and spreads"><source src="sims/drop.webm" type="video/webm"><source src="sims/drop.mp4" type="video/mp4"></video></div><div class="sl lt" role="group" aria-roledescription="slide" aria-label="2 / 6"><video muted playsinline preload="auto" poster="sims/slosh_start.png" data-rate="1.5" aria-label="水箱平移 0.6 米后停下：上为固定设定，下为 AI 控制" data-zh-label="水箱平移 0.6 米后停下：上为固定设定，下为 AI 控制" data-en-label="A tank of water moved 0.6 m and stopped: fixed setting above, AI control below"><source src="sims/slosh.webm" type="video/webm"><source src="sims/slosh.mp4" type="video/mp4"></video><div class="ov" aria-hidden="true"><span style="top:13%"><span class="zh" lang="zh-CN">固定设定</span><span class="en" lang="en">Fixed setting</span></span><span style="top:60%" class="ai"><span class="zh" lang="zh-CN">AI 控制</span><span class="en" lang="en">AI control</span></span><span style="top:79%" class="lg"><i></i><span class="zh" lang="zh-CN">固定</span><span class="en" lang="en">Fixed</span></span><span style="top:86%" class="lg ai"><i></i><span class="zh" lang="zh-CN">AI</span><span class="en" lang="en">AI</span></span></div></div><div class="sl dk" role="group" aria-roledescription="slide" aria-label="3 / 6"><video muted playsinline preload="metadata" poster="sims/hero_start.png" data-rate="1.5" aria-label="钢珠从料仓出口流出，高亮的是其中一颗" data-zh-label="钢珠从料仓出口流出，高亮的是其中一颗" data-en-label="Steel beads leave a silo; one bead is highlighted"><source src="sims/hero.webm" type="video/webm"><source src="sims/hero.mp4" type="video/mp4"></video></div><div class="sl lt" role="group" aria-roledescription="slide" aria-label="4 / 6"><video muted playsinline preload="metadata" poster="sims/dam_start.png" data-rate="2" aria-label="水柱倒塌后沿底面向前流" data-zh-label="水柱倒塌后沿底面向前流" data-en-label="A water column collapses and runs along the floor"><source src="sims/dam.webm" type="video/webm"><source src="sims/dam.mp4" type="video/mp4"></video></div><div class="sl kd" role="group" aria-roledescription="slide" aria-label="5 / 6"><video muted playsinline preload="metadata" poster="sims/kalthoff_start.png" data-rate="1.5" aria-label="钢板受冲击后裂纹扩展" data-zh-label="钢板受冲击后裂纹扩展" data-en-label="Cracks run through a steel plate after impact"><source src="sims/kalthoff.webm" type="video/webm"><source src="sims/kalthoff.mp4" type="video/mp4"></video></div><div class="sl dk" role="group" aria-roledescription="slide" aria-label="6 / 6"><video muted playsinline preload="metadata" poster="sims/melt_start.png" data-rate="1.5" aria-label="镓块从一侧加热，逐渐熔化" data-zh-label="镓块从一侧加热，逐渐熔化" data-en-label="A block of gallium melts as one side is heated"><source src="sims/melt.webm" type="video/webm"><source src="sims/melt.mp4" type="video/mp4"></video></div><button type="button" class="ar pv" aria-label="上一个 / Previous">‹</button><button type="button" class="ar nx" aria-label="下一个 / Next">›</button></div><div class="cdots"><button type="button" data-i="0" aria-label="1" aria-current=true><i></i></button><button type="button" data-i="1" aria-label="2"><i></i></button><button type="button" data-i="2" aria-label="3"><i></i></button><button type="button" data-i="3" aria-label="4"><i></i></button><button type="button" data-i="4" aria-label="5"><i></i></button><button type="button" data-i="5" aria-label="6"><i></i></button></div><figcaption class="cap ccap"><span class="cc" data-i="0"><span class="zh" lang="zh-CN">液滴撞击不锈钢板后铺开</span><span class="en" lang="en">A water drop hits a steel plate and spreads</span> <a href="cases/drop-impact/"><span class="zh" lang="zh-CN">和实测对照 →</span><span class="en" lang="en">Compared with measurements →</span></a></span><span class="cc" data-i="1" hidden><span class="zh" lang="zh-CN">水箱平移 0.6 米后停下：上为固定设定，下为 AI 控制</span><span class="en" lang="en">A tank of water moved 0.6 m and stopped: fixed setting above, AI control below</span> <a href="control/liquid-transfer/"><span class="zh" lang="zh-CN">看数据 →</span><span class="en" lang="en">See the data →</span></a></span><span class="cc" data-i="2" hidden><span class="zh" lang="zh-CN">钢珠从料仓出口流出，高亮的是其中一颗</span><span class="en" lang="en">Steel beads leave a silo; one bead is highlighted</span> <a href="cases/silo-discharge/"><span class="zh" lang="zh-CN">和实测对照 →</span><span class="en" lang="en">Compared with measurements →</span></a></span><span class="cc" data-i="3" hidden><span class="zh" lang="zh-CN">水柱倒塌后沿底面向前流</span><span class="en" lang="en">A water column collapses and runs along the floor</span> <a href="cases/dam-break/"><span class="zh" lang="zh-CN">和实测对照 →</span><span class="en" lang="en">Compared with measurements →</span></a></span><span class="cc" data-i="4" hidden><span class="zh" lang="zh-CN">钢板受冲击后裂纹扩展</span><span class="en" lang="en">Cracks run through a steel plate after impact</span> <a href="cases/impact-fracture/"><span class="zh" lang="zh-CN">和实测对照 →</span><span class="en" lang="en">Compared with measurements →</span></a></span><span class="cc" data-i="5" hidden><span class="zh" lang="zh-CN">镓块从一侧加热，逐渐熔化</span><span class="en" lang="en">A block of gallium melts as one side is heated</span> <a href="cases/metal-melting/"><span class="zh" lang="zh-CN">和实测对照 →</span><span class="en" lang="en">Compared with measurements →</span></a></span></figcaption></figure>
+ <div><div class="hvbox"><video id="hv" muted loop playsinline preload="none" poster="sims/v7_hero_en_start.png" data-pen="sims/v7_hero_en_start.png" data-pzh="sims/v7_hero_zh_start.png" data-rp="sims/v7_slosh_poster.png" data-wen="sims/v7_hero_en.webm" data-men="sims/v7_hero_en.mp4" data-wzh="sims/v7_hero_zh.webm" data-mzh="sims/v7_hero_zh.mp4" aria-label="Three simulated control comparisons and four checks against lab data" data-zh-label="三组仿真控制对照和四个实测对照" data-en-label="Three simulated control comparisons and four checks against lab data"><source type="video/webm"><source type="video/mp4"></video></div><span class="vhid zh" lang="zh-CN">画面字幕：走得快，停得稳，洒出 4.2% 对比不到 0.1%。换了漆，最多第 2 滴就达标。粉变黏了，不用重调，10 批全部合格，常用做法 9 批。和公开实验的实测数据对照。</span><span class="vhid en" lang="en">On-screen captions: Move fast. Stop clean, 4.2% spilled against under 0.1%. New paint, on target by drop 2. Stickier powder, no retuning, 10 of 10 batches in spec against 9. Checked against published lab data.</span></div>
 </div></section>
 
-<section class="band"><div class="in">
- <p class="zh big" lang="zh-CN">有时，想得到相同的结果，每次就得做出不同的动作。</p><p class="en big" lang="en">Sometimes, to get the same result, a machine has to do something different every time.</p>
- <p class="zh" lang="zh-CN">流动、铺展、变形变得太快，又彼此牵连，人看不过来，只能放慢速度、多留余量。机器也许能在一闪而过的时机里，找到一条还来得及走的路。</p><p class="en" lang="en">Flow, spreading and deformation change fast and pull on one another. People cannot follow it all, so they slow down and leave a margin. A machine may be able to catch a brief opening and find a way through while there is still time.</p>
- <p><a href="vision/"><span class="zh" lang="zh-CN">我们的长期设想 →</span><span class="en" lang="en">Our long-term view →</span></a></p>
+<section class="scr" id="control"><div class="in">
+ <h2 class="vhid"><span class="zh" lang="zh-CN">三组控制对照</span><span class="en" lang="en">Three control comparisons</span></h2>
+ <div class="c3"><article><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_slosh_poster.png" aria-hidden="true"><source data-src="sims/v7_slosh.webm" type="video/webm"><source data-src="sims/v7_slosh.mp4" type="video/mp4"></video><span class="tg g" style="left:2%;top:4%"><span class="zh" lang="zh-CN">固定设定</span><span class="en" lang="en">Fixed setting</span></span><span class="tg a" style="left:2%;top:37%"><span class="zh" lang="zh-CN">AI 控制</span><span class="en" lang="en">AI control</span></span></div><div class="tx"><p class="kick"><span class="zh" lang="zh-CN">液体搬运</span><span class="en" lang="en">Liquid transfer</span></p><h3><span class="zh" lang="zh-CN">走得快，停得稳。</span><span class="en" lang="en">Move fast. Stop clean.</span></h3><p class="num"><span class="zh" lang="zh-CN">洒出：4.2% → 不到 0.1%</span><span class="en" lang="en">Spilled: 4.2% → under 0.1%</span></p><a class="more" href="control/liquid-transfer/"><span class="zh" lang="zh-CN">看数据 →</span><span class="en" lang="en">See the data →</span></a></div></article><article><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_spray_poster.png" aria-hidden="true"><source data-src="sims/v7_spray.webm" type="video/webm"><source data-src="sims/v7_spray.mp4" type="video/mp4"></video><span class="tg g" style="left:2%;top:4%"><span class="zh" lang="zh-CN">现有做法</span><span class="en" lang="en">Current method</span></span><span class="tg a" style="left:52%;top:4%"><span class="zh" lang="zh-CN">AI 控制</span><span class="en" lang="en">AI control</span></span></div><div class="tx"><p class="kick"><span class="zh" lang="zh-CN">喷涂</span><span class="en" lang="en">Spraying</span></p><h3><span class="zh" lang="zh-CN">换了漆，最多第 2 滴就达标。</span><span class="en" lang="en">New paint, on target by drop 2.</span></h3><p class="num"><span class="zh" lang="zh-CN">平均试 1.1 滴，现有做法 3 滴</span><span class="en" lang="en">1.1 drops on average, against 3 today</span></p><a class="more" href="control/spray-tuning/"><span class="zh" lang="zh-CN">看数据 →</span><span class="en" lang="en">See the data →</span></a></div></article><article><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_powder_poster.png" aria-hidden="true"><source data-src="sims/v7_powder.webm" type="video/webm"><source data-src="sims/v7_powder.mp4" type="video/mp4"></video><span class="tg g" style="left:14%;top:2%"><span class="zh" lang="zh-CN">两段式下料</span><span class="en" lang="en">Two-stage feeding</span></span><span class="tg a" style="left:62%;top:2%"><span class="zh" lang="zh-CN">AI 控制</span><span class="en" lang="en">AI control</span></span></div><div class="tx"><p class="kick"><span class="zh" lang="zh-CN">粉料定量</span><span class="en" lang="en">Powder dosing</span></p><h3><span class="zh" lang="zh-CN">粉变黏了，不用重调，批批合格。</span><span class="en" lang="en">Stickier powder, no retuning, every batch in spec.</span></h3><p class="num"><span class="zh" lang="zh-CN">10 批全部合格，常用做法 9 批</span><span class="en" lang="en">10 of 10 batches in spec, against 9</span></p><a class="more" href="control/powder-dosing/"><span class="zh" lang="zh-CN">看数据 →</span><span class="en" lang="en">See the data →</span></a></div></article></div>
 </div></section>
 
-<section><div class="in">
- <ul class="three">
-  <li><h3><span class="zh" lang="zh-CN">看清过程</span><span class="en" lang="en">See the process</span></h3><p class="zh" lang="zh-CN">用实测标定仿真，算清材料怎么流、怎么变。</p><p class="en" lang="en">Calibrate the simulation with measurements to see how the material flows and changes.</p></li>
-  <li><h3><span class="zh" lang="zh-CN">及时调整</span><span class="en" lang="en">Adjust in time</span></h3><p class="zh" lang="zh-CN">在仿真里练好控制，到现场根据材料的反应调整。</p><p class="en" lang="en">Practise the control in simulation, then adjust on site as the material responds.</p></li>
-  <li><h3><span class="zh" lang="zh-CN">拓展工艺</span><span class="en" lang="en">Extend the process</span></h3><p class="zh" lang="zh-CN">流动、铺展和变形，将来也许能变成新的加工手段。</p><p class="en" lang="en">Flow, spreading and deformation may one day become new ways to make things.</p></li>
- </ul>
- <div class="exgrid">
- <a class="excard" href="examples/powder-dosing/">
-  <div><span class="badge"><span class="zh" lang="zh-CN">虚构样例</span><span class="en" lang="en">Fictional example</span></span>
-   <h2 style="font-size:21px"><span class="zh" lang="zh-CN">粉料定量下料：两种给料设定，哪个更好？</span><span class="en" lang="en">Powder dosing: which of two feed settings is better?</span></h2>
-   <p class="zh" lang="zh-CN">每批 25 千克，要 20 秒内称完、误差不超过 50 克。两种设定各记了 10 批，我们看了数据，写出下一步怎么试。</p><p class="en" lang="en">Batches of 25 kg must be weighed within 20 seconds and to ±50 g. Ten batches were recorded with each setting; we read the data and set out what to try next.</p></div>
-  <figure class="chart" data-chart="powder" role="img" aria-label="粉料例子散点图" data-zh-label="粉料例子散点图" data-en-label="Powder example scatter plot"></figure>
-  <span class="btn sm"><span class="zh" lang="zh-CN">看这个例子</span><span class="en" lang="en">See the example</span></span>
- </a>
- <a class="excard" href="examples/spray-coating/">
-  <div><span class="badge"><span class="zh" lang="zh-CN">虚构样例</span><span class="en" lang="en">Fictional example</span></span>
-   <h2 style="font-size:21px"><span class="zh" lang="zh-CN">钢板喷涂：提高雾化气压后，边缘不再偏薄，但用漆多了</span><span class="en" lang="en">Spray painting steel panels: higher atomising pressure fixed the thin edges but used more paint</span></h2>
-   <p class="zh" lang="zh-CN">每块板 9 个点的膜厚都要在 50 到 70 微米之间。两种气压各喷了 8 块板，我们看了数据，写出下一步怎么试。</p><p class="en" lang="en">All 9 thickness readings on each panel must be between 50 and 70 µm. Eight panels were sprayed at each of two pressures; we read the data and set out what to try next.</p></div>
-  <figure class="chart" data-chart="spray" role="img" aria-label="喷涂例子散点图" data-zh-label="喷涂例子散点图" data-en-label="Spraying example scatter plot"></figure>
-  <span class="btn sm"><span class="zh" lang="zh-CN">看这个例子</span><span class="en" lang="en">See the example</span></span>
- </a>
+<section class="scr alt"><div class="in">
+ <h2><span class="zh" lang="zh-CN">标定一组，预测其余。</span><span class="en" lang="en">Calibrate on one case. Predict the rest.</span></h2>
+ <p class="zh lead" lang="zh-CN">5 个公开实验，和实测差多少，逐个写明。</p><p class="en lead" lang="en">Five published lab experiments, each with its gap to the measurements stated.</p>
+ <ul class="v5"><li><a href="cases/dam-break/"><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_loop_dam_poster.png" aria-hidden="true"><source data-src="sims/v7_loop_dam.webm" type="video/webm"><source data-src="sims/v7_loop_dam.mp4" type="video/mp4"></video></div><div class="nm"><span><span class="zh" lang="zh-CN">溃坝</span><span class="en" lang="en">Dam break</span></span><b><span class="zh" lang="zh-CN">平均差 3%，最大 7%</span><span class="en" lang="en">mean 3%, max 7%</span></b></div></a></li><li><a href="cases/silo-discharge/"><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_loop_hopper_poster.png" aria-hidden="true"><source data-src="sims/v7_loop_hopper.webm" type="video/webm"><source data-src="sims/v7_loop_hopper.mp4" type="video/mp4"></video></div><div class="nm"><span><span class="zh" lang="zh-CN">料仓</span><span class="en" lang="en">Silo</span></span><b><span class="zh" lang="zh-CN">其余出口差 1% 到 4%</span><span class="en" lang="en">other outlets 1% to 4%</span></b></div></a></li><li><a href="cases/impact-fracture/"><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_loop_kalthoff_poster.png" aria-hidden="true"><source data-src="sims/v7_loop_kalthoff.webm" type="video/webm"><source data-src="sims/v7_loop_kalthoff.mp4" type="video/mp4"></video></div><div class="nm"><span><span class="zh" lang="zh-CN">断裂</span><span class="en" lang="en">Fracture</span></span><b><span class="zh" lang="zh-CN">65° 到 68°，实测约 70°</span><span class="en" lang="en">65° to 68°, measured about 70°</span></b></div></a></li><li><a href="cases/metal-melting/"><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_loop_melt_poster.png" aria-hidden="true"><source data-src="sims/v7_loop_melt.webm" type="video/webm"><source data-src="sims/v7_loop_melt.mp4" type="video/mp4"></video></div><div class="nm"><span><span class="zh" lang="zh-CN">熔化</span><span class="en" lang="en">Melting</span></span><b><span class="zh" lang="zh-CN">标定后差 0% 到 13%</span><span class="en" lang="en">0% to 13% after calibration</span></b></div></a></li><li><a href="cases/drop-impact/"><div class="cv"><video data-lazy muted loop playsinline preload="none" poster="sims/v7_loop_drop_poster.png" aria-hidden="true"><source data-src="sims/v7_loop_drop.webm" type="video/webm"><source data-src="sims/v7_loop_drop.mp4" type="video/mp4"></video></div><div class="nm"><span><span class="zh" lang="zh-CN">液滴</span><span class="en" lang="en">Drop impact</span></span><b><span class="zh" lang="zh-CN">纯水标定后，预测差 -6.3% 到 +0.3%</span><span class="en" lang="en">-6.3% to +0.3% predicted after calibration on water</span></b></div></a></li></ul>
+ <p style="margin-top:16px"><a href="cases/"><span class="zh" lang="zh-CN">看全部验证 →</span><span class="en" lang="en">All five checks →</span></a></p>
+</div></section>
+
+<section class="scr" id="how"><div class="in">
+ <h2><span class="zh" lang="zh-CN">第一步免费，做完任何一段都能停。</span><span class="en" lang="en">Free first step. Stop after any stage.</span></h2>
+ <ol class="steps5"><li><span class="zh" lang="zh-CN">诊断</span><span class="en" lang="en">Diagnose</span></li><li><span class="zh" lang="zh-CN">仿真</span><span class="en" lang="en">Simulate</span></li><li><span class="zh" lang="zh-CN">训练</span><span class="en" lang="en">Train</span></li><li><span class="zh" lang="zh-CN">部署</span><span class="en" lang="en">Deploy</span></li><li><span class="zh" lang="zh-CN">改进</span><span class="en" lang="en">Improve</span></li></ol>
+ <details class="how"><summary><span class="zh" lang="zh-CN">五段各交付什么</span><span class="en" lang="en">What each stage delivers</span></summary><ul><li><span class="zh" lang="zh-CN">诊断：看您的数据和工序，写清问题在哪、能不能做、还缺什么数据。</span><span class="en" lang="en">Diagnose: We study your data and process and write down where the problem lies, whether it can be solved, and what data are missing.</span></li><li><span class="zh" lang="zh-CN">仿真：用您的实测数据标定仿真，写明和实测差多少。</span><span class="en" lang="en">Simulate: We calibrate a simulation against your measurements and state how far it is from them.</span></li><li><span class="zh" lang="zh-CN">训练：在仿真里训练控制方法，和您现在的做法对照。</span><span class="en" lang="en">Train: We train a control method in the simulation and compare it with how you run today.</span></li><li><span class="zh" lang="zh-CN">部署：先只给建议，确认后再自动运行，随时可以切回原来的做法。</span><span class="en" lang="en">Deploy: It starts by only advising, runs on its own once you are satisfied, and you can switch back at any time.</span></li><li><span class="zh" lang="zh-CN">改进：用现场的新数据继续校准仿真和控制。</span><span class="en" lang="en">Improve: New data from the line keeps the simulation and the control calibrated.</span></li></ul></details>
+</div></section>
+
+<section class="vis"><div class="in">
+ <div>
+  <h2><span class="zh" lang="zh-CN">混乱一旦被驾驭，就成了工具。</span><span class="en" lang="en">Chaos, once mastered, becomes a tool.</span></h2>
+  <p class="zh" lang="zh-CN">我们的愿景，是驾驭最难驯服的物理过程。</p><p class="en" lang="en">Our vision: put the wildest physics under control.</p>
+  <p><a href="vision/"><span class="zh" lang="zh-CN">读我们的愿景 →</span><span class="en" lang="en">Read our vision →</span></a></p>
  </div>
+ <video data-lazy muted loop playsinline preload="none" poster="sims/v7_vision_poster.png" aria-hidden="true"><source data-src="sims/v7_vision.webm" type="video/webm"><source data-src="sims/v7_vision.mp4" type="video/mp4"></video>
 </div></section>
 
-<section class="alt"><div class="in">
- <h2><span class="zh" lang="zh-CN">我们怎样检验自己的仿真</span><span class="en" lang="en">How we check our simulations</span></h2>
- <p class="zh lead" lang="zh-CN">5 个公开实验，和实测差多少都写清楚。</p><p class="en lead" lang="en">Five published experiments, each with its difference from the measurements stated.</p>
- <ul class="thumbs"><li><a href="cases/dam-break/"><img loading="lazy" src="sims/dam_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">溃坝水流（液体）</span><span class="en" lang="en">Dam break (liquid)</span></h3><p class="zh" lang="zh-CN">平均差 3%，最大 7%</p><p class="en" lang="en">mean 3%, max 7%</p></div></a></li><li><a href="cases/silo-discharge/"><img loading="lazy" src="sims/hopper_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">料仓卸料（颗粒）</span><span class="en" lang="en">Silo discharge (granular)</span></h3><p class="zh" lang="zh-CN">其余出口差 1% 到 4%</p><p class="en" lang="en">other outlets 1% to 4%</p></div></a></li><li><a href="cases/impact-fracture/"><img loading="lazy" src="sims/kalthoff_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">冲击断裂（固体）</span><span class="en" lang="en">Impact fracture (solid)</span></h3><p class="zh" lang="zh-CN">65° 到 68°，实测约 70°</p><p class="en" lang="en">65° to 68°, measured about 70°</p></div></a></li><li><a href="cases/metal-melting/"><img loading="lazy" src="sims/melt_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">金属熔化（加热）</span><span class="en" lang="en">Metal melting (heating)</span></h3><p class="zh" lang="zh-CN">标定后差 0% 到 13%</p><p class="en" lang="en">0% to 13% after calibration</p></div></a></li><li><a href="cases/drop-impact/"><img loading="lazy" src="sims/drop_poster.png" alt=""><div><h3><span class="zh" lang="zh-CN">液滴撞击铺展（喷涂）</span><span class="en" lang="en">Drop impact and spreading (spraying)</span></h3><p class="zh" lang="zh-CN">纯水标定后，预测差 -6.3% 到 +0.3%</p><p class="en" lang="en">-6.3% to +0.3% predicted after calibration on water</p></div></a></li></ul>
- <a class="more" href="cases/"><span class="zh" lang="zh-CN">看全部案例 →</span><span class="en" lang="en">All benchmarks →</span></a>
-</div></section>
-
-<section id="contact"><div class="in narrow">
- <h2><span class="zh" lang="zh-CN">描述您的工序，获取免费评估</span><span class="en" lang="en">Describe your process for a free assessment</span></h2>
- <ol class="steps3"><li><b>1</b><span class="zh" lang="zh-CN">写下想稳定什么、实际发生了什么</span><span class="en" lang="en">Tell us what you want to keep steady and what actually happens</span></li>
-  <li><b>2</b><span class="zh" lang="zh-CN">2 个工作日内收到书面答复</span><span class="en" lang="en">A written reply within 2 working days</span></li>
-  <li><b>3</b><span class="zh" lang="zh-CN">合适的话，从一次固定价格的诊断开始</span><span class="en" lang="en">If it fits, start with a fixed-price diagnosis</span></li></ol>
- <form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
+<section class="scr alt" id="contact"><div class="in">
+ <div class="ask">
+  <div>
+   <h2><span class="zh" lang="zh-CN">2 个工作日内，免费书面评估。</span><span class="en" lang="en">Free written assessment in 2 working days.</span></h2>
+   <p class="zh lead" lang="zh-CN">不需要配方、图纸或客户名称。</p><p class="en lead" lang="en">No recipes, drawings or client names needed.</p>
+   <a class="pdf zh" lang="zh-CN" href="docs/sample-assessment-zh.pdf"><img src="sims/sample_zh.png" alt="" width="150" height="212" loading="lazy"><span>看一份答复样本（PDF）</span></a>
+   <a class="pdf en" lang="en" href="docs/sample-assessment-en.pdf"><img src="sims/sample_en.png" alt="" width="150" height="212" loading="lazy"><span>See a sample reply (PDF)</span></a>
+  </div>
+  <div><form id="f" action="https://formspree.io/f/xpprrjjq" method="POST" novalidate>
   <div><label class="f" for="f-what"><span class="zh" lang="zh-CN">您希望稳定什么？实际发生了什么？</span><span class="en" lang="en">What do you want to keep steady, and what actually happens?</span></label>
-   <textarea id="f-what" name="process" required data-zh="例：粉料定量下料，每批 25 千克。加快给料以后，补料后的头一批经常超重。" data-en="e.g. Powder dosing, 25 kg per batch. Since we sped up the feed, the first batch after a refill often comes out heavy."></textarea>
-   <p class="fine"><span class="zh" lang="zh-CN">第一次联系不需要配方、图纸或客户名称。</span><span class="en" lang="en">No recipes, drawings or client names are needed for a first contact.</span></p></div>
+   <textarea id="f-what" name="process" required placeholder="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down." data-zh="例：粉料定量下料，每批 25 千克。换了一批更黏的粉以后，经常超重，只能放慢速度。" data-en="e.g. Powder dosing, 25 kg per batch. Since a stickier lot came in, batches often come out heavy and we have had to slow down."></textarea>
+   </div>
   <div><label class="f" for="f-mail"><span class="zh" lang="zh-CN">邮箱</span><span class="en" lang="en">Email</span> <small><span class="zh" lang="zh-CN">建议用工作邮箱</span><span class="en" lang="en">a work address is best</span></small></label><input id="f-mail" type="email" name="email" autocomplete="email" required></div>
+  <div class="frow"><div><label class="f" for="f-type"><span class="zh" lang="zh-CN">工序类型</span><span class="en" lang="en">Type of process</span></label><select id="f-type" name="process_type"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="powder" data-zht="粉料、颗粒" data-ent="Powders and granules">Powders and granules</option><option value="slurry" data-zht="浆料、涂布" data-ent="Slurries and coating">Slurries and coating</option><option value="spray" data-zht="喷涂" data-ent="Spraying">Spraying</option><option value="liquid" data-zht="液体搬运、灌装" data-ent="Moving or filling liquids">Moving or filling liquids</option><option value="heat" data-zht="加热、熔化" data-ent="Heating and melting">Heating and melting</option><option value="other" data-zht="其他" data-ent="Other">Other</option></select></div>
+   <div><label class="f" for="f-want"><span class="zh" lang="zh-CN">想先做什么</span><span class="en" lang="en">What you want first</span></label><select id="f-want" name="first_step"><option value="" data-zht="请选择（选填）" data-ent="Choose (optional)">Choose (optional)</option><option value="ask" data-zht="先听听能不能做" data-ent="First, whether it can be done">First, whether it can be done</option><option value="sim" data-zht="只要把过程算准" data-ent="Only an accurate simulation">Only an accurate simulation</option><option value="control" data-zht="想让设备自己调整" data-ent="Equipment that adjusts itself">Equipment that adjusts itself</option><option value="unsure" data-zht="还不确定" data-ent="Not sure yet">Not sure yet</option></select></div></div>
   <div><label class="f" for="f-org"><span class="zh" lang="zh-CN">公司或机构</span><span class="en" lang="en">Company or organisation</span> <small><span class="zh" lang="zh-CN">选填</span><span class="en" lang="en">optional</span></small></label><input id="f-org" type="text" name="organisation" autocomplete="organization"></div>
   <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-  <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value="">
+  <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/">
   <p class="err" id="err" role="alert"></p>
   <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交，获取免费评估</span><span class="en" lang="en">Send for a free assessment</span></button>
-  <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
+  <p class="fine"><span class="zh" lang="zh-CN">只用于答复您的咨询。</span><span class="en" lang="en">Used only to answer your enquiry.</span></p></div>
   <div id="out" role="status" aria-live="polite"></div>
- </form>
- <h2 style="margin-top:48px"><span class="zh" lang="zh-CN">常见问题</span><span class="en" lang="en">Questions</span></h2>
-<details><summary><span class="zh" lang="zh-CN">费用怎么算？</span><span class="en" lang="en">How is it priced?</span></summary><p class="zh" lang="zh-CN">可行性评估免费。诊断阶段是固定价格，在评估中报价。后续各阶段在诊断报告里逐项报价、单独付款，任何阶段后都可以停。</p><p class="en" lang="en">The feasibility assessment is free. The diagnosis has a fixed price, quoted with the assessment. Later stages are quoted item by item in the diagnosis report and paid separately; you can stop after any stage.</p></details>
-<details><summary><span class="zh" lang="zh-CN">为什么先做仿真，不直接用生产数据训练？</span><span class="en" lang="en">Why simulate first instead of training on production data?</span></summary><p class="zh" lang="zh-CN">在产线上试错代价高，历史数据也大多只覆盖平时的操作范围。在标定过的仿真里，可以安全地把各种情况试一遍；数据不够时，诊断阶段会给出补测方案。</p><p class="en" lang="en">Experiments on a running line are expensive, and historical data rarely goes beyond normal operation. A calibrated simulator lets the controller try the full range safely, and the diagnosis proposes extra measurements where data are short.</p></details>
-<details><summary><span class="zh" lang="zh-CN">上线后控制出问题怎么办？</span><span class="en" lang="en">What if the control misbehaves after go-live?</span></summary><p class="zh" lang="zh-CN">上线分三步：先只给建议，再由操作员确认后执行，最后在设定范围内自动运行。任何时候都可以切回原来的控制方式。</p><p class="en" lang="en">It goes live in three steps: advice only, then actions an operator approves, then automatic operation within set limits. You can switch back to your existing control at any time.</p></details>
-<details><summary><span class="zh" lang="zh-CN">我们的数据怎么保护？</span><span class="en" lang="en">How is our data protected?</span></summary><p class="zh" lang="zh-CN">可以先签保密协议，用贵司的模板也可以。贵司的数据只用于贵司的项目。</p><p class="en" lang="en">We can sign an NDA first, on your own template if you prefer. Your data is used only for your project.</p></details>
-<details><summary><span class="zh" lang="zh-CN">怎么沟通？</span><span class="en" lang="en">How do we communicate?</span></summary><p class="zh" lang="zh-CN">以邮件和书面报告为主。每个阶段的结论都有书面记录，方便在贵司内部传阅和审批。</p><p class="en" lang="en">Mainly by email and written reports, so every conclusion is on record and easy to pass around internally for approval.</p></details>
-<details><summary><span class="zh" lang="zh-CN">机械臂抓取、视觉检测这类项目做吗？</span><span class="en" lang="en">Do you take on robot picking or visual inspection?</span></summary><p class="zh" lang="zh-CN">一般不做。这些方向已有成熟的产品和服务商，我们专做物料本身难以建模的工序。</p><p class="en" lang="en">Generally not. Those fields already have mature products and suppliers; we focus on processes where the material itself is hard to model.</p></details>
+ </form></div>
+ </div>
+</div></section>
+
+<section class="scr"><div class="in narrow">
+ <h2><span class="zh" lang="zh-CN">常见问题</span><span class="en" lang="en">Questions</span></h2>
+<details><summary><span class="zh" lang="zh-CN">费用怎么算？</span><span class="en" lang="en">How is it priced?</span></summary><p class="zh" lang="zh-CN">可行性评估免费。诊断是固定价格，在评估之后报价。后续各阶段在诊断报告里逐项报价、单独付款，任何阶段之后都可以停。</p><p class="en" lang="en">The feasibility assessment is free. The diagnosis has a fixed price, quoted after the assessment. Later stages are quoted item by item in the diagnosis report and paid separately; you can stop after any stage.</p></details>
+<details><summary><span class="zh" lang="zh-CN">只做仿真可以吗？</span><span class="en" lang="en">Can we buy only the simulation?</span></summary><p class="zh" lang="zh-CN">可以。仿真可以单独委托：用您的实测数据标定，写明和实测差多少，交付模型和报告。</p><p class="en" lang="en">Yes. The simulation can be commissioned on its own: calibrated against your measurements, with its difference from them stated, delivered as a model and a report.</p></details>
+<details><summary><span class="zh" lang="zh-CN">为什么先做仿真？</span><span class="en" lang="en">Why simulate first?</span></summary><p class="zh" lang="zh-CN">在产线上试错代价高，历史数据也大多只覆盖平时的操作范围。在标定过的仿真里，可以安全地把各种情况试一遍；数据不够时，诊断阶段会给出补测方案。</p><p class="en" lang="en">Experiments on a running line are expensive, and historical data rarely goes beyond normal operation. A calibrated simulation lets the controller try the full range safely, and the diagnosis proposes extra measurements where data are short.</p></details>
+<details><summary><span class="zh" lang="zh-CN">上线后控制出问题怎么办？</span><span class="en" lang="en">What if the control misbehaves?</span></summary><p class="zh" lang="zh-CN">上线分三步：先只给建议，再由操作员确认后执行，最后在设定范围内自动运行。任何时候都可以切回原来的控制方式。</p><p class="en" lang="en">It goes live in three steps: advice only, then actions an operator approves, then automatic operation within set limits. You can switch back to your existing control at any time.</p></details>
+<details><summary><span class="zh" lang="zh-CN">数据怎么保护？</span><span class="en" lang="en">How is our data protected?</span></summary><p class="zh" lang="zh-CN">可以先签保密协议，用贵司的模板也可以。贵司的数据只用于贵司的项目。</p><p class="en" lang="en">We can sign an NDA first, on your own template if you prefer. Your data is used only for your project.</p></details>
 </div></section>
 </main>
-<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="cases/"><span class="zh" lang="zh-CN">验证案例</span><span class="en" lang="en">Benchmarks</span></a><a href="examples/powder-dosing/"><span class="zh" lang="zh-CN">粉料例子</span><span class="en" lang="en">Powder example</span></a><a href="examples/spray-coating/"><span class="zh" lang="zh-CN">喷涂例子</span><span class="en" lang="en">Spraying example</span></a><a href="./#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
+<footer><div class="in"><span>© 2026 The Agent Bank</span><a href="control/"><span class="zh" lang="zh-CN">控制对照</span><span class="en" lang="en">Control</span></a><a href="cases/"><span class="zh" lang="zh-CN">仿真验证</span><span class="en" lang="en">Simulation checks</span></a><a href="./#how"><span class="zh" lang="zh-CN">合作方式</span><span class="en" lang="en">How we work</span></a><a href="vision/"><span class="zh" lang="zh-CN">愿景</span><span class="en" lang="en">Vision</span></a><a href="./#contact"><span class="zh" lang="zh-CN">免费评估</span><span class="en" lang="en">Free assessment</span></a></div></footer>
 <script>{
 const root=document.documentElement;
 const setL=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';
- for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];
+ for(const el of document.querySelectorAll('[data-zh]'))el.placeholder=el.dataset[l];for(const o of document.querySelectorAll('[data-zht]'))o.textContent=l==='zh'?o.dataset.zht:o.dataset.ent;
  for(const v of document.querySelectorAll('[data-en-label]'))v.setAttribute('aria-label',l==='zh'?v.dataset.zhLabel:v.dataset.enLabel);
  document.title=l==='zh'?document.body.dataset.tzh:document.body.dataset.ten;
  document.getElementById('b-zh').setAttribute('aria-pressed',l==='zh');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
  try{localStorage.setItem('tab-lang',l)}catch(e){}
- if(window.drawAll)drawAll()};
+ if(window.onLang)onLang(l);if(window.drawAll)drawAll()};
 let start='';try{start=localStorage.getItem('tab-lang')||''}catch(e){}
 if(location.hash==='#en')start='en';else if(location.hash==='#zh')start='zh';
 if(!start)start=/^zh/i.test(navigator.language||'')?'zh':'en';
 for(const bt of document.querySelectorAll('.lang button'))bt.addEventListener('click',()=>setL(bt.dataset.set));
-/* ---- charts ---- */
-const NS='http://www.w3.org/2000/svg';
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
-const showTip=(e,s)=>{tip.textContent=s;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-28)+'px';tip.style.opacity=1};
-const hideTip=()=>{tip.style.opacity=0};
-const L=()=>root.dataset.l==='zh'?0:1;
-function axes(svg,o,W,H,m){
- const X=v=>m.l+(W-m.l-m.r)*v/o.xmax, Y=v=>H-m.b-(H-m.t-m.b)*v/o.ymax;
- for(const t of o.yt){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
- for(const t of o.xt){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
- el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
- for(const [i,cl] of [[0,'zh'],[1,'en']]){
-  const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=o.x[i];
-  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=o.y[i]}
- return [X,Y]}
-function line(svg,xs,ys,X,Y,col){let d='';xs.forEach((x,i)=>{d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(ys[i]).toFixed(1)});el('path',{d,fill:'none',stroke:col,'stroke-width':2,'stroke-linejoin':'round'},svg)}
-function dots(svg,xs,ys,X,Y,col,fmt,hollow){xs.forEach((x,i)=>{
- const c=el('circle',{cx:X(x),cy:Y(ys[i]),r:4.5,fill:hollow?'#fff':col,stroke:hollow?col:'#fff','stroke-width':hollow?2:1.5},svg);
- const h=el('circle',{cx:X(x),cy:Y(ys[i]),r:11,fill:'transparent'},svg);
- h.addEventListener('mousemove',e=>showTip(e,fmt(x,ys[i])));h.addEventListener('mouseleave',hideTip)})}
-const CH={"dam": {"sim": [[0.0, 0.21, 0.31, 0.41, 0.51, 0.61, 0.71, 0.81, 0.91, 1.01, 1.11, 1.21, 1.31, 1.41, 1.51, 1.61, 1.71, 1.81, 1.91, 2.01, 2.11, 2.21, 2.31, 2.41, 2.51, 2.61, 2.71, 2.81, 2.91, 3.01, 3.11, 3.21, 3.31, 3.41, 3.51, 3.61, 3.71, 3.81, 3.91, 4.01, 4.11, 4.21, 4.31, 4.41, 4.51, 4.61, 4.71, 4.81, 4.91, 5.01, 5.11, 5.21, 5.31, 5.41, 5.51, 5.61, 5.71, 5.81, 5.91, 6.01, 6.11, 6.21, 6.31, 6.41, 6.51, 6.61, 6.71, 6.81, 6.91, 7.01, 7.11, 7.21, 7.31, 7.41, 7.51, 7.61, 7.71, 7.81, 7.91, 8.01, 8.11, 8.21, 8.31, 8.41, 8.51, 8.61, 8.71, 8.81, 8.91, 9.01, 9.11, 9.21, 9.31, 9.41], [1.0, 0.996, 0.999, 1.018, 1.056, 1.109, 1.165, 1.223, 1.281, 1.342, 1.408, 1.478, 1.557, 1.649, 1.745, 1.845, 1.946, 2.051, 2.161, 2.274, 2.391, 2.512, 2.635, 2.76, 2.889, 3.02, 3.155, 3.293, 3.434, 3.579, 3.723, 3.874, 4.024, 4.179, 4.335, 4.489, 4.648, 4.808, 4.967, 5.123, 5.281, 5.442, 5.606, 5.771, 5.933, 6.094, 6.256, 6.418, 6.584, 6.749, 6.916, 7.081, 7.247, 7.408, 7.569, 7.738, 7.913, 8.074, 8.22, 8.374, 8.532, 8.692, 8.86, 9.023, 9.183, 9.326, 9.47, 9.633, 9.79, 9.946, 10.094, 10.242, 10.38, 10.53, 10.683, 10.827, 10.967, 11.116, 11.258, 11.404, 11.547, 11.69, 11.826, 11.956, 12.1, 12.213, 12.284, 12.342, 12.397, 12.551, 12.769, 12.988, 13.211, 13.432]], "exp": [[[0.849, 1.212, 1.602, 2.283, 2.95, 3.598, 3.905, 4.592, 4.961, 5.316], [1.245, 1.443, 1.884, 2.689, 3.728, 4.528, 4.999, 5.841, 6.271, 6.717]], [[0.832, 1.219, 1.997, 2.547, 3.345, 4.034, 4.418, 5.091, 5.685, 6.306, 6.822, 7.439, 8.031, 8.633, 9.237], [1.217, 1.474, 2.292, 2.995, 4.134, 4.944, 5.881, 6.98, 7.945, 8.966, 9.986, 10.963, 11.977, 13.005, 13.97]]], "x": ["时间 T = t√(2g/a)", "Time T = t√(2g/a)"], "y": ["水头位置 Z", "Front Z = z/a"], "xmax": 9.5, "ymax": 15, "xt": [0, 2, 4, 6, 8], "yt": [0, 5, 10, 15]}, "hop": {"simpts": [[3, 5, 7.5, 10, 12.5], [0.261, 0.334, 0.407, 0.455, 0.517]], "law": [[2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5, 5.75, 6.0, 6.25, 6.5, 6.75, 7.0, 7.25, 7.5, 7.75, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0, 10.25, 10.5, 10.75, 11.0, 11.25, 11.5, 11.75, 12.0, 12.25, 12.5, 12.75, 13.0, 13.25, 13.5, 13.75, 14.0], [0.205, 0.217, 0.229, 0.24, 0.251, 0.261, 0.271, 0.281, 0.29, 0.299, 0.307, 0.316, 0.324, 0.332, 0.34, 0.347, 0.355, 0.362, 0.369, 0.376, 0.383, 0.39, 0.397, 0.403, 0.41, 0.416, 0.422, 0.429, 0.435, 0.441, 0.447, 0.452, 0.458, 0.464, 0.47, 0.475, 0.481, 0.486, 0.491, 0.497, 0.502, 0.507, 0.512, 0.517, 0.522, 0.527, 0.532, 0.537, 0.542]], "x": ["出口半宽 R（毫米）", "Outlet half-width R (mm)"], "y": ["出口中心流速（米/秒）", "Centre speed at outlet (m/s)"], "xmax": 14, "ymax": 0.7, "xt": [0, 4, 8, 12], "yt": [0, 0.2, 0.4, 0.6], "cal": 12.5}, "melt": {"sim": [[0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0, 1.17, 1.33, 1.5, 1.67, 1.83, 2.0, 2.17, 2.33, 2.5, 2.67, 2.83, 3.0, 3.17, 3.33, 3.5, 3.67, 3.83, 4.0, 4.17, 4.33, 4.5, 4.67, 4.83, 5.0, 5.17, 5.33, 5.5, 5.67, 5.83, 6.0, 6.17, 6.33, 6.5, 6.67, 6.83, 7.0, 7.17, 7.33, 7.5, 7.67, 7.83, 8.0, 8.17, 8.33, 8.5, 8.67, 8.83, 9.0, 9.17, 9.33, 9.5, 9.67, 9.83, 10.0, 10.17, 10.33, 10.5, 10.67, 10.83, 11.0, 11.17, 11.33, 11.5, 11.67, 11.83, 12.0, 12.17, 12.33, 12.5, 12.67, 12.83, 13.0, 13.17, 13.33, 13.5, 13.67, 13.83, 14.0, 14.17, 14.33, 14.5, 14.67, 14.83, 15.0, 15.17, 15.33, 15.5, 15.67, 15.83, 16.0, 16.17, 16.33, 16.5, 16.67, 16.83, 17.0, 17.17, 17.33, 17.5, 17.67, 17.83, 18.0, 18.17, 18.33, 18.5, 18.67, 18.83, 19.0, 19.17, 19.33, 19.5, 19.67, 19.83, 20.0, 20.17, 20.33, 20.5, 20.67, 20.83, 21.0, 21.17, 21.33, 21.5, 21.67], [0.0, 0.024, 0.038, 0.049, 0.059, 0.067, 0.075, 0.082, 0.089, 0.095, 0.101, 0.107, 0.113, 0.119, 0.125, 0.131, 0.136, 0.142, 0.147, 0.153, 0.158, 0.163, 0.169, 0.174, 0.179, 0.184, 0.189, 0.194, 0.198, 0.203, 0.208, 0.213, 0.217, 0.222, 0.227, 0.231, 0.236, 0.241, 0.245, 0.25, 0.255, 0.259, 0.264, 0.268, 0.273, 0.278, 0.282, 0.287, 0.291, 0.296, 0.301, 0.305, 0.31, 0.314, 0.319, 0.323, 0.328, 0.332, 0.336, 0.341, 0.345, 0.35, 0.354, 0.358, 0.362, 0.366, 0.371, 0.375, 0.379, 0.383, 0.387, 0.391, 0.395, 0.399, 0.404, 0.408, 0.412, 0.416, 0.42, 0.424, 0.428, 0.432, 0.436, 0.44, 0.444, 0.448, 0.453, 0.457, 0.461, 0.465, 0.469, 0.473, 0.477, 0.481, 0.485, 0.489, 0.493, 0.497, 0.501, 0.505, 0.509, 0.513, 0.517, 0.521, 0.525, 0.529, 0.533, 0.537, 0.541, 0.545, 0.549, 0.553, 0.557, 0.561, 0.565, 0.569, 0.572, 0.576, 0.58, 0.584, 0.588, 0.592, 0.596, 0.6, 0.604, 0.608, 0.612, 0.616, 0.62, 0.623, 0.627]], "exp1": [[2.22, 3.36, 4.95, 6.74, 8.84, 11.1, 13.96, 16.79, 18.99, 21.25], [0.12, 0.161, 0.205, 0.227, 0.279, 0.34, 0.431, 0.503, 0.564, 0.617]], "x": ["时间（分钟）", "Time (min)"], "y": ["已熔化的比例", "Fraction melted"], "xmax": 22, "ymax": 0.8, "xt": [0, 5, 10, 15, 20], "yt": [0, 0.2, 0.4, 0.6, 0.8], "ncal": 3}, "kw": {"crack": [[50.21, 50.46, 50.75, 51.0, 51.29, 51.5, 51.75, 51.88, 52.13, 52.32, 52.58, 52.75, 53.0, 53.25, 53.42, 53.62, 53.88, 54.05, 54.3, 54.38, 54.62, 54.8, 55.0, 55.25, 55.45, 55.7, 55.8, 56.05, 56.38, 56.62, 56.95, 57.45, 57.88, 58.25, 58.45, 58.7, 58.88, 59.05, 59.3, 59.55, 59.75, 60.0, 60.25, 60.5, 60.68, 60.8, 61.12, 61.38, 61.55, 61.75, 62.0, 62.2, 62.45, 62.75, 63.0, 63.25, 63.45, 63.62, 63.88, 64.12, 64.38, 64.62, 64.8, 65.05, 65.43, 65.62, 65.8, 66.12, 66.3, 66.62, 66.88, 67.12, 67.38, 67.62, 67.8, 68.12, 68.38, 68.55, 68.88, 69.12, 69.38, 69.55, 69.8, 70.05, 70.25, 70.55, 71.0, 71.45, 71.95, 72.25, 72.62, 73.05, 73.3, 73.5, 73.62, 73.88, 73.92, 74.12, 74.32, 74.42, 74.57, 74.75, 74.88, 74.92, 75.08, 75.12, 75.32, 75.42, 75.68, 75.82, 75.92, 76.12, 76.38, 76.57, 76.62, 76.88, 77.08, 77.25, 77.42, 77.62, 77.75, 77.88, 78.0, 78.25, 78.29, 78.5, 78.75, 78.75, 79.0, 79.21, 79.46, 79.71, 80.0, 80.46, 81.04, 81.46, 81.5], [125.25, 125.75, 126.25, 126.75, 127.25, 127.75, 128.25, 128.75, 129.25, 129.75, 130.25, 130.75, 131.25, 131.75, 132.25, 132.75, 133.25, 133.75, 134.25, 134.75, 135.25, 135.75, 136.25, 136.75, 137.25, 137.75, 138.25, 138.75, 139.25, 139.75, 140.5, 141.5, 142.5, 143.25, 143.75, 144.25, 144.75, 145.25, 145.75, 146.25, 146.75, 147.25, 147.75, 148.25, 148.75, 149.25, 149.75, 150.25, 150.75, 151.25, 151.75, 152.25, 152.75, 153.25, 153.75, 154.25, 154.75, 155.25, 155.75, 156.25, 156.75, 157.25, 157.75, 158.25, 158.75, 159.25, 159.75, 160.25, 160.75, 161.25, 161.75, 162.25, 162.75, 163.25, 163.75, 164.25, 164.75, 165.25, 165.75, 166.25, 166.75, 167.25, 167.75, 168.25, 168.75, 169.5, 170.5, 171.5, 172.5, 173.5, 174.5, 175.5, 176.25, 176.75, 177.25, 177.75, 178.25, 178.75, 179.25, 179.75, 180.25, 180.75, 181.25, 181.75, 182.25, 182.75, 183.25, 183.75, 184.25, 184.75, 185.25, 185.75, 186.25, 186.75, 187.25, 187.75, 188.25, 188.75, 189.25, 189.75, 190.25, 190.75, 191.25, 191.75, 192.25, 192.75, 193.25, 193.75, 194.25, 194.75, 195.25, 195.75, 196.25, 197.0, 198.0, 199.0, 200.0]]}, "powder": [["A01", 12, 19.3, 0], ["A02", -16, 19.5, 0], ["A03", 5, 20.4, 0], ["A04", -22, 19.1, 0], ["A05", 9, 19.7, 0], ["A06", 18, 20.6, 0], ["A07", -8, 19.0, 0], ["A08", 28, 20.3, 0], ["A09", -12, 19.4, 0], ["A10", -14, 19.7, 0], ["B01", 84, 17.4, 1], ["B02", 8, 17.6, 0], ["B03", -14, 18.0, 0], ["B04", 6, 17.8, 0], ["B05", 12, 17.9, 0], ["B06", 72, 17.2, 1], ["B07", -18, 17.7, 0], ["B08", 24, 17.5, 0], ["B09", -6, 18.2, 0], ["B10", -8, 17.7, 0]], "drop": [{"ppm": 0, "role": "calibration", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.468, 0.733, 0.915, 1.068, 1.207, 1.327, 1.432, 1.524, 1.607, 1.683, 1.747, 1.805, 1.855, 1.9, 1.94, 1.974, 2.007, 2.032, 2.054, 2.073, 2.09, 2.105, 2.114, 2.123, 2.127, 2.131, 2.134, 2.136, 2.135, 2.133, 2.131, 2.13, 2.13, 2.128, 2.127, 2.126, 2.124, 2.123, 2.12, 2.119, 2.118, 2.117, 2.116, 2.115, 2.114, 2.113, 2.111, 2.11, 2.109, 2.108, 2.107, 2.107, 2.107, 2.107, 2.106, 2.105, 2.105, 2.101, 2.095, 2.09, 2.085, 2.076, 2.069, 2.062, 2.05, 2.04, 2.028, 2.013, 2.002, 1.989], "exp": [[0.15, 1.02], [0.45, 1.48], [0.7, 1.75], [0.92, 1.98], [1.2, 2.05], [1.45, 2.1], [1.7, 2.12], [1.95, 2.12], [2.2, 2.07], [2.65, 2.05], [3.15, 1.78]], "smax": 2.136, "emax": 2.12, "err": 0.8}, {"ppm": 100, "role": "prediction", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.464, 0.722, 0.912, 1.06, 1.192, 1.306, 1.406, 1.494, 1.575, 1.649, 1.712, 1.766, 1.816, 1.86, 1.899, 1.934, 1.963, 1.993, 2.016, 2.035, 2.05, 2.062, 2.073, 2.077, 2.081, 2.083, 2.086, 2.085, 2.083, 2.081, 2.08, 2.078, 2.077, 2.076, 2.075, 2.075, 2.073, 2.071, 2.071, 2.07, 2.069, 2.068, 2.067, 2.066, 2.065, 2.065, 2.063, 2.061, 2.06, 2.059, 2.058, 2.058, 2.057, 2.054, 2.049, 2.047, 2.043, 2.04, 2.039, 2.037, 2.036, 2.035, 2.035, 2.032, 2.026, 2.022, 2.016, 2.008, 2.003, 1.995], "exp": [[0.15, 0.9], [0.4, 1.4], [0.65, 1.72], [0.85, 1.88], [1.05, 1.98], [1.25, 2.03], [1.6, 2.05], [1.85, 2.08], [2.1, 2.07], [2.4, 2.08], [2.8, 2.05], [3.35, 1.95]], "smax": 2.086, "emax": 2.08, "err": 0.3}, {"ppm": 1000, "role": "prediction", "t": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0, 3.05, 3.1, 3.15, 3.2, 3.25, 3.3, 3.35, 3.4, 3.45, 3.5], "x": [0.0, 0.465, 0.727, 0.907, 1.054, 1.183, 1.301, 1.406, 1.497, 1.579, 1.655, 1.72, 1.779, 1.834, 1.881, 1.925, 1.964, 1.999, 2.03, 2.058, 2.082, 2.104, 2.122, 2.137, 2.149, 2.16, 2.167, 2.171, 2.173, 2.173, 2.171, 2.17, 2.169, 2.168, 2.167, 2.167, 2.165, 2.164, 2.163, 2.162, 2.161, 2.16, 2.159, 2.158, 2.157, 2.156, 2.154, 2.153, 2.152, 2.151, 2.15, 2.149, 2.144, 2.14, 2.134, 2.129, 2.127, 2.124, 2.122, 2.122, 2.12, 2.119, 2.118, 2.117, 2.11, 2.101, 2.093, 2.086, 2.077, 2.069, 2.062], "exp": [[0.1, 1.12], [0.35, 1.5], [0.55, 1.75], [0.8, 1.95], [1.0, 2.1], [1.2, 2.2], [1.4, 2.18], [1.6, 2.3], [1.8, 2.32], [2.3, 2.32], [2.8, 2.3], [3.3, 2.32]], "smax": 2.173, "emax": 2.32, "err": -6.3}], "spray": [["A1", 48, 68, 58, 212], ["A2", 51, 69, 60, 208], ["A3", 47, 71, 59, 215], ["A4", 52, 67, 59, 210], ["A5", 49, 70, 60, 211], ["A6", 53, 68, 61, 209], ["A7", 46, 69, 58, 214], ["A8", 50, 66, 58, 210], ["B1", 54, 66, 60, 236], ["B2", 55, 65, 60, 232], ["B3", 53, 67, 60, 238], ["B4", 56, 66, 61, 233], ["B5", 52, 64, 58, 235], ["B6", 55, 67, 61, 231], ["B7", 54, 65, 59, 237], ["B8", 53, 66, 60, 234]]};
-function draw(f){
- const k=f.dataset.chart,W=f.clientWidth||400,H=f.clientHeight||190,m={l:44,r:10,t:8,b:30};
- f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
- if(k==='dam'){const o=CH.dam,[X,Y]=axes(svg,o,W,H,m);line(svg,o.sim[0],o.sim[1],X,Y,'var(--sim)');
-  o.exp.forEach((s,j)=>dots(svg,s[0],s[1],X,Y,'var(--exp)',(x,y)=>(L()?(j?'Large column':'Small column (calibration)'):(j?'大水柱':'小水柱（标定）'))+'  T='+x+'  Z='+y,j===1))}
- if(k==='hop'){const o=CH.hop,[X,Y]=axes(svg,o,W,H,m);line(svg,o.law[0],o.law[1],X,Y,'var(--exp)');
-  dots(svg,o.simpts[0],o.simpts[1],X,Y,'var(--sim)',(x,y)=>(L()?'Simulation':'仿真')+'  R='+x+' mm  v='+y+' m/s'+(x===o.cal?(L()?' (calibration)':'（标定点）'):''));
-  const cx=X(o.cal),cy=Y(o.simpts[1][o.simpts[0].indexOf(o.cal)]);el('circle',{cx,cy,r:8,fill:'none',stroke:'var(--ink2)','stroke-dasharray':'2 2'},svg)}
- if(k==='melt'){const o=CH.melt,[X,Y]=axes(svg,o,W,H,m);line(svg,o.sim[0],o.sim[1],X,Y,'var(--sim)');
-  dots(svg,o.exp1[0],o.exp1[1],X,Y,'var(--exp)',(x,y)=>(L()?'Measured':'实测')+'  t='+x+' min  '+(y*100).toFixed(0)+'%');
-  const xe=X(o.exp1[0][o.ncal-1])+6;el('rect',{x:m.l,y:m.t,width:xe-m.l,height:H-m.t-m.b,fill:'#16202a',opacity:.05},svg);
-  for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:m.l+4,y:m.t+12,class:cl},svg);t.textContent=i?'calibration':'标定段'}}
- if(k==='kw'){const o=CH.kw,s=Math.min((W-20)/200,(H-10)/100),ox=(W-200*s)/2,oy=5,X=y=>ox+y*s,Y=x=>oy+(100-x)*s;
-  el('rect',{x:X(0),y:Y(100),width:200*s,height:100*s,fill:'#eef1f4',stroke:'#9aa6b1'},svg);
-  for(const yc of [75,125])el('line',{x1:X(yc),x2:X(yc),y1:Y(0),y2:Y(50),stroke:'#16202a','stroke-width':2},svg);
-  const xs=o.crack[0],ys=o.crack[1];line(svg,ys,xs,X,Y,'var(--sim)');line(svg,ys.map(y=>200-y),xs,X,Y,'var(--sim)');
-  const r=30,a=70*Math.PI/180;el('line',{x1:X(125),y1:Y(50),x2:X(125+r*Math.sin(a)),y2:Y(50+r*Math.cos(a)),stroke:'var(--exp)','stroke-width':2,'stroke-dasharray':'5 4'},svg);
-  el('line',{x1:X(75),y1:Y(50),x2:X(75-r*Math.sin(a)),y2:Y(50+r*Math.cos(a)),stroke:'var(--exp)','stroke-width':2,'stroke-dasharray':'5 4'},svg);
-  for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(100),y:Y(5),class:cl,'text-anchor':'middle'},svg);t.textContent=i?'↑ impact':'↑ 冲击';
-   const t2=el('text',{x:X(2),y:Y(3),class:cl},svg);t2.textContent=i?'plate 100 × 200 mm':'钢板 100 × 200 毫米'}}
-}
+setL(start);
+const lz=[...document.querySelectorAll('video[data-lazy]')];
+if(lz.length){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const v=e.target;
+  if(e.isIntersecting){if(!v.dataset.ld){v.dataset.ld=1;for(const s of v.querySelectorAll('source'))s.src=s.dataset.src;v.load()}if(!RM){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else v.pause()}},{rootMargin:'100px'}):null;
+ for(const v of lz)if(io)io.observe(v)}
 
-
-function drawPowder(f){const P=CH.powder,W=f.clientWidth||400,H=f.clientHeight||220,m={l:46,r:12,t:10,b:32};
- f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
- const o={xmax:4,ymax:180,xt:[],yt:[],x:['每批用时（秒）','Time per batch (s)'],y:['偏差（克）','Error (g)']};
- const x0=16.5,x1=21,y0=-60,y1=100,X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
- for(const t of [-50,0,50,100]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
- for(const t of [17,18,19,20,21]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
- el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
- for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=o.x[i];
-  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=o.y[i]}
- el('rect',{x:X(x0),y:Y(50),width:X(20)-X(x0),height:Y(-50)-Y(50),fill:'#00875a',opacity:.06,stroke:'#00875a','stroke-dasharray':'5 4'},svg);
- for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(x0)+6,y:Y(50)+14,class:cl},svg);t.textContent=i?'within limits':'达标范围'}
- for(const [id,e,s,r] of P){const isA=id[0]==='A',col=isA?'#8a96a3':'var(--sim)';
-  const c=el('circle',{cx:X(s),cy:Y(e),r:5,fill:r?'#fff':col,stroke:r?col:'#fff','stroke-width':r?2:1.5},svg);
-  const h=el('circle',{cx:X(s),cy:Y(e),r:11,fill:'transparent'},svg);
-  h.addEventListener('mousemove',ev=>showTip(ev,id+'  '+s+(L()?' s  ':' 秒  ')+(e>0?'+':'')+e+(L()?' g':' 克')+(r?(L()?'  first after refill':'  补料后第一批'):'')));h.addEventListener('mouseleave',hideTip)}}
-
-function drawDrop(f){const P=CH.drop,W=f.clientWidth||400,H=f.clientHeight||220,m={l:40,r:8,t:36,b:34},gap=W<480?8:14;
- f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
- const pw=(W-m.l-m.r-2*gap)/3,y0=0,y1=2.6,Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
- const nm=[['纯水','Pure water'],['100 ppm','100 ppm'],['1000 ppm','1000 ppm']],rl=[['标定用','calibration'],['预测','prediction'],['预测','prediction']];
- for(const t of [0,0.5,1,1.5,2,2.5]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t.toFixed(1)}
- P.forEach((c,i)=>{const x0=m.l+i*(pw+gap),X=v=>x0+pw*v/3.5;
-  el('line',{x1:x0,x2:x0+pw,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
-  for(const t of [0,1,2,3]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
-  for(const [j,cl] of [[0,'zh'],[1,'en']]){const h=el('text',{x:x0+pw/2,y:m.t-20,'text-anchor':'middle',class:cl,'font-weight':600},svg);h.textContent=nm[i][j];
-   const r=el('text',{x:x0+pw/2,y:m.t-6,'text-anchor':'middle',class:cl,fill:'#5b6670'},svg);r.textContent=rl[i][j]}
-  line(svg,c.t,c.x,X,Y,'var(--sim)');
-  const hz=el('rect',{x:x0,y:m.t,width:pw,height:H-m.t-m.b,fill:'transparent'},svg);
-  const vl=el('line',{x1:0,x2:0,y1:m.t,y2:H-m.b,stroke:'#9aa6b1','stroke-dasharray':'3 3',opacity:0},svg);
-  hz.addEventListener('mousemove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,tv=Math.max(0,Math.min(3.5,(px-x0)/pw*3.5));
-   let k=0;while(k<c.t.length-1&&c.t[k+1]<=tv)k++;vl.setAttribute('x1',X(c.t[k]));vl.setAttribute('x2',X(c.t[k]));vl.setAttribute('opacity',1);
-   showTip(ev,(L()?'Our simulation  t* ':'我们的仿真  无量纲时间 ')+c.t[k].toFixed(2)+'  '+c.x[k].toFixed(2))});
-  hz.addEventListener('mouseleave',()=>{vl.setAttribute('opacity',0);hideTip()});
-  dots(svg,c.exp.map(p=>p[0]),c.exp.map(p=>p[1]),X,Y,'var(--exp)',(x,y)=>(L()?'Measured (Fig. 9)  t* ':'实测（论文图 9）  无量纲时间 ')+x+'  '+y.toFixed(2))});
- for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=i?'Dimensionless time':'无量纲时间';
-  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=i?'Spread / drop diameter':'铺开直径 / 原直径'}}
-function drawSpray(f){const P=CH.spray,W=f.clientWidth||400,H=f.clientHeight||220,m={l:46,r:12,t:10,b:32};
- f.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'},f);
- const x0=44,x1=58,y0=62,y1=74,X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
- for(const t of [62,66,70,74]){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:'#e6ebef'},svg);const tx=el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg);tx.textContent=t}
- for(const t of [44,48,52,56]){const tx=el('text',{x:X(t),y:H-m.b+15,'text-anchor':'middle'},svg);tx.textContent=t}
- el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#9aa6b1'},svg);
- const ax=[['每块板最薄点（微米）','Thinnest point per panel (µm)'],['最厚点（微米）','Thickest point (µm)']];
- for(const [i,cl] of [[0,'zh'],[1,'en']]){const a=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle',class:cl},svg);a.textContent=ax[0][i];
-  const b=el('text',{x:0,y:0,'text-anchor':'middle',class:cl,transform:`translate(11 ${(m.t+H-m.b)/2}) rotate(-90)`},svg);b.textContent=ax[1][i]}
- el('rect',{x:X(50),y:Y(70),width:X(x1)-X(50),height:Y(y0)-Y(70),fill:'#00875a',opacity:.06,stroke:'#00875a','stroke-dasharray':'5 4'},svg);
- for(const [i,cl] of [[0,'zh'],[1,'en']]){const t=el('text',{x:X(50)+6,y:Y(70)+14,class:cl},svg);t.textContent=i?'within limits':'合格范围'}
- const seen={};for(const [id,mn,mx,avg,g] of P){const k=mn+','+mx;const off=(seen[k]=(seen[k]||0)+1)-1;const isA=id[0]==='A',col=isA?'#8a96a3':'var(--sim)';
-  const cx=X(mn)+off*7,cy=Y(mx);el('circle',{cx,cy,r:5,fill:col,stroke:'#fff','stroke-width':1.5},svg);
-  const h=el('circle',{cx,cy,r:11,fill:'transparent'},svg);
-  h.addEventListener('mousemove',ev=>showTip(ev,id+'  '+mn+'–'+mx+(L()?' µm  paint ':' 微米  用漆 ')+g+(L()?' g':' 克')));h.addEventListener('mouseleave',hideTip)}}
-window.drawAll=()=>{for(const f of document.querySelectorAll('figure.chart'))({powder:drawPowder,drop:drawDrop,spray:drawSpray}[f.dataset.chart]||draw)(f)};
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});setL(start);
-const car=document.getElementById('hcar');if(car){
- const S=[...car.querySelectorAll('.sl')],V=S.map(s=>s.querySelector('video')),D=[...document.querySelectorAll('.cdots button')],C=[...document.querySelectorAll('.ccap .cc')];
- const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,tm=0,vis=true,gen=0,man=false;
- const rate=v=>{const r=+v.dataset.rate||1;v.defaultPlaybackRate=r;v.playbackRate=r};V.forEach(rate);
- const prep=i=>{const v=V[i];if(v.preload!=='auto'){v.preload='auto';v.load();rate(v)}};
- const start=()=>{clearTimeout(tm);if((RM&&!man)||!vis)return;const v=V[cur],g=gen;rate(v);const p=v.play();if(p&&p.catch)p.catch(()=>{if(g===gen)tm=setTimeout(()=>go(cur+1),6000)})};
- function go(n,u){if(u)man=true;n=(n+S.length)%S.length;clearTimeout(tm);gen++;const old=cur,v=V[n];
-  if(n!==old){V[old].pause();setTimeout(()=>{if(cur!==old)try{V[old].currentTime=0}catch(e){}},300)}
-  prep(n);try{v.currentTime=0}catch(e){}
-  S.forEach((s,i)=>s.classList.toggle('on',i===n));D.forEach((d,i)=>d.setAttribute('aria-current',i===n?'true':'false'));
-  C.forEach((c,i)=>c.hidden=i!==n);cur=n;start();prep((n+1)%S.length)}
- V.forEach((v,i)=>v.addEventListener('ended',()=>{if(i===cur&&!RM){clearTimeout(tm);tm=setTimeout(()=>go(cur+1),1000)}}));
- let sx=null,sy=0,sw=false;
- car.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;sw=false},{passive:true});
- car.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){sw=true;go(cur+(dx<0?1:-1),1)}},{passive:true});
- car.addEventListener('click',e=>{if(sw){sw=false;return}const b=e.target.closest('.ar');if(b){go(cur+(b.classList.contains('nx')?1:-1),1);return}
-  const r=car.getBoundingClientRect();go(cur+(e.clientX-r.left<r.width/2?-1:1),1)});
- car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,1)}});
- D.forEach((d,i)=>d.addEventListener('click',()=>go(i,1)));
- if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(V[cur].paused&&!V[cur].ended)start()}else{clearTimeout(tm);V[cur].pause()}}).observe(car);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(tm);V[cur].pause()}else if(vis&&!V[cur].ended)start()});
- prep(1);start()}
-/* ---- form ---- */
-const f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
-const T={zh:{need:'请填写您的工艺和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复；需要补充信息时会发邮件问您。没收到的话，请看一下垃圾邮件。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
+const f=document.getElementById('f');if(f){const out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
+const T={zh:{need:'请写下您的工序和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复；需要补充信息时会发邮件问您。没收到的话，请看一下垃圾邮件。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
  en:{need:'Please describe your process and give your email.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Received. You’ll get a written reply within 2 working days. If we need more detail, we’ll email you. If nothing arrives, please check your spam folder.',bad:'That didn’t go through, possibly a network problem. Please try again shortly.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
 const show=(k,cls)=>{const t=T[root.dataset.l==='zh'?'zh':'en'];out.className=cls;out.textContent=t[k]};
+for(const a of document.querySelectorAll('[data-want]'))a.addEventListener('click',()=>{const s=document.getElementById('f-want');if(s)s.value=a.dataset.want});
 f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.l==='zh'?'zh':'en'];
  const mail=document.getElementById('f-mail').value.trim(),what=document.getElementById('f-what').value.trim();out.className='';out.textContent='';
  if(!mail||!what){err.textContent=t.need;return}
@@ -395,7 +362,12 @@ f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.
  if(!/(^|\.)theagentbank\.com$|\.github\.io$/.test(location.hostname)){show('pre','bad');return}
  send.disabled=true;const old=send.innerHTML;send.textContent=t.sending;
  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();show('ok','ok')}
- catch(x){show('bad','bad')}finally{send.disabled=false;send.innerHTML=old}});
+ catch(x){show('bad','bad')}finally{send.disabled=false;send.innerHTML=old}})}
+
+const hv=document.getElementById('hv');if(hv){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SD=!!(navigator.connection&&navigator.connection.saveData);
+ const setV=l=>{if(hv.dataset.cur===l)return;hv.dataset.cur=l;if(RM||SD){hv.poster=hv.dataset.rp;return}
+  hv.poster=hv.dataset['p'+l];const s=hv.querySelectorAll('source');s[0].src=hv.dataset['w'+l];s[1].src=hv.dataset['m'+l];hv.load();const p=hv.play();if(p&&p.catch)p.catch(()=>{})};
+ window.onLang=setV;setV(root.dataset.l)}
 }</script>
 </body>
 </html>
