@@ -300,7 +300,7 @@ body{line-break:strict}header .logo,header .lang button,header .btn.sm{white-spa
   <input type="hidden" name="_subject" id="f-subject" value=""><input type="hidden" name="language" id="f-lang" value=""><input type="hidden" name="page" value="/cases/metal-melting/">
   <p class="err" id="err" role="alert"></p>
   <div><button class="btn" type="submit" id="f-send"><span class="zh" lang="zh-CN">提交</span><span class="en" lang="en">Send</span></button>
-  <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复。这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days. This information is used only to answer your enquiry.</span></p></div>
+  <p class="fine"><span class="zh" lang="zh-CN">2 个工作日内书面答复，回信可能在垃圾邮件里。<br>这些信息只用于答复您的咨询。</span><span class="en" lang="en">Written reply within 2 working days; it may land in spam.<br>This information is used only to answer your enquiry.</span></p></div>
   <div id="out" role="status" aria-live="polite"></div>
  </form></div>
 </article></div></section>
@@ -418,8 +418,8 @@ function drawSpray(f){const P=CH.spray,W=f.clientWidth||400,H=f.clientHeight||22
 window.drawAll=()=>{for(const f of document.querySelectorAll('figure.chart'))({powder:drawPowder,drop:drawDrop,spray:drawSpray}[f.dataset.chart]||draw)(f)};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});setL(start);
 const f=document.getElementById('f');if(f){const out=document.getElementById('out'),err=document.getElementById('err'),send=document.getElementById('f-send');
-const T={zh:{need:'请写下您的工序和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复；需要补充信息时会发邮件问您。没收到的话，请看一下垃圾邮件。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
- en:{need:'Please describe your process and give your email.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Received. You’ll get a written reply within 2 working days. If we need more detail, we’ll email you. If nothing arrives, please check your spam folder.',bad:'That didn’t go through, possibly a network problem. Please try again shortly.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
+const T={zh:{need:'请写下您的工序和邮箱。',mail:'邮箱格式好像不对，请检查一下。',sending:'正在提交…',ok:'已收到。2 个工作日内书面答复，回信可能被分进垃圾邮件，请留意。',bad:'没有提交成功，可能是网络问题。请稍后再试一次。',pre:'这是预览版，表单只在正式网站上发送，这次没有发出。'},
+ en:{need:'Please describe your process and give your email.',mail:'That email address does not look right. Please check it.',sending:'Sending…',ok:'Received. You’ll get a written reply within 2 working days. It may land in your spam folder, so please check there too.',bad:'That didn’t go through, possibly a network problem. Please try again shortly.',pre:'This is a preview. The form only sends from the live site, so nothing was sent.'}};
 const show=(k,cls)=>{const t=T[root.dataset.l==='zh'?'zh':'en'];out.className=cls;out.textContent=t[k]};
 for(const a of document.querySelectorAll('[data-want]'))a.addEventListener('click',()=>{const s=document.getElementById('f-want');if(s)s.value=a.dataset.want});
 f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.l==='zh'?'zh':'en'];
@@ -431,6 +431,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();const t=T[root.dataset.
  send.disabled=true;const old=send.innerHTML;send.textContent=t.sending;
  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);f.reset();show('ok','ok')}
  catch(x){show('bad','bad')}finally{send.disabled=false;send.innerHTML=old}})}
-}</script>
+}</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bae32e9739e64579a045bd3cedb33756"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
